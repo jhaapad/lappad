@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a0f14">
+<meta name="description" content="Jhappad: a jelly face you slap. Swipe to slap, swing your phone to air slap, or play it like a tabla.">
+<title>Jhappad · slap the jelly · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a0f14'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%23ff8fb1'/%3E%3Ccircle cx='25' cy='30' r='3' fill='%23000'/%3E%3Ccircle cx='39' cy='30' r='3' fill='%23000'/%3E%3Cellipse cx='32' cy='42' rx='5' ry='4' fill='%23000'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="A jelly face. Swipe across it to slap it."></canvas>
+
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Jhappad <span lang="hi">झापड़</span></h1>
+  <div class="stats"><span id="count">0</span> slaps · best <span id="best">0</span></div>
+</header>
+
+<div class="meter" aria-hidden="true">
+  <div class="meter-label">slap power</div>
+  <div class="meter-bar"><i id="meterFill"></i><b id="meterBest"></b></div>
+  <div class="meter-val" id="meterVal">0</div>
+</div>
+
+<nav class="dock" aria-label="Modes">
+  <button class="chip on" data-mode="jelly">Jelly</button>
+  <button class="chip" data-mode="tabla">Tabla</button>
+  <button class="chip" id="btnAir" aria-pressed="false">Air slap</button>
+  <button class="chip" id="btnName">Name tag</button>
+  <button class="chip" id="btnVent">Write it out</button>
+  <button class="chip" id="btnFace">New face</button>
+  <button class="chip icon" id="btnSound" aria-label="Sound on" title="Sound">🔊</button>
+</nav>
+
+<div class="hint" id="hint">Swipe across the face to slap it.<br><small>Faster swipe, bigger slap. A slow drag just squishes.</small></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="sheet" id="nameSheet" role="dialog" aria-modal="true" aria-labelledby="nameTitle" hidden>
+  <form class="card" id="nameForm" autocomplete="off">
+    <h2 id="nameTitle">Who's on the jelly today?</h2>
+    <p class="sub">A name, a nickname, a thing. It goes on a strip of tape on the forehead.</p>
+    <input id="nameInput" maxlength="40" placeholder="Monday, my landlord, the printer…" enterkeyhint="done" spellcheck="false">
+    <p class="fine">Only for this visit. It stays in this browser and is never sent anywhere.</p>
+    <div class="row">
+      <button type="button" class="btn ghost" id="nameClear">Take it off</button>
+      <button type="submit" class="btn hot">Stick it on</button>
+    </div>
+  </form>
+</div>
+
+<div class="sheet" id="ventSheet" role="dialog" aria-modal="true" aria-labelledby="ventTitle" hidden>
+  <div class="card paper-card">
+    <div class="vent-head">
+      <h2 id="ventTitle">Write it out</h2>
+      <button class="x" id="ventClose" aria-label="Close">×</button>
+    </div>
+    <div class="paper" id="paper">
+      <div class="to" id="paperTo"></div>
+      <textarea id="ventText" placeholder="Say all of it. Nobody reads this, not even me." spellcheck="false"></textarea>
+    </div>
+    <p class="fine">Nothing you write here is saved or sent. When you are done, get rid of it.</p>
+    <div class="row three">
+      <button class="btn burn" data-end="burn">Burn it</button>
+      <button class="btn fly" data-end="fly">Let it fly</button>
+      <button class="btn tear" data-end="tear">Tear it up</button>
+    </div>
+  </div>
+</div>
+
+<div class="after" id="after" hidden>
+  <p id="afterText">Gone.</p>
+  <div class="row">
+    <button class="btn ghost" id="afterBreathe">Breathe with the jelly</button>
+    <button class="btn hot" id="afterBack">Back to slapping</button>
+  </div>
+</div>
+
+<script src="jhappad.js"></script>
+<script src="vent.js"></script>
+</body>
+</html>

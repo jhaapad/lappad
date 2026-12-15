@@ -9,6 +9,7 @@ Live at **https://jhaapad.github.io/lappad/** once GitHub Pages is switched on (
 | Folder | What it is |
 | --- | --- |
 | [`rico/`](rico/) | **Ricochet**, a music machine you draw. Draw strings, drop balls, and every bounce plays a note. Four modes (Classic, Meditation, Chaos, Berserk), a Minimal look and eleven instruments. |
+| [`jhappad/`](jhappad/) | **Jhappad** (झापड़), a jelly face you slap. Swipe to slap, swing the phone to air slap, or play it as a tabla. Put a name tag on it, write out what is bothering you, then burn the letter, let it fly or tear it up, and breathe with the jelly after. Nothing typed is saved or sent. |
 
 ## Adding an experiment
 
@@ -20,7 +21,7 @@ Each experiment should stand on its own: no shared files between folders, so one
 
 ## Visit counter
 
-Every page loads GoatCounter (no cookies), counted on the `kahaan.goatcounter.com` site under the paths `/lappad/` and `/lappad/rico/`. The front page shows the total on a lottery-style billboard and Rico's own count on its card. Rico's drawing page counts visits but shows nothing.
+Every page loads GoatCounter (no cookies), counted on the `kahaan.goatcounter.com` site under the paths `/lappad/`, `/lappad/rico/` and `/lappad/jhappad/`. The front page shows the total on a lottery-style billboard and each experiment's own count on its card. The experiment pages count visits but show nothing. Only the page address is counted, never a name or a letter typed into Jhappad.
 
 The billboard reads `https://kahaan.goatcounter.com/counter/<path>.json`, which works only while **Allow adding visitor counts on your website** is ticked in that GoatCounter site's settings. When you add an experiment, add its path to `PAGES` in `index.html` so it joins the total.
 

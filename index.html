@@ -80,6 +80,14 @@
         <div class="tags"><span>sound</span><span>physics</span><span>touch</span><span>4 modes</span><span>11 instruments</span><span class="plays" id="ricoPlays"></span></div>
       </div>
     </a>
+    <a class="card" href="./jhappad/">
+      <canvas id="jhapThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Jhappad <span lang="hi" style="color:#ff8fb1;font-weight:700">झापड़</span></h2>
+        <p>A jelly face you slap. Put a name on it, write out what is bothering you, then burn it, let it fly or tear it up.</p>
+        <div class="tags"><span>touch</span><span>jelly physics</span><span>tabla mode</span><span>air slap</span><span>venting</span><span class="plays" id="jhapPlays"></span></div>
+      </div>
+    </a>
     <div class="card soon">
       <div><b>More experiments coming</b>Each new one gets its own folder here.</div>
     </div>
@@ -131,6 +139,55 @@
       tg.fillStyle = '#fff'; tg.beginPath(); tg.arc(x, y, 5, 0, 7); tg.fill();
     }
   }
+  // a jelly face that gets slapped every couple of seconds
+  const jt = document.getElementById('jhapThumb'), jg = jt.getContext('2d');
+  function jthumb(time) {
+    const w = jt.clientWidth, h = jt.clientHeight;
+    if (!w) return;
+    if (jt.width !== w * DPR) { jt.width = w * DPR; jt.height = h * DPR; }
+    jg.setTransform(DPR, 0, 0, DPR, 0, 0);
+    jg.fillStyle = '#1a0f14'; jg.fillRect(0, 0, w, h);
+    const cyc = reduce ? 0.9 : (time % 2.4) / 2.4, hit = 0.42;
+    const since = cyc - hit;
+    const wob = since > 0 ? Math.exp(-since * 9) * Math.sin(since * 60) : 0;
+    const side = Math.floor(time / 2.4) % 2 ? 1 : -1;
+    const cx = w / 2 + wob * 16 * side, cy = h * 0.56, R = h * 0.32;
+    jg.fillStyle = 'rgba(0,0,0,.35)'; jg.beginPath(); jg.ellipse(w / 2, cy + R * 1.05, R * 0.8, R * 0.13, 0, 0, 7); jg.fill();
+    const gr = jg.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R * 1.1);
+    gr.addColorStop(0, '#ffd3e1'); gr.addColorStop(.55, '#f06c98'); gr.addColorStop(1, '#a8204e');
+    jg.fillStyle = gr; jg.beginPath();
+    jg.ellipse(cx, cy, R * (1.08 + wob * .14), R * (0.96 - wob * .12), wob * .2 * side, 0, 7); jg.fill();
+    // face
+    const squint = since > 0 && since < .25;
+    jg.strokeStyle = '#2a0f18'; jg.fillStyle = '#fff'; jg.lineWidth = 2.5; jg.lineCap = 'round';
+    for (const s of [-1, 1]) {
+      const ex = cx + s * R * .33, ey = cy - R * .14;
+      if (squint) { jg.beginPath(); jg.moveTo(ex + s * R * .1, ey - R * .07); jg.lineTo(ex - s * R * .07, ey); jg.lineTo(ex + s * R * .1, ey + R * .07); jg.stroke(); }
+      else { jg.fillStyle = '#fff'; jg.beginPath(); jg.arc(ex, ey, R * .13, 0, 7); jg.fill(); jg.fillStyle = '#2a0f18'; jg.beginPath(); jg.arc(ex - side * R * .04, ey, R * .06, 0, 7); jg.fill(); }
+    }
+    if (squint) { jg.fillStyle = '#5a1222'; jg.beginPath(); jg.ellipse(cx, cy + R * .32, R * .1, R * .14, 0, 0, 7); jg.fill(); }
+    else { jg.beginPath(); jg.moveTo(cx - R * .16, cy + R * .3); jg.quadraticCurveTo(cx, cy + R * .42, cx + R * .16, cy + R * .3); jg.stroke(); }
+    // the cheek where it landed
+    if (since > 0) {
+      jg.fillStyle = `rgba(225, 20, 60, ${Math.min(.5, Math.exp(-since * 2) * .6)})`;
+      jg.beginPath(); jg.ellipse(cx - side * R * .55, cy + R * .1, R * .2, R * .26, 0, 0, 7); jg.fill();
+    }
+    // the hand swooping in
+    if (!reduce && cyc > .2 && cyc < .6) {
+      const u = (cyc - .2) / .4, hx = w / 2 - side * (w * .5 - u * (w * .5 - R * .6)), hy = cy + R * .05;
+      jg.save(); jg.translate(hx, hy); jg.rotate(side * -1.4); jg.globalAlpha = Math.min(1, (0.6 - cyc) * 6);
+      jg.fillStyle = '#ffcf9e';
+      jg.beginPath(); jg.ellipse(0, 6, 14, 16, 0, 0, 7); jg.fill();
+      for (const [fx, fl] of [[-11, 13], [-4, 17], [4, 17], [11, 14]]) { jg.beginPath(); jg.ellipse(fx, -12, 3.6, fl / 2 + 4, 0, 0, 7); jg.fill(); }
+      jg.restore();
+    }
+    if (since > 0 && since < .5) {
+      jg.save(); jg.globalAlpha = 1 - since * 2; jg.translate(cx + side * R * .2, cy - R * 1.05); jg.rotate(-.12 * side);
+      jg.font = `900 ${Math.round(R * .42)}px system-ui, "Noto Sans Devanagari", sans-serif`; jg.textAlign = 'center';
+      jg.lineWidth = 5; jg.strokeStyle = '#2a0f18'; jg.strokeText('थप्पड़!', 0, 0); jg.fillStyle = '#ffd36b'; jg.fillText('थप्पड़!', 0, 0);
+      jg.restore();
+    }
+  }
   let last = 0;
   function frame(ms) {
     const time = ms / 1000, dt = Math.min(.05, time - last); last = time;
@@ -144,13 +201,14 @@
       s.style.transform = reduce ? '' : `translateY(${-Math.max(0, Math.sin(time * 2.4 - i * .5)) * 10}px)`;
     });
     thumb(time);
+    jthumb(time);
     boardNow = ms;
     spinFrame(dt, ms);
     requestAnimationFrame(frame);
   }
   /* ---------- the billboard: lottery reels that land on the visit count ---------- */
   const COUNTER = 'https://kahaan.goatcounter.com';
-  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/' }; // every experiment's page, for the total
+  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', jhappad: '/lappad/jhappad/' }; // every experiment's page, for the total
   const board = document.getElementById('board'), reelsEl = document.getElementById('reels'), sub = document.getElementById('boardSub');
   let reels = [];
   function layout(digits) {
@@ -213,16 +271,18 @@
   let boardNow = 0;
   (async () => {
     try {
-      const [hub, rico] = await Promise.all([countOf(PAGES.hub), countOf(PAGES.rico)]);
-      const total = hub + rico;
+      const [hub, rico, jhap] = await Promise.all([countOf(PAGES.hub), countOf(PAGES.rico), countOf(PAGES.jhappad)]);
+      const total = hub + rico + jhap;
       setTimeout(() => {
         land(total, boardNow);
         // GoatCounter adds a visit a little while after it happens, so this one is not in the total yet
-        sub.textContent = `you are visitor No. ${(total + 1).toLocaleString('en-IN')} · Rico has had ${rico.toLocaleString('en-IN')}`;
+        sub.textContent = `you are visitor No. ${(total + 1).toLocaleString('en-IN')}`; // each experiment's own count is on its card
         board.setAttribute('aria-label', `${total.toLocaleString('en-IN')} visits so far`);
       }, reduce ? 0 : 900);
       const pl = document.getElementById('ricoPlays');
       pl.textContent = `${rico.toLocaleString('en-IN')} visits`; pl.classList.add('on');
+      const jp = document.getElementById('jhapPlays');
+      jp.textContent = `${jhap.toLocaleString('en-IN')} visits`; jp.classList.add('on');
     } catch (_) {
       setTimeout(() => {
         reels.forEach(r => { r.v = 3; });
