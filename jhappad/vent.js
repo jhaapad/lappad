@@ -34,7 +34,7 @@
     J.setName($('nameInput').value);
     close($('nameSheet'));
     nameChip();
-    if (J.state.name) J.toast(`${J.state.name} is on the jelly`);
+    if (J.state.name) J.toast(`${J.state.name} is on the face now`);
   });
   $('nameClear').addEventListener('click', () => { J.setName(''); $('nameInput').value = ''; close($('nameSheet')); nameChip(); });
   function nameChip() {

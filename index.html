@@ -84,8 +84,24 @@
       <canvas id="jhapThumb" aria-hidden="true"></canvas>
       <div class="body">
         <h2>Jhappad <span lang="hi" style="color:#ff8fb1;font-weight:700">झापड़</span></h2>
-        <p>A jelly face you slap. Put a name on it, write out what is bothering you, then burn it, let it fly or tear it up.</p>
-        <div class="tags"><span>touch</span><span>jelly physics</span><span>tabla mode</span><span>air slap</span><span>venting</span><span class="plays" id="jhapPlays"></span></div>
+        <p>A face you slap, with real slap sounds. Pick from 15 faces, put a name on it, try slow motion or a 30 second round, then write out what is bothering you and burn it.</p>
+        <div class="tags"><span>touch</span><span>15 faces</span><span>6 modes</span><span>slow-mo</span><span>venting</span><span class="plays" id="jhapPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./seeti/">
+      <canvas id="seetiThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Seeti <span lang="hi" style="color:#ffb36b;font-weight:700">सीटी</span></h2>
+        <p>Count the pressure cooker whistles. Too few and the dal is crunchy, too many and the lid goes to the ceiling.</p>
+        <div class="tags"><span>sound</span><span>pressure</span><span>chaos</span><span>like home mode</span><span class="plays" id="seetiPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./patang/">
+      <canvas id="patangThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Patang <span lang="hi" style="color:#7fd6ff;font-weight:700">पतंग</span></h2>
+        <p>A rooftop kite fight. Cross strings, pull hard, cut the other kites and chase the ones that drift away.</p>
+        <div class="tags"><span>kite fight</span><span>touch</span><span>wind</span><span>काई पो छे</span><span class="plays" id="patangPlays"></span></div>
       </div>
     </a>
     <div class="card soon">
@@ -188,6 +204,86 @@
       jg.restore();
     }
   }
+  // a cooker that rocks, hisses and whistles
+  const st = document.getElementById('seetiThumb'), sg = st.getContext('2d');
+  function sthumb(time) {
+    const w = st.clientWidth, h = st.clientHeight;
+    if (!w) return;
+    if (st.width !== w * DPR) { st.width = w * DPR; st.height = h * DPR; }
+    sg.setTransform(DPR, 0, 0, DPR, 0, 0);
+    sg.fillStyle = '#17110c'; sg.fillRect(0, 0, w, h);
+    const cyc = reduce ? 0.2 : (time % 3) / 3, whistle = cyc > 0.7;
+    const sh = reduce ? 0 : (whistle ? Math.sin(time * 70) * 2 : Math.sin(time * 30) * cyc * 0.8);
+    const cx = w / 2 + sh, base = h * 0.86, R = Math.min(w * 0.22, h * 0.3);
+    // flame
+    for (let i = -3; i <= 3; i++) {
+      const fl = 8 + Math.sin(time * 13 + i) * 3;
+      sg.fillStyle = 'rgba(90,160,255,.8)'; sg.beginPath(); sg.ellipse(w / 2 + i * R * 0.22, base + 4, 3, fl, 0, 0, 7); sg.fill();
+    }
+    // body
+    const body = sg.createLinearGradient(cx - R, 0, cx + R, 0);
+    body.addColorStop(0, '#6d6f74'); body.addColorStop(.45, '#e4e6ea'); body.addColorStop(1, '#55575c');
+    sg.fillStyle = body; sg.beginPath(); sg.roundRect(cx - R, base - R * 1.3, R * 2, R * 1.3, [6, 6, 16, 16]); sg.fill();
+    sg.fillStyle = '#2a2a2e'; sg.fillRect(cx - R * 1.05, base - R * 1.38, R * 2.1, R * 0.14);
+    sg.fillStyle = '#222'; sg.beginPath(); sg.roundRect(cx + R * 0.9, base - R * 1.34, R * 1.1, R * 0.16, 5); sg.fill();
+    // weight lifts when it whistles
+    const lift = whistle && !reduce ? 4 + Math.sin(time * 50) * 2 : 0;
+    sg.fillStyle = '#1b1b1e'; sg.beginPath(); sg.roundRect(cx - R * 0.12, base - R * 1.62 - lift, R * 0.24, R * 0.26, 4); sg.fill();
+    // steam
+    if (whistle && !reduce) {
+      for (let i = 0; i < 9; i++) {
+        const u = ((time * 2.2 + i / 9) % 1);
+        sg.fillStyle = `rgba(255,255,255,${0.5 * (1 - u)})`;
+        sg.beginPath(); sg.arc(cx + Math.sin(i * 3 + time) * 12 * u, base - R * 1.7 - u * h * 0.45, 4 + u * 14, 0, 7); sg.fill();
+      }
+      sg.save(); sg.translate(cx + R * 0.9, h * 0.2); sg.rotate(-.1);
+      sg.font = `900 ${Math.round(R * .38)}px system-ui, "Noto Sans Devanagari", sans-serif`; sg.textAlign = 'center';
+      sg.lineWidth = 4; sg.strokeStyle = '#2a1408'; sg.strokeText('सीटी!', 0, 0); sg.fillStyle = '#ffb36b'; sg.fillText('सीटी!', 0, 0);
+      sg.restore();
+    }
+    // the count
+    const n = Math.floor(time / 3) % 5 + 1;
+    sg.font = `800 13px system-ui, sans-serif`; sg.textAlign = 'left'; sg.fillStyle = 'rgba(255,220,180,.85)';
+    sg.fillText('●'.repeat(n) + '○'.repeat(5 - n), 12, 22);
+  }
+  // two kites, one cuts the other
+  const pt = document.getElementById('patangThumb'), pg = pt.getContext('2d');
+  function kite(x, y, rot, col, s) {
+    pg.save(); pg.translate(x, y); pg.rotate(rot);
+    pg.fillStyle = col; pg.beginPath(); pg.moveTo(0, -s); pg.lineTo(s * .8, 0); pg.lineTo(0, s); pg.lineTo(-s * .8, 0); pg.closePath(); pg.fill();
+    pg.strokeStyle = 'rgba(0,0,0,.35)'; pg.lineWidth = 1; pg.beginPath(); pg.moveTo(0, -s); pg.lineTo(0, s); pg.moveTo(-s * .8, 0); pg.quadraticCurveTo(0, -s * .4, s * .8, 0); pg.stroke();
+    pg.fillStyle = col; pg.beginPath(); pg.moveTo(0, s); pg.lineTo(-4, s + 8); pg.lineTo(4, s + 8); pg.fill();
+    pg.restore();
+  }
+  function pthumb(time) {
+    const w = pt.clientWidth, h = pt.clientHeight;
+    if (!w) return;
+    if (pt.width !== w * DPR) { pt.width = w * DPR; pt.height = h * DPR; }
+    pg.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const sky = pg.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#ffb86b'); sky.addColorStop(1, '#ffe1a8');
+    pg.fillStyle = sky; pg.fillRect(0, 0, w, h);
+    // roofs
+    pg.fillStyle = '#5a3d33';
+    for (let i = 0; i < 7; i++) { const rw = w / 6, rh = h * (0.12 + (i * 37 % 10) / 60); pg.fillRect(i * rw - 6, h - rh, rw - 4, rh); }
+    const cyc = reduce ? 0.3 : (time % 4) / 4, cut = cyc > 0.55;
+    const ax = w * 0.2, ay = h * 0.86, bx = w * 0.82, by = h * 0.84;
+    const k1x = w * (0.42 + 0.06 * Math.sin(time * 1.3)), k1y = h * (0.3 + 0.05 * Math.sin(time * 2.1));
+    let k2x = w * (0.6 - 0.05 * Math.sin(time * 1.7)), k2y = h * (0.28 + 0.04 * Math.cos(time * 1.9));
+    if (cut) { const u = (cyc - 0.55) / 0.45; k2x += u * w * 0.3; k2y += u * u * h * 0.5; }
+    pg.lineWidth = 1.2;
+    pg.strokeStyle = 'rgba(40,20,20,.7)'; pg.beginPath(); pg.moveTo(ax, ay); pg.quadraticCurveTo(w * 0.36, h * 0.7, k1x, k1y + 10); pg.stroke();
+    if (!cut) { pg.beginPath(); pg.moveTo(bx, by); pg.quadraticCurveTo(w * 0.62, h * 0.68, k2x, k2y + 10); pg.stroke(); }
+    else { pg.beginPath(); pg.moveTo(bx, by); pg.lineTo(w * 0.62, h * 0.62); pg.stroke(); }
+    kite(k1x, k1y, Math.sin(time * 2) * .2, '#e8304a', 13);
+    kite(k2x, k2y, cut ? time * 4 : Math.cos(time * 2) * .2, '#2d7fe0', 13);
+    if (cut && !reduce) {
+      const u = (cyc - 0.55) / 0.45;
+      pg.save(); pg.globalAlpha = 1 - u; pg.translate(w / 2, h * 0.16);
+      pg.font = `900 ${Math.round(h * .13)}px system-ui, "Noto Sans Devanagari", sans-serif`; pg.textAlign = 'center';
+      pg.lineWidth = 4; pg.strokeStyle = '#3a1408'; pg.strokeText('काई पो छे!', 0, 0); pg.fillStyle = '#fff'; pg.fillText('काई पो छे!', 0, 0);
+      pg.restore();
+    }
+  }
   let last = 0;
   function frame(ms) {
     const time = ms / 1000, dt = Math.min(.05, time - last); last = time;
@@ -202,13 +298,15 @@
     });
     thumb(time);
     jthumb(time);
+    sthumb(time);
+    pthumb(time);
     boardNow = ms;
     spinFrame(dt, ms);
     requestAnimationFrame(frame);
   }
   /* ---------- the billboard: lottery reels that land on the visit count ---------- */
   const COUNTER = 'https://kahaan.goatcounter.com';
-  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', jhappad: '/lappad/jhappad/' }; // every experiment's page, for the total
+  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', jhappad: '/lappad/jhappad/', seeti: '/lappad/seeti/', patang: '/lappad/patang/' }; // every experiment's page, for the total
   const board = document.getElementById('board'), reelsEl = document.getElementById('reels'), sub = document.getElementById('boardSub');
   let reels = [];
   function layout(digits) {
@@ -271,8 +369,8 @@
   let boardNow = 0;
   (async () => {
     try {
-      const [hub, rico, jhap] = await Promise.all([countOf(PAGES.hub), countOf(PAGES.rico), countOf(PAGES.jhappad)]);
-      const total = hub + rico + jhap;
+      const [hub, rico, jhap, seeti, patang] = await Promise.all([countOf(PAGES.hub), countOf(PAGES.rico), countOf(PAGES.jhappad), countOf(PAGES.seeti), countOf(PAGES.patang)]);
+      const total = hub + rico + jhap + seeti + patang;
       setTimeout(() => {
         land(total, boardNow);
         // GoatCounter adds a visit a little while after it happens, so this one is not in the total yet
@@ -283,6 +381,9 @@
       pl.textContent = `${rico.toLocaleString('en-IN')} visits`; pl.classList.add('on');
       const jp = document.getElementById('jhapPlays');
       jp.textContent = `${jhap.toLocaleString('en-IN')} visits`; jp.classList.add('on');
+      for (const [id, n] of [['seetiPlays', seeti], ['patangPlays', patang]]) {
+        const el = document.getElementById(id); el.textContent = `${n.toLocaleString('en-IN')} visits`; el.classList.add('on');
+      }
     } catch (_) {
       setTimeout(() => {
         reels.forEach(r => { r.v = 3; });

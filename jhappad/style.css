@@ -91,3 +91,25 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .after .row { justify-content: center; margin-top: 12px; }
 body.sheet-open .dock, body.sheet-open .hint, body.busy .dock { opacity: .0; pointer-events: none; }
 .dock { transition: opacity .3s; }
+
+/* mode and face pickers */
+.card.wide { width: min(96vw, 560px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+.card h3 { margin: 16px 2px 8px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); font-weight: 700; }
+.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.opt { text-align: left; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+.opt b { display: block; font-size: 15px; margin-bottom: 3px; }
+.opt span { display: block; font-size: 12.5px; line-height: 1.35; color: var(--dim); }
+.opt.on { border-color: var(--hot); background: rgba(255, 211, 107, .12); }
+.opt.on b { color: var(--hot); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+.pill.on { background: var(--hot); color: #2a0f18; border-color: transparent; font-weight: 700; }
+#skinList { margin-top: 10px; }
+.swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(255,255,255,.15); }
+.swatch.on { border-color: #fff; box-shadow: 0 0 0 3px var(--hot); }
+.faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
+.face-opt { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px 8px; border-radius: 14px; border: 1px solid transparent; }
+.face-opt canvas { width: 66px; height: 66px; }
+.face-opt span { font-size: 12px; color: var(--dim); white-space: nowrap; }
+.face-opt.on { border-color: var(--hot); background: rgba(255, 211, 107, .1); }
+.face-opt.on span { color: var(--hot); }

@@ -9,7 +9,9 @@ Live at **https://jhaapad.github.io/lappad/** once GitHub Pages is switched on (
 | Folder | What it is |
 | --- | --- |
 | [`rico/`](rico/) | **Ricochet**, a music machine you draw. Draw strings, drop balls, and every bounce plays a note. Four modes (Classic, Meditation, Chaos, Berserk), a Minimal look and eleven instruments. |
-| [`jhappad/`](jhappad/) | **Jhappad** (झापड़), a jelly face you slap. Swipe to slap, swing the phone to air slap, or play it as a tabla. Put a name tag on it, write out what is bothering you, then burn the letter, let it fly or tear it up, and breathe with the jelly after. Nothing typed is saved or sent. |
+| [`jhappad/`](jhappad/) | **Jhappad** (झापड़), a face you slap. Fifteen made-up faces (jellies, cartoon people, a robot, an alien, a monster, a potato) in six skin tones and three views, four slap sound styles, and six modes: Classic, Slow-mo, Dodge, 30 seconds, Tabla and Gentle. Put a name tag on it, write out what is bothering you, then burn the letter, let it fly or tear it up. Nothing typed is saved or sent. |
+| [`seeti/`](seeti/) | **Seeti** (सीटी), count the pressure cooker whistles. Set the flame, count, and open the lid at the right moment. Whistles jam, neighbours' cookers go off, and too much pressure sends the lid to the ceiling. "Like home" hides the counter. |
+| [`patang/`](patang/) | **Patang** (पतंग), a rooftop kite fight. Drag to fly, cross another kite's string and pull to cut it, then chase the kites that drift away. |
 
 ## Adding an experiment
 
@@ -21,7 +23,7 @@ Each experiment should stand on its own: no shared files between folders, so one
 
 ## Visit counter
 
-Every page loads GoatCounter (no cookies), counted on the `kahaan.goatcounter.com` site under the paths `/lappad/`, `/lappad/rico/` and `/lappad/jhappad/`. The front page shows the total on a lottery-style billboard and each experiment's own count on its card. The experiment pages count visits but show nothing. Only the page address is counted, never a name or a letter typed into Jhappad.
+Every page loads GoatCounter (no cookies), counted on the `kahaan.goatcounter.com` site under the paths `/lappad/`, `/lappad/rico/`, `/lappad/jhappad/`, `/lappad/seeti/` and `/lappad/patang/`. The front page shows the total on a lottery-style billboard and each experiment's own count on its card. The experiment pages count visits but show nothing. Only the page address is counted, never a name or a letter typed into Jhappad.
 
 The billboard reads `https://kahaan.goatcounter.com/counter/<path>.json`, which works only while **Allow adding visitor counts on your website** is ticked in that GoatCounter site's settings. When you add an experiment, add its path to `PAGES` in `index.html` so it joins the total.
 
