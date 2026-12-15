@@ -214,11 +214,11 @@
   (async () => {
     try {
       const [hub, rico] = await Promise.all([countOf(PAGES.hub), countOf(PAGES.rico)]);
-      if (!hub && !rico) throw new Error('no counts');
       const total = hub + rico;
       setTimeout(() => {
         land(total, boardNow);
-        sub.textContent = total === 1 ? 'one visit, and it was you' : `visits across lappad · Rico has had ${rico.toLocaleString('en-IN')}`;
+        // GoatCounter adds a visit a little while after it happens, so this one is not in the total yet
+        sub.textContent = `you are visitor No. ${(total + 1).toLocaleString('en-IN')} · Rico has had ${rico.toLocaleString('en-IN')}`;
         board.setAttribute('aria-label', `${total.toLocaleString('en-IN')} visits so far`);
       }, reduce ? 0 : 900);
       const pl = document.getElementById('ricoPlays');
