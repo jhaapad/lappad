@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080d">
+<meta name="description" content="lappad: a shelf of small experiments by jhaapad.">
+<title>lappad · experiments by jhaapad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Ccircle cx='22' cy='38' r='9' fill='%23ffb347'/%3E%3Ccircle cx='42' cy='26' r='6' fill='%2363e6be'/%3E%3C/svg%3E">
+<style>
+  :root { --bg: #07080d; --ink: #eef1ff; --dim: #8a90a8; --line: rgba(255,255,255,.09); --hot: #ffb347; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  canvas#dots { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  main { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: calc(48px + env(safe-area-inset-top)) 20px 60px; }
+  h1 { font-size: clamp(56px, 13vw, 120px); line-height: .9; margin: 0; letter-spacing: -.04em; font-weight: 900; }
+  h1 span { display: inline-block; }
+  .lede { color: #c9cee2; font-size: clamp(17px, 3vw, 21px); margin: 14px 0 44px; max-width: 32em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card { display: block; color: inherit; text-decoration: none; border-radius: 22px; overflow: hidden;
+    border: 1px solid var(--line); background: rgba(16,18,28,.8); backdrop-filter: blur(10px);
+    transition: transform .2s, border-color .2s; }
+  .card:hover, .card:focus-visible { transform: translateY(-4px); border-color: rgba(255,179,71,.6); outline: none; }
+  .card canvas { display: block; width: 100%; aspect-ratio: 16 / 10; background: #0b0d15; }
+  .card .body { padding: 14px 18px 18px; }
+  .card h2 { margin: 0 0 4px; font-size: 22px; }
+  .card p { margin: 0; color: var(--dim); font-size: 14px; }
+  .tags { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .tags span { font-size: 11px; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: #c9cee2; }
+  .soon { border-style: dashed; display: grid; place-items: center; min-height: 220px; color: var(--dim); text-align: center; padding: 24px; }
+  .soon b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
+  footer { margin-top: 50px; color: #5c6280; font-size: 13px; }
+  footer a { color: var(--dim); }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="dots" aria-hidden="true"></canvas>
+<main>
+  <h1 id="title" aria-label="lappad"></h1>
+  <p class="lede">A shelf of small experiments by jhaapad. Things that make noise, move, and are fun to poke. Each one runs in the browser, on a phone, a tablet or a computer.</p>
+  <div class="grid">
+    <a class="card" href="./rico/">
+      <canvas id="ricoThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Rico</h2>
+        <p>Ricochet, a music machine you draw. Draw strings, drop balls, and every bounce plays a note.</p>
+        <div class="tags"><span>sound</span><span>physics</span><span>touch</span><span>4 modes</span><span>11 instruments</span></div>
+      </div>
+    </a>
+    <div class="card soon">
+      <div><b>More experiments coming</b>Each new one gets its own folder here.</div>
+    </div>
+  </div>
+  <footer>lappad by <a href="https://github.com/jhaapad">jhaapad</a></footer>
+</main>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // bouncing title letters
+  const t = document.getElementById('title');
+  'lappad'.split('').forEach((ch, i) => {
+    const s = document.createElement('span');
+    s.textContent = ch;
+    s.style.color = `hsl(${30 + i * 32}, 95%, 66%)`;
+    t.appendChild(s);
+  });
+  // drifting dots in the background
+  const cv = document.getElementById('dots'), g = cv.getContext('2d');
+  let W, H, DPR, dots = [];
+  function size() {
+    DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    dots = Array.from({ length: Math.round(W * H / 26000) }, () => ({
+      x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 14, vy: (Math.random() - .5) * 14,
+      r: 1 + Math.random() * 2.2, h: Math.floor(Math.random() * 360) }));
+  }
+  // a small Rico-like thumbnail: a few strings and a ball tracing over them
+  const th = document.getElementById('ricoThumb'), tg = th.getContext('2d');
+  const strings = [[-0.38, .55, -0.1, .62, 30], [0.05, .7, .38, .6, 160], [-0.2, .35, .1, .3, 95], [.2, .42, .42, .46, 330]];
+  function thumb(time) {
+    const w = th.clientWidth, h = th.clientHeight;
+    if (!w) return;
+    if (th.width !== w * DPR) { th.width = w * DPR; th.height = h * DPR; }
+    tg.setTransform(DPR, 0, 0, DPR, 0, 0);
+    tg.fillStyle = '#0b0d15'; tg.fillRect(0, 0, w, h);
+    tg.lineCap = 'round';
+    strings.forEach(([x1, y1, x2, y2, hue], i) => {
+      const pulse = reduce ? 0 : Math.max(0, Math.sin(time * 2.2 + i * 1.7)) ** 8;
+      tg.strokeStyle = `hsla(${hue}, 90%, 65%, ${.2 + pulse * .3})`; tg.lineWidth = 12;
+      tg.beginPath(); tg.moveTo(w / 2 + x1 * w, y1 * h); tg.lineTo(w / 2 + x2 * w, y2 * h); tg.stroke();
+      tg.strokeStyle = `hsl(${hue}, 90%, ${65 + pulse * 20}%)`; tg.lineWidth = 4;
+      tg.beginPath(); tg.moveTo(w / 2 + x1 * w, y1 * h); tg.lineTo(w / 2 + x2 * w, y2 * h); tg.stroke();
+    });
+    for (let k = 0; k < 3; k++) {
+      const p = ((reduce ? .3 : time * .35) + k / 3) % 1;
+      const x = w / 2 + (Math.sin(p * Math.PI * 2 + k) * .32) * w, y = (.12 + .8 * Math.abs(Math.sin(p * Math.PI * 3))) * h;
+      tg.fillStyle = 'rgba(255,255,255,.12)'; tg.beginPath(); tg.arc(x, y, 12, 0, 7); tg.fill();
+      tg.fillStyle = '#fff'; tg.beginPath(); tg.arc(x, y, 5, 0, 7); tg.fill();
+    }
+  }
+  let last = 0;
+  function frame(ms) {
+    const time = ms / 1000, dt = Math.min(.05, time - last); last = time;
+    g.clearRect(0, 0, W, H);
+    for (const d of dots) {
+      if (!reduce) { d.x = (d.x + d.vx * dt + W) % W; d.y = (d.y + d.vy * dt + H) % H; }
+      g.fillStyle = `hsla(${d.h}, 80%, 70%, .35)`;
+      g.beginPath(); g.arc(d.x, d.y, d.r, 0, 7); g.fill();
+    }
+    [...t.children].forEach((s, i) => {
+      s.style.transform = reduce ? '' : `translateY(${-Math.max(0, Math.sin(time * 2.4 - i * .5)) * 10}px)`;
+    });
+    thumb(time);
+    requestAnimationFrame(frame);
+  }
+  addEventListener('resize', size);
+  size();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

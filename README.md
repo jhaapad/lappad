@@ -1,0 +1,29 @@
+# lappad
+
+A shelf of small experiments by **jhaapad**. Each experiment lives in its own folder and runs straight from the browser, on a phone, a tablet or a computer. There is no build step: every folder is plain HTML, CSS and JavaScript.
+
+Live at **https://jhaapad.github.io/lappad/** once GitHub Pages is switched on (Settings → Pages → Deploy from a branch → `main` / root).
+
+## Experiments
+
+| Folder | What it is |
+| --- | --- |
+| [`rico/`](rico/) | **Ricochet**, a music machine you draw. Draw strings, drop balls, and every bounce plays a note. Four modes (Classic, Meditation, Chaos, Berserk), a Minimal look and eleven instruments. |
+
+## Adding an experiment
+
+1. Make a new folder, for example `sketch-2/`, with its own `index.html`.
+2. Add a card for it to the root `index.html` (copy the Rico card).
+3. Add a line to the table above.
+
+Each experiment should stand on its own: no shared files between folders, so one can be changed or removed without touching the others. Link back to the shelf with `<a href="../">`.
+
+## Running locally
+
+Any static server works, for example:
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000/.

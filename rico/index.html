@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07080d">
+<meta name="description" content="Ricochet: a music machine you draw. Draw strings, drop balls, and every bounce plays a note.">
+<title>Rico · Ricochet, a music machine you draw · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Cpath d='M10 46 L40 38' stroke='%23ffb347' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M26 22 L54 30' stroke='%2363e6be' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='12' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Ricochet canvas: draw lines here"></canvas>
+
+<header class="top">
+  <button class="brand" id="btnMachines" aria-label="Open machines">
+    <span class="logo">Ricochet</span>
+    <span class="chip" id="chipScale">D Major pentatonic</span>
+  </button>
+  <div class="top-actions">
+    <button class="icon" id="btnRecord" aria-label="Record audio" title="Record">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg>
+      <span class="rec-time" id="recTime"></span>
+    </button>
+    <button class="icon" id="btnMinimal" aria-label="Minimal look" title="Minimal look (N)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" class="fill"/></svg>
+    </button>
+    <button class="icon" id="btnShare" aria-label="Share this machine" title="Share">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+    </button>
+    <button class="icon" id="btnSettings" aria-label="Sound and physics settings" title="Settings">
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+    </button>
+    <button class="icon" id="btnHelp" aria-label="How to play" title="Help">
+      <svg viewBox="0 0 24 24"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="18" r=".6"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="dock" aria-label="Tools">
+  <div class="tools" role="radiogroup">
+    <button class="tool on" data-tool="draw" aria-label="Draw strings (D)" title="Draw strings (D)">
+      <svg viewBox="0 0 24 24"><path d="M4 18 L20 8"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="8" r="1.8"/></svg>
+      <span>Draw</span>
+    </button>
+    <button class="tool" data-tool="drip" aria-label="Place drips (R)" title="Place drips (R)">
+      <svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>
+      <span>Drip</span>
+    </button>
+    <button class="tool" data-tool="erase" aria-label="Erase (E)" title="Erase (E)">
+      <svg viewBox="0 0 24 24"><path d="M8 20h12M5 15l8-8 6 6-6 6H9z"/></svg>
+      <span>Erase</span>
+    </button>
+  </div>
+  <div class="palette" id="palette"></div>
+  <div class="transport">
+    <button class="icon" id="btnUndo" aria-label="Undo" title="Undo (Z)">
+      <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+    </button>
+    <button class="icon play" id="btnPlay" aria-label="Pause" title="Play / pause (space)">
+      <svg viewBox="0 0 24 24" class="i-pause"><path d="M8 5v14M16 5v14"/></svg>
+      <svg viewBox="0 0 24 24" class="i-play"><path d="M7 4l13 8-13 8z"/></svg>
+    </button>
+    <button class="icon" id="btnClear" aria-label="Clear everything" title="Clear">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<section class="sheet" id="sheetSettings" aria-label="Settings" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><h2>Tune the machine</h2><button class="x" data-close aria-label="Close">×</button></div>
+    <label class="row"><span>Scale</span><select id="selScale"></select></label>
+    <label class="row"><span>Key</span><select id="selKey"></select></label>
+    <label class="row"><span>Tempo <b id="valBpm"></b></span><input type="range" id="rngBpm" min="40" max="200" step="1"></label>
+    <label class="row"><span>Gravity <b id="valGrav"></b></span><input type="range" id="rngGrav" min="0" max="2500" step="10"></label>
+    <label class="row"><span>Bounce <b id="valBounce"></b></span><input type="range" id="rngBounce" min="30" max="98" step="1"></label>
+    <label class="row"><span>Volume <b id="valVol"></b></span><input type="range" id="rngVol" min="0" max="100" step="1"></label>
+    <label class="row check"><span>Balls bump into each other</span><input type="checkbox" id="chkCollide"></label>
+    <label class="row"><span>Spray <b id="valJitter"></b></span><input type="range" id="rngJitter" min="0" max="100" step="1"></label>
+    <label class="row"><span>Balls per drip <b id="valBurst"></b></span><input type="range" id="rngBurst" min="1" max="3" step="1"></label>
+    <label class="row check"><span>Mirror drawing</span><input type="checkbox" id="chkMirror"></label>
+    <label class="row check"><span>Note names on strings</span><input type="checkbox" id="chkLabels" checked></label>
+    <label class="row check"><span>Minimal look</span><input type="checkbox" id="chkMinimal"></label>
+    <label class="row check"><span>Keep the screen awake</span><input type="checkbox" id="chkAwake" checked></label>
+    <button class="ghost wide-btn" id="btnFull">Full screen</button>
+    <p class="fine">Changing the scale or key retunes every string at once. Try it while it plays.</p>
+  </div>
+</section>
+
+<section class="sheet" id="sheetMachines" aria-label="Machines" hidden>
+  <div class="sheet-card wide">
+    <div class="sheet-head"><h2>Modes and machines</h2><button class="x" data-close aria-label="Close">×</button></div>
+    <h3 class="sub">Mode</h3>
+    <div class="modes" id="modeList"></div>
+    <h3 class="sub">Machines</h3>
+    <div class="machines" id="machineList"></div>
+  </div>
+</section>
+
+<section class="sheet" id="sheetHelp" aria-label="How to play" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head"><h2>How it works</h2><button class="x" data-close aria-label="Close">×</button></div>
+    <ol class="how">
+      <li><b>Draw</b> a line to make a string. <em>Shorter strings sing higher</em>, and every pitch snaps to the scale, so nothing sounds wrong.</li>
+      <li>Pick an instrument before you draw. There are eleven, from marimba and kalimba to steel pan, music box, bass, woodblock and a little choir. Turn on <b>Mirror</b> to draw two strings at once. Drag a string's end to retune it, or its middle to move it. Tap a string to hear it.</li>
+      <li><b>Drip</b>: tap to place a drip that drops a ball on the beat. Drag while placing to throw balls in a direction. Tap a drip to change how often it drips.</li>
+      <li><b>Erase</b>: swipe across strings and drips.</li>
+      <li>Every bounce is a note. Balls fall on the beat and the physics is exact, so a machine plays the same tune each time round, until you change it.</li>
+      <li><b>Modes</b> change the whole feel: Meditation is slow and wide, Chaos sprays balls that bump into each other, Berserk is fast, loud and shakes the screen. Tap the name at the top left to switch. <b>Minimal</b> hides everything but the lines.</li>
+      <li>Share sends a link with your whole machine inside it. Record saves what you hear as an audio file.</li>
+    </ol>
+    <p class="fine">Keys: D draw · R drip · E erase · M next mode · N minimal · F mirror · Space play/pause · Z undo · 1–9 instruments</p>
+    <p class="fine"><a href="../">Part of lappad, a shelf of small experiments</a></p>
+  </div>
+</section>
+
+<div class="splash" id="splash">
+  <div class="splash-inner">
+    <h1 id="title" aria-label="Ricochet"></h1>
+    <p class="tag">a music machine you draw</p>
+    <button class="start" id="btnStart">Tap to listen</button>
+    <button class="ghost" id="btnBlank">Start with a blank page</button>
+    <p class="hint">Sound on. Works with a finger, a pen or a mouse.</p>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
