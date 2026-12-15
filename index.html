@@ -104,6 +104,30 @@
         <div class="tags"><span>kite fight</span><span>touch</span><span>wind</span><span>काई पो छे</span><span class="plays" id="patangPlays"></span></div>
       </div>
     </a>
+    <a class="card" href="./chillao/">
+      <canvas id="chilThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Chillao <span lang="hi" style="color:#ff8cc0;font-weight:700">चिल्लाओ</span></h2>
+        <p>Shout at the mic, or hold a button, to blow up a balloon creature. Let go and it flies round the room. Wait too long and it pops.</p>
+        <div class="tags"><span>mic</span><span>push your luck</span><span>raspberries</span><span class="plays" id="chilPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./machhar/">
+      <canvas id="machThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Machhar <span lang="hi" style="color:#ff6b7d;font-weight:700">मच्छर</span></h2>
+        <p>Lights off, and something is buzzing near your ear. Hunt mosquitoes by sound, flick the light before someone tells you off, and clap.</p>
+        <div class="tags"><span>3D sound</span><span>headphones</span><span>clap or racket</span><span class="plays" id="machPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./dhakka/">
+      <canvas id="dhakThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Dhakka <span lang="hi" style="color:#ffd23f;font-weight:700">धक्का</span></h2>
+        <p>A rush hour metro door from above. Push into the train before the doors shut, then push out again at your stop.</p>
+        <div class="tags"><span>crowd physics</span><span>touch</span><span>rush hour</span><span class="plays" id="dhakPlays"></span></div>
+      </div>
+    </a>
     <div class="card soon">
       <div><b>More experiments coming</b>Each new one gets its own folder here.</div>
     </div>
@@ -284,6 +308,85 @@
       pg.restore();
     }
   }
+  function sized(c) {
+    const w = c.clientWidth, h = c.clientHeight;
+    if (!w) return null;
+    if (c.width !== w * DPR) { c.width = w * DPR; c.height = h * DPR; }
+    const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); return [x, w, h];
+  }
+  // a balloon creature that swells, wobbles and then shoots off
+  const ct = document.getElementById('chilThumb');
+  function cthumb(time) {
+    const s = sized(ct); if (!s) return; const [x, w, h] = s;
+    x.fillStyle = '#1f1238'; x.fillRect(0, 0, w, h);
+    const cyc = reduce ? 0.4 : (time % 4) / 4;
+    let cx = w / 2, cy = h * 0.55, sz = 1, rot = 0;
+    if (cyc < 0.6) sz = 1 + cyc * 2.6; else { const u = (cyc - 0.6) / 0.4; sz = 2.56 - u * 1.4; cx += Math.sin(u * 17) * w * 0.3; cy -= Math.sin(u * 3.1) * h * 0.35; rot = u * 14; }
+    const r = h * 0.11 * sz, shake = cyc > 0.5 && cyc < 0.6 ? (Math.random() - 0.5) * 4 : 0;
+    x.save(); x.translate(cx + shake, cy + shake); x.rotate(rot);
+    const gr = x.createRadialGradient(-r * .35, -r * .45, r * .05, 0, 0, r * 1.1);
+    gr.addColorStop(0, '#ffd0e6'); gr.addColorStop(.55, '#ff5fa2'); gr.addColorStop(1, '#a8205a');
+    x.fillStyle = gr; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill();
+    x.fillStyle = '#a8205a'; x.beginPath(); x.moveTo(-4, r); x.lineTo(4, r); x.lineTo(0, r + 8); x.fill();
+    x.fillStyle = '#fff';
+    for (const d of [-1, 1]) { x.beginPath(); x.arc(d * r * .33, -r * .12, h * .035 * Math.sqrt(sz), 0, 7); x.fill(); }
+    x.fillStyle = '#2a1238';
+    for (const d of [-1, 1]) { x.beginPath(); x.arc(d * r * .33, -r * .1, h * .017 * Math.sqrt(sz), 0, 7); x.fill(); }
+    x.beginPath(); x.ellipse(0, r * .3, h * .02 * Math.sqrt(sz), h * .03 * Math.sqrt(sz), 0, 0, 7); x.fill();
+    x.restore();
+    if (cyc > 0.6 && !reduce) {
+      x.font = `900 ${Math.round(h * .12)}px system-ui, sans-serif`; x.textAlign = 'center';
+      x.fillStyle = `rgba(255, 210, 74, ${1 - (cyc - 0.6) / 0.4})`; x.fillText('pbbbbt!', w / 2, h * 0.2);
+    }
+  }
+  // a dark room, a buzzing speck, and a clap
+  const mt = document.getElementById('machThumb');
+  function mthumb(time) {
+    const s = sized(mt); if (!s) return; const [x, w, h] = s;
+    x.fillStyle = '#07090f'; x.fillRect(0, 0, w, h);
+    x.fillStyle = 'rgba(90, 120, 190, .12)'; x.beginPath(); x.moveTo(w * .62, h * .1); x.lineTo(w * .85, h * .35); x.lineTo(w * .45, h); x.lineTo(w * .1, h); x.fill();
+    x.fillStyle = '#0e1a33'; x.fillRect(w * .62, h * .1, w * .23, h * .25);
+    x.fillStyle = '#f2ecd0'; x.beginPath(); x.arc(w * .78, h * .18, h * .04, 0, 7); x.fill();
+    const cyc = reduce ? 0.3 : (time % 3.5) / 3.5;
+    const mx = w * (.45 + .25 * Math.sin(time * 2.3) * Math.cos(time * .9)), my = h * (.45 + .2 * Math.sin(time * 3.1));
+    const px = cyc > .8 ? w * .45 : mx, py = cyc > .8 ? h * .5 : my;
+    // the buzz drawn as a wiggly sound trail
+    if (cyc < .8) {
+      x.strokeStyle = 'rgba(255, 107, 125, .35)'; x.lineWidth = 1.5;
+      for (let k = 1; k < 4; k++) { x.beginPath(); x.arc(px, py, k * 8 + (time * 30) % 8, 0, 7); x.stroke(); }
+      x.fillStyle = '#ccd'; x.beginPath(); x.ellipse(px, py, 3, 1.4, time * 40, 0, 7); x.fill();
+    } else {
+      const u = (cyc - .8) / .2, gap = Math.max(0, 1 - u * 4) * 30;
+      x.fillStyle = '#c98e6a';
+      for (const d of [-1, 1]) { x.beginPath(); x.ellipse(px + d * (gap + 12), py, 12, 22, d * .2, 0, 7); x.fill(); }
+      x.font = `900 ${Math.round(h * .12)}px system-ui, "Noto Sans Devanagari", sans-serif`; x.textAlign = 'center';
+      x.fillStyle = '#ffd166'; x.fillText('मारा!', px, py - 34);
+    }
+  }
+  // a metro door from above, people squeezing through
+  const dt2 = document.getElementById('dhakThumb');
+  const crowdDots = Array.from({ length: 34 }, (_, i) => ({ s: i * 0.37, c: ['#e0566b', '#6bc0e0', '#7bd389', '#b58cf0', '#f09a5a', '#e8e8e8', '#5a6fd6'][i % 7], side: i % 2 }));
+  function dthumb(time) {
+    const s = sized(dt2); if (!s) return; const [x, w, h] = s;
+    const dy = h * 0.5;
+    x.fillStyle = '#c7ced8'; x.fillRect(0, 0, w, dy);
+    x.fillStyle = '#4a4f5a'; x.fillRect(0, dy, w, h - dy);
+    x.fillStyle = '#e8c22a'; x.fillRect(0, dy + h * .08, w, 4);
+    const open = reduce ? 1 : Math.min(1, Math.max(0, Math.sin(time * 0.9) * 1.6));
+    const half = w * .14;
+    x.fillStyle = '#e4e8ee'; x.fillRect(0, dy - 3, w / 2 - half, 6); x.fillRect(w / 2 + half, dy - 3, w / 2, 6);
+    x.fillStyle = '#d0d6de'; x.fillRect(w / 2 - half - open * half, dy - 3, half, 6); x.fillRect(w / 2 + open * half, dy - 3, half, 6);
+    for (const d of crowdDots) {
+      const u = reduce ? 0.5 : ((time * .25 + d.s) % 1);
+      const inward = d.side ? 1 : -1;
+      const yy = dy - inward * h * (.42 - u * .84 * open) * (u < .5 || open > .3 ? 1 : 0.5);
+      const xx = w / 2 + Math.sin(d.s * 9) * (Math.abs(yy - dy) * 0.9 + 8);
+      x.fillStyle = d.c; x.beginPath(); x.ellipse(xx, yy, 8, 5, 0, 0, 7); x.fill();
+      x.fillStyle = '#1b1410'; x.beginPath(); x.arc(xx, yy, 3, 0, 7); x.fill();
+    }
+    x.strokeStyle = '#ffd23f'; x.lineWidth = 2;
+    x.beginPath(); x.arc(w / 2 + Math.sin(time * 2) * 6, dy + h * .25 - (reduce ? 0 : ((time * .25) % 1) * h * .3), 11, 0, 7); x.stroke();
+  }
   let last = 0;
   function frame(ms) {
     const time = ms / 1000, dt = Math.min(.05, time - last); last = time;
@@ -300,13 +403,16 @@
     jthumb(time);
     sthumb(time);
     pthumb(time);
+    cthumb(time);
+    mthumb(time);
+    dthumb(time);
     boardNow = ms;
     spinFrame(dt, ms);
     requestAnimationFrame(frame);
   }
   /* ---------- the billboard: lottery reels that land on the visit count ---------- */
   const COUNTER = 'https://kahaan.goatcounter.com';
-  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', jhappad: '/lappad/jhappad/', seeti: '/lappad/seeti/', patang: '/lappad/patang/' }; // every experiment's page, for the total
+  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', jhappad: '/lappad/jhappad/', seeti: '/lappad/seeti/', patang: '/lappad/patang/', chillao: '/lappad/chillao/', machhar: '/lappad/machhar/', dhakka: '/lappad/dhakka/' }; // every experiment's page, for the total
   const board = document.getElementById('board'), reelsEl = document.getElementById('reels'), sub = document.getElementById('boardSub');
   let reels = [];
   function layout(digits) {
@@ -369,8 +475,8 @@
   let boardNow = 0;
   (async () => {
     try {
-      const [hub, rico, jhap, seeti, patang] = await Promise.all([countOf(PAGES.hub), countOf(PAGES.rico), countOf(PAGES.jhappad), countOf(PAGES.seeti), countOf(PAGES.patang)]);
-      const total = hub + rico + jhap + seeti + patang;
+      const [hub, rico, jhap, seeti, patang, chil, mach, dhak] = await Promise.all(['hub', 'rico', 'jhappad', 'seeti', 'patang', 'chillao', 'machhar', 'dhakka'].map(k => countOf(PAGES[k])));
+      const total = hub + rico + jhap + seeti + patang + chil + mach + dhak;
       setTimeout(() => {
         land(total, boardNow);
         // GoatCounter adds a visit a little while after it happens, so this one is not in the total yet
@@ -381,7 +487,7 @@
       pl.textContent = `${rico.toLocaleString('en-IN')} visits`; pl.classList.add('on');
       const jp = document.getElementById('jhapPlays');
       jp.textContent = `${jhap.toLocaleString('en-IN')} visits`; jp.classList.add('on');
-      for (const [id, n] of [['seetiPlays', seeti], ['patangPlays', patang]]) {
+      for (const [id, n] of [['seetiPlays', seeti], ['patangPlays', patang], ['chilPlays', chil], ['machPlays', mach], ['dhakPlays', dhak]]) {
         const el = document.getElementById(id); el.textContent = `${n.toLocaleString('en-IN')} visits`; el.classList.add('on');
       }
     } catch (_) {
