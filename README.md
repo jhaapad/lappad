@@ -18,6 +18,12 @@ Live at **https://jhaapad.github.io/lappad/** once GitHub Pages is switched on (
 
 Each experiment should stand on its own: no shared files between folders, so one can be changed or removed without touching the others. Link back to the shelf with `<a href="../">`.
 
+## Visit counter
+
+Every page loads GoatCounter (no cookies), counted on the `kahaan.goatcounter.com` site under the paths `/lappad/` and `/lappad/rico/`. The front page shows the total on a lottery-style billboard and Rico's own count on its card. Rico's drawing page counts visits but shows nothing.
+
+The billboard reads `https://kahaan.goatcounter.com/counter/<path>.json`, which works only while **Allow adding visitor counts on your website** is ticked in that GoatCounter site's settings. When you add an experiment, add its path to `PAGES` in `index.html` so it joins the total.
+
 ## Running locally
 
 Any static server works, for example:
