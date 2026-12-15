@@ -16,7 +16,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .meter { position: fixed; left: 50%; transform: translateX(-50%); top: calc(62px + env(safe-area-inset-top)); z-index: 2;
   display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 99px; background: var(--glass); border: 1px solid var(--line); pointer-events: none; }
-.meter-label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.meter-label { white-space: nowrap; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
 .meter-bar { position: relative; width: min(42vw, 260px); height: 10px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
 .meter-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 99px;
   background: linear-gradient(90deg, #7be0a8, #ffd36b 50%, #ff5c7a 80%, #ff2bd6); transition: width .12s; }
