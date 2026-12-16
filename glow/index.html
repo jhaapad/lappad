@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07060b">
+<meta name="description" content="Glow: paint with light. Your camera keeps every bright spot it sees, so a torch or phone screen waved in a dark room leaves glowing trails.">
+<title>Glow · paint with light · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060b'/%3E%3Cpath d='M12 40c6-18 14-20 20-10s12 10 20-12' stroke='%2366e3ff' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Glow</h1>
+  <button class="pill" id="btnTorch">Torch</button>
+  <button class="pill" id="btnGal">Gallery</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="out" aria-label="Your light painting"></canvas>
+  <video id="vid" playsinline muted hidden></video>
+  <div class="status" id="status"></div>
+  <div class="count" id="count" hidden></div>
+</main>
+
+<section class="dock">
+  <div class="info"><span id="iTime">0:00</span><span id="iMode">Brightest wins</span><span id="iThr">Light above 180</span></div>
+  <div class="ctrls">
+    <button class="chip" id="btnFlip" disabled>Flip</button>
+    <button class="chip" id="btnClear">Clear</button>
+    <button class="go" id="btnGo" disabled>Paint</button>
+    <button class="chip" id="btnSave" disabled>Save</button>
+    <button class="chip rec" id="btnRec" aria-pressed="false" disabled>● Rec</button>
+  </div>
+</section>
+
+<section class="card" id="start">
+  <h2>Glow</h2>
+  <p>Paint with light. Glow keeps every bright spot your camera sees, so a torch, a phone screen or glow sticks waved in a dark room leave glowing trails, like a long-exposure photo.</p>
+  <ul>
+    <li><b>Turn the lights down</b> and stand the phone somewhere still.</li>
+    <li><b>Press Paint</b> and wave a light. Use the back camera for a friend, or the front camera to paint yourself.</li>
+    <li><b>No torch?</b> Open Glow on a second phone and press Torch. Its screen becomes the light.</li>
+  </ul>
+  <div class="btns">
+    <button class="go" id="btnCam">Start the camera</button>
+    <button class="ghost" id="btnDemo">Try a demo</button>
+    <button class="ghost" id="btnBeTorch">Be the torch</button>
+  </div>
+  <small>Nothing leaves your phone. Pictures are kept in this browser until you save them.</small>
+</section>
+
+<section class="torch" id="torch" hidden>
+  <div class="tbar"><button class="pill" id="tExit">Exit</button><span id="tName">White</span><button class="pill" id="tMode">Solid</button></div>
+  <div class="thint" id="tHint">Tap to change colour. Hold the screen towards the camera and move.</div>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="glow.js?v=1"></script>
+</body>
+</html>

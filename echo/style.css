@@ -1,0 +1,14 @@
+:root { --bg: #050d0b; --panel: #0d1815; --hot: #40ffb0; --two: #3dc8ff; --gocol: #00140c; }
+#scope { position: absolute; inset: 0; width: 100%; height: 100%; }
+.readout { position: absolute; left: 0; right: 0; top: 6px; text-align: center; pointer-events: none; }
+.dist { font-size: clamp(44px, 13vw, 84px); font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.dist.unsure { color: var(--dim); font-size: clamp(30px, 8vw, 54px); }
+.conf { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; color: var(--dim); }
+.cbar { width: min(240px, 60vw); height: 7px; border-radius: 9px; background: rgba(255,255,255,.1); overflow: hidden; }
+.cbar span { display: block; height: 100%; width: 0; border-radius: 9px; background: var(--hot); transition: width .3s, background .3s; }
+.why { margin: 6px auto 0; max-width: 420px; font-size: 13px; color: var(--dim); padding: 0 16px; }
+.tip { text-align: center; font-size: 12px; color: var(--dim); margin-top: 8px; }
+.step { background: var(--chip); border-radius: 14px; padding: 10px 12px; margin: 10px 0; }
+.step b { display: block; margin-bottom: 4px; }
+.step p { margin: 0 0 8px; font-size: 13px; }
+.toast { top: auto; bottom: calc(150px + env(safe-area-inset-bottom)); }

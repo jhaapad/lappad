@@ -120,6 +120,30 @@
         <div class="tags"><span>motion</span><span>sound</span><span>6 styles</span><span>pace coach</span><span class="plays" id="stridePlays"></span></div>
       </div>
     </a>
+    <a class="card" href="./din/">
+      <canvas id="dinThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Din</h2>
+        <p>Go for a walk and Din paints your route by how loud each stretch was, from quiet lanes to honking junctions. Mark what you hear, then export a poster or GPX.</p>
+        <div class="tags"><span>maps</span><span>mic</span><span>no sound recorded</span><span>GPX</span><span class="plays" id="dinPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./glow/">
+      <canvas id="glowThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Glow</h2>
+        <p>Light painting with your camera. In a dark room, wave a torch or a phone screen and Glow stacks the light into trails, with mirror patterns, bloom and video.</p>
+        <div class="tags"><span>camera</span><span>kaleidoscope</span><span>gallery</span><span>phone torch</span><span class="plays" id="glowPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./echo/">
+      <canvas id="echoThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Echo</h2>
+        <p>Phone sonar. Echo chirps, listens for the bounce off a wall and guesses how far away it is, and it tells you honestly how sure it is.</p>
+        <div class="tags"><span>sound</span><span>mic</span><span>experimental</span><span>calibrate</span><span class="plays" id="echoPlays"></span></div>
+      </div>
+    </a>
     <div class="card soon">
       <div><b>More experiments coming</b>Each new one gets its own folder here.</div>
     </div>
@@ -266,6 +290,59 @@
     }
     if (reduce) return;
   }
+  // Din: a street route coloured by loudness
+  const dt2 = document.getElementById('dinThumb');
+  function dthumb(time) {
+    const z = sized(dt2); if (!z) return; const [x, w, h] = z;
+    x.fillStyle = '#15130f'; x.fillRect(0, 0, w, h);
+    x.strokeStyle = 'rgba(255,255,255,.06)'; x.lineWidth = 1;
+    for (let k = 1; k < 6; k++) { x.beginPath(); x.moveTo(0, h * k / 6); x.lineTo(w, h * k / 6 + h * .05); x.stroke(); x.beginPath(); x.moveTo(w * k / 6, 0); x.lineTo(w * k / 6 - w * .03, h); x.stroke(); }
+    const pts = [[.12,.8],[.3,.78],[.48,.76],[.6,.6],[.62,.4],[.78,.3],[.9,.22]], C = ['#3d9bff','#3ddc84','#ffd23d','#ff8a3d','#ff3d5a'];
+    const lv = [3, 4, 4, 2, 1, 0, 1];
+    x.lineCap = 'round'; x.lineWidth = Math.max(4, h * .05);
+    const prog = reduce ? pts.length : 1 + ((time * .8) % (pts.length + 1.5));
+    for (let i = 1; i < pts.length && i < prog; i++) {
+      const f = Math.min(1, prog - i), a = pts[i - 1], b = pts[i];
+      x.strokeStyle = C[lv[i]];
+      x.beginPath(); x.moveTo(a[0] * w, a[1] * h); x.lineTo((a[0] + (b[0] - a[0]) * f) * w, (a[1] + (b[1] - a[1]) * f) * h); x.stroke();
+    }
+    for (let k = 0; k < 28; k++) { const v = .5 + .5 * Math.sin(k * 1.7 + time * 6) * Math.sin(k * .37 + time); x.fillStyle = 'rgba(255,138,61,.55)'; x.fillRect(w * .06 + k * w * .02, h * .2 - v * h * .12, w * .012, v * h * .12); }
+  }
+  // Glow: light trails stacking up in the dark
+  const gt = document.getElementById('glowThumb');
+  function gthumb(time) {
+    const z = sized(gt); if (!z) return; const [x, w, h] = z;
+    x.fillStyle = '#05060a'; x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
+    const T = reduce ? 3 : time % 6;
+    for (let r = 0; r < 4; r++) {
+      x.strokeStyle = `hsla(${(190 + r * 45 + time * 20) % 360}, 100%, 62%, .8)`; x.lineWidth = Math.max(2, h * .025); x.shadowColor = x.strokeStyle; x.shadowBlur = 12;
+      x.beginPath();
+      for (let k = 0; k <= 80; k++) {
+        const u = k / 80 * Math.min(1, T / 4) * Math.PI * 2, a = u + r * Math.PI / 2;
+        const rr = h * (.12 + .22 * Math.abs(Math.sin(u * 2)));
+        const px = w / 2 + Math.cos(a) * rr, py = h / 2 + Math.sin(a) * rr;
+        k ? x.lineTo(px, py) : x.moveTo(px, py);
+      }
+      x.stroke();
+    }
+    x.shadowBlur = 0; x.globalCompositeOperation = 'source-over';
+  }
+  // Echo: a chirp going out and a ring coming back
+  const et = document.getElementById('echoThumb');
+  function ethumb(time) {
+    const z = sized(et); if (!z) return; const [x, w, h] = z;
+    x.fillStyle = '#04110d'; x.fillRect(0, 0, w, h);
+    const ox = w * .18, oy = h / 2, wall = w * .82, T = reduce ? .6 : (time % 2.4) / 2.4;
+    x.fillStyle = 'rgba(64,255,176,.18)'; x.fillRect(wall, h * .1, w * .03, h * .8);
+    x.lineWidth = 2;
+    const out = T < .5 ? T * 2 : 1, back = T < .5 ? 0 : (T - .5) * 2;
+    if (T < .5) for (let k = 0; k < 3; k++) { const r = out * (wall - ox) - k * 10; if (r <= 0) continue; x.strokeStyle = `rgba(64,255,176,${.8 - k * .25})`; x.beginPath(); x.arc(ox, oy, r, -.6, .6); x.stroke(); }
+    else for (let k = 0; k < 3; k++) { const r = back * (wall - ox) - k * 10; if (r <= 0) continue; x.strokeStyle = `rgba(61,200,255,${(.8 - k * .25) * (1 - back * .6)})`; x.beginPath(); x.arc(wall, oy, r, Math.PI - .6, Math.PI + .6); x.stroke(); }
+    x.fillStyle = '#d8fff0'; x.beginPath(); x.roundRect ? x.roundRect(ox - h * .07, oy - h * .14, h * .14, h * .28, 4) : x.rect(ox - h * .07, oy - h * .14, h * .14, h * .28); x.fill();
+    x.fillStyle = '#40ffb0'; x.font = `600 ${Math.round(h * .13)}px system-ui, sans-serif`; x.textAlign = 'center';
+    x.fillText(T > .9 || reduce ? '1.6 m' : '', (ox + wall) / 2, h * .9);
+  }
   let last = 0;
   function frame(ms) {
     const time = ms / 1000, dt = Math.min(.05, time - last); last = time;
@@ -279,14 +356,14 @@
       s.style.transform = reduce ? '' : `translateY(${-Math.max(0, Math.sin(time * 2.4 - i * .5)) * 10}px)`;
     });
     thumb(time);
-    bthumb(time); pthumb(time); kthumb(time); sthumb(time); wthumb(time);
+    bthumb(time); pthumb(time); kthumb(time); sthumb(time); wthumb(time); dthumb(time); gthumb(time); ethumb(time);
     boardNow = ms;
     spinFrame(dt, ms);
     requestAnimationFrame(frame);
   }
   /* ---------- the billboard: lottery reels that land on the visit count ---------- */
   const COUNTER = 'https://kahaan.goatcounter.com';
-  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', blitz: '/lappad/blitz/', prism: '/lappad/prism/', knock: '/lappad/knock/', scrawl: '/lappad/scrawl/', stride: '/lappad/stride/' };
+  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', blitz: '/lappad/blitz/', prism: '/lappad/prism/', knock: '/lappad/knock/', scrawl: '/lappad/scrawl/', stride: '/lappad/stride/', din: '/lappad/din/', glow: '/lappad/glow/', echo: '/lappad/echo/' };
   // pages that used to be on the shelf: their visits still count toward the total
   const RETIRED = ['/lappad/jhappad/', '/lappad/seeti/', '/lappad/patang/', '/lappad/chillao/', '/lappad/machhar/', '/lappad/dhakka/', '/lappad/yoink/'];
   const board = document.getElementById('board'), reelsEl = document.getElementById('reels'), sub = document.getElementById('boardSub');
@@ -356,8 +433,8 @@
   let boardNow = 0;
   (async () => {
     try {
-      const [hub, rico, blitz, prism, knock, scrawl, stride, ...old] = await Promise.all([PAGES.hub, PAGES.rico, PAGES.blitz, PAGES.prism, PAGES.knock, PAGES.scrawl, PAGES.stride, ...RETIRED].map(p => countOf(p).catch(() => 0)));
-      const total = hub + rico + blitz + prism + knock + scrawl + stride + old.reduce((x, y) => x + y, 0);
+      const [hub, rico, blitz, prism, knock, scrawl, stride, din, glow, echo, ...old] = await Promise.all([PAGES.hub, PAGES.rico, PAGES.blitz, PAGES.prism, PAGES.knock, PAGES.scrawl, PAGES.stride, PAGES.din, PAGES.glow, PAGES.echo, ...RETIRED].map(p => countOf(p).catch(() => 0)));
+      const total = hub + rico + blitz + prism + knock + scrawl + stride + din + glow + echo + old.reduce((x, y) => x + y, 0);
       if (!total && !hub) throw new Error('no answer');
       setTimeout(() => {
         land(total, boardNow);
@@ -365,7 +442,7 @@
         sub.textContent = `you are visitor No. ${(total + 1).toLocaleString('en-IN')}`; // each experiment's own count is on its card
         board.setAttribute('aria-label', `${total.toLocaleString('en-IN')} visits so far`);
       }, reduce ? 0 : 900);
-      for (const [id, n] of [['ricoPlays', rico], ['blitzPlays', blitz], ['prismPlays', prism], ['knockPlays', knock], ['scrawlPlays', scrawl], ['stridePlays', stride]]) {
+      for (const [id, n] of [['ricoPlays', rico], ['blitzPlays', blitz], ['prismPlays', prism], ['knockPlays', knock], ['scrawlPlays', scrawl], ['stridePlays', stride], ['dinPlays', din], ['glowPlays', glow], ['echoPlays', echo]]) {
         const el = document.getElementById(id); el.textContent = `${n.toLocaleString('en-IN')} visits`; el.classList.add('on');
       }
     } catch (_) {

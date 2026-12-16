@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0b10">
+<meta name="description" content="Din: take a walk and your route is painted on the map by how loud each stretch was, from quiet lanes to honking crossings.">
+<title>Din · a map of how loud your walk was · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0b10'/%3E%3Cpath d='M10 44c8-2 10-20 18-20s8 16 14 14 6-18 12-20' stroke='%23ff6a3d' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Din</h1>
+  <button class="pill" id="btnLocate" aria-label="Go to my location">◎</button>
+  <button class="pill" id="btnWalks">Walks</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage">
+  <div id="map" aria-label="Map of your walk"></div>
+  <div class="status" id="status"></div>
+</main>
+
+<section class="dock">
+  <div class="meter">
+    <div class="now"><b id="mNum">–</b><span id="mUnit">level</span></div>
+    <div class="mid">
+      <div class="band" id="mBand">Not listening</div>
+      <canvas id="spark" aria-label="Loudness over the last minute"></canvas>
+    </div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="stats">
+    <div><b id="sDist">0 m</b><small>walked</small></div>
+    <div><b id="sTime">0:00</b><small>time</small></div>
+    <div><b id="sAvg">–</b><small>average</small></div>
+    <div><b id="sMax">–</b><small>loudest</small></div>
+  </div>
+  <div class="ctrls">
+    <button class="chip" id="btnMark" disabled>Mark a spot</button>
+    <button class="go" id="btnGo">Start a walk</button>
+    <button class="chip" id="btnSum" disabled>Summary</button>
+  </div>
+</section>
+
+<section class="card" id="start">
+  <h2>Din</h2>
+  <p>Take a walk, and Din paints your route on the map by how loud each stretch was, from quiet lanes to honking crossings.</p>
+  <ul>
+    <li><b>Nothing is recorded.</b> Din only keeps a loudness number every few steps, and it stays on this phone.</li>
+    <li><b>Levels are relative</b> to your phone's microphone. To see real decibels, calibrate against a sound meter in Settings.</li>
+    <li><b>Keep the screen on</b> and this page open while you walk. Phones pause the microphone and location when the screen locks.</li>
+  </ul>
+  <div class="btns">
+    <button class="go" id="btnStartWalk">Start a walk</button>
+    <button class="ghost" id="btnDemo">Try a demo walk</button>
+    <button class="ghost" id="btnListen">Just listen</button>
+  </div>
+  <small>Din asks for your microphone and your location.</small>
+</section>
+
+<section class="tagbar" id="tagbar" hidden>
+  <div class="taghead">What's here?</div>
+  <div class="tags" id="tags"></div>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/leaflet/leaflet.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="din.js?v=1"></script>
+</body>
+</html>
