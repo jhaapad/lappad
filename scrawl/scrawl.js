@@ -8,7 +8,7 @@
   const D = {
     map: 'std', guide: true, color: '#3dffa8', lineW: 6,
     spacing: 1.4, slant: 0, stretch: 1, join: 'base', detail: 'normal', loop: false,
-    trim: true, trimLen: 40, tries: 6,
+    trim: true, trimLen: 40, tries: 6, align: true,
     units: 'km', walk: 5, run: 6, cycle: 18,
     wake: true, voice: false, buzz: true, offRoute: 40,
     gStops: 8, gpxType: 'trk'
@@ -304,14 +304,28 @@
     for (const p of A) s1 += nearestOnLine(p, r).d;
     for (const p of B) s2 += nearestOnLine(p, g).d;
     const mean = (s1 / A.length + s2 / B.length) / 2;
-    return { score: Math.round(100 * Math.exp(-mean / (0.25 * H))), mean };
+    return { score: Math.round(100 * Math.exp(-mean / (0.15 * H))), mean };
   }
+  // The main direction of the streets a route used, from 0 to 90 degrees.
+  function streetAngle(ll) {
+    const P = proj(ll[0]), xy = ll.map(P.xy), bins = new Float64Array(45);
+    for (let i = 1; i < xy.length; i++) {
+      const dx = xy[i][0] - xy[i - 1][0], dy = xy[i][1] - xy[i - 1][1], L = Math.hypot(dx, dy);
+      if (L < 5) continue;
+      const a = ((Math.atan2(dy, dx) * R2D) % 90 + 90) % 90; bins[Math.floor(a / 2) % 45] += L;
+    }
+    let best = 0, bi = 0;
+    for (let i = 0; i < 45; i++) { const v = bins[(i + 44) % 45] * .5 + bins[i] + bins[(i + 1) % 45] * .5; if (v > best) { best = v; bi = i; } }
+    return bi * 2 + 1;
+  }
+  function alignedRot(ll) { let r = ((-streetAngle(ll)) % 90 + 90) % 90; if (r >= 45) r -= 90; return Math.round(r); }
   async function makeRoute(variant, quiet) {
     const v = variant || {};
     const keep = { center: S.center, size: S.size, rot: S.rot };
     if (v.dx || v.dy) { const P = proj(S.center); S.center = P.ll([v.dx || 0, v.dy || 0]); }
     if (v.scale) S.size = Math.round(S.size * v.scale);
     if (v.drot) S.rot += v.drot;
+    if (v.rot != null) S.rot = v.rot;
     const guide = guideLL(), H = guideHeight(guide);
     const wps = waypoints(guide, H);
     if (wps.length < 2) { Object.assign(S, keep); throw new Error('Type a word first.'); }
@@ -329,15 +343,25 @@
     if (!S.center && !S.custom) S.center = [map.getCenter().lat, map.getCenter().lng];
     busy('Finding streets…');
     try {
-      const r = await makeRoute();
+      let r = await makeRoute();
+      if (S.set.align && !r.drawn && r.ll.length > 4) {
+        const ar = alignedRot(r.ll);
+        if (Math.abs(ar - S.rot) > 6) {
+          busy('Turning the word to match the streets…');
+          try {
+            const r2 = await makeRoute({ rot: ar }, true);
+            if (r2.fit > r.fit + 2) { r = r2; S.center = r2.center; S.rot = r2.rot; $('#rot').value = S.rot; persist(); setTimeout(() => toast(`Turned ${S.rot}° to match the streets here.`), 300); }
+          } catch (e) {}
+        }
+      }
       showRoute(r, true);
     } catch (e) { toast(e.message, 5000); }
     busy(false);
   }
   async function betterFit() {
     if (!S.route || S.route.drawn) return toast(S.route && S.route.drawn ? 'Better fit works on typed words. Redraw to change a drawing.' : 'Find a route first.');
-    const H = S.size, n = S.set.tries;
-    const all = [{ drot: 4 }, { drot: -4 }, { dx: H * .12 }, { dy: H * .12 }, { dx: -H * .12 }, { dy: -H * .12 }, { scale: 1.12 }, { scale: .9 }, { drot: 8 }, { drot: -8 }, { dx: H * .08, dy: H * .08 }, { dx: -H * .08, dy: -H * .08 }];
+    const H = S.size, n = S.set.tries, ar = alignedRot(S.route.ll), base = Math.abs(ar - S.rot) > 3 ? ar : S.rot;
+    const all = (base !== S.rot ? [{ rot: base }] : []).concat([{ rot: base + 4 }, { rot: base - 4 }, { rot: base, dx: H * .12 }, { rot: base, dy: H * .12 }, { rot: base, dx: -H * .12 }, { rot: base, dy: -H * .12 }, { rot: base, scale: 1.12 }, { rot: base, scale: .9 }, { rot: base + 8 }, { rot: base - 8 }, { rot: base, dx: H * .08, dy: H * .08 }, { rot: base, dx: -H * .08, dy: -H * .08 }]);
     let best = S.route, bestV = null;
     for (let i = 0; i < n && i < all.length; i++) {
       busy(`Trying position ${i + 1} of ${n} (best so far ${best.fit}%)…`);
@@ -699,6 +723,7 @@
       grp(b, 'Routing');
       toggle(b, 'Trim dead ends', 'trim', 'Cuts short out-and-back bits the router adds to reach points between streets.');
       range(b, 'Longest dead end to trim', 'trimLen', 10, 150, 5, v => fmtDist(v), 'Keep this below your smallest letter strokes.');
+      toggle(b, 'Turn the word to match the streets', 'align', 'After the first route, Scrawl checks which way the streets run and tries the word turned to match.');
       range(b, 'Better-fit tries', 'tries', 2, 12, 1, v => v + ' positions', 'Each try asks the free route server once or twice, so fewer is kinder.');
       grp(b, 'Speed and units');
       opts(b, 'Units', 'units', [['km', 'Kilometres'], ['mi', 'Miles']], null, () => { drawGuide(); if (S.route) showRoute(S.route); });
