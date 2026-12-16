@@ -80,52 +80,12 @@
         <div class="tags"><span>sound</span><span>physics</span><span>touch</span><span>4 modes</span><span>11 instruments</span><span class="plays" id="ricoPlays"></span></div>
       </div>
     </a>
-    <a class="card" href="./jhappad/">
-      <canvas id="jhapThumb" aria-hidden="true"></canvas>
+    <a class="card" href="./yoink/">
+      <canvas id="yoinkThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Jhappad <span lang="hi" style="color:#ff8fb1;font-weight:700">झापड़</span></h2>
-        <p>A face you slap, with real slap sounds. Pick from 15 faces, put a name on it, try slow motion or a 30 second round, then write out what is bothering you and burn it.</p>
-        <div class="tags"><span>touch</span><span>15 faces</span><span>6 modes</span><span>slow-mo</span><span>venting</span><span class="plays" id="jhapPlays"></span></div>
-      </div>
-    </a>
-    <a class="card" href="./seeti/">
-      <canvas id="seetiThumb" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Seeti <span lang="hi" style="color:#ffb36b;font-weight:700">सीटी</span></h2>
-        <p>Count the pressure cooker whistles. Too few and the dal is crunchy, too many and the lid goes to the ceiling.</p>
-        <div class="tags"><span>sound</span><span>pressure</span><span>chaos</span><span>like home mode</span><span class="plays" id="seetiPlays"></span></div>
-      </div>
-    </a>
-    <a class="card" href="./patang/">
-      <canvas id="patangThumb" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Patang <span lang="hi" style="color:#7fd6ff;font-weight:700">पतंग</span></h2>
-        <p>A rooftop kite fight. Cross strings, pull hard, cut the other kites and chase the ones that drift away.</p>
-        <div class="tags"><span>kite fight</span><span>touch</span><span>wind</span><span>काई पो छे</span><span class="plays" id="patangPlays"></span></div>
-      </div>
-    </a>
-    <a class="card" href="./chillao/">
-      <canvas id="chilThumb" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Chillao <span lang="hi" style="color:#ff8cc0;font-weight:700">चिल्लाओ</span></h2>
-        <p>Shout at the mic, or hold a button, to blow up a balloon creature. Let go and it flies round the room. Wait too long and it pops.</p>
-        <div class="tags"><span>mic</span><span>push your luck</span><span>raspberries</span><span class="plays" id="chilPlays"></span></div>
-      </div>
-    </a>
-    <a class="card" href="./machhar/">
-      <canvas id="machThumb" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Machhar <span lang="hi" style="color:#ff6b7d;font-weight:700">मच्छर</span></h2>
-        <p>Lights off, and something is buzzing near your ear. Hunt mosquitoes by sound, flick the light before someone tells you off, and clap.</p>
-        <div class="tags"><span>3D sound</span><span>headphones</span><span>clap or racket</span><span class="plays" id="machPlays"></span></div>
-      </div>
-    </a>
-    <a class="card" href="./dhakka/">
-      <canvas id="dhakThumb" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Dhakka <span lang="hi" style="color:#ffd23f;font-weight:700">धक्का</span></h2>
-        <p>A rush hour metro door from above. Push into the train before the doors shut, then push out again at your stop.</p>
-        <div class="tags"><span>crowd physics</span><span>touch</span><span>rush hour</span><span class="plays" id="dhakPlays"></span></div>
+        <h2>Yoink</h2>
+        <p>Hold to pull every scrap of junk in the room onto you, then let go and fling the lot at the things trying to eat you. Chain the wrecks, hit a frenzy, beat your best.</p>
+        <div class="tags"><span>physics</span><span>combos</span><span>endless waves</span><span>one more go</span><span class="plays" id="yoinkPlays"></span></div>
       </div>
     </a>
     <div class="card soon">
@@ -179,213 +139,38 @@
       tg.fillStyle = '#fff'; tg.beginPath(); tg.arc(x, y, 5, 0, 7); tg.fill();
     }
   }
-  // a jelly face that gets slapped every couple of seconds
-  const jt = document.getElementById('jhapThumb'), jg = jt.getContext('2d');
-  function jthumb(time) {
-    const w = jt.clientWidth, h = jt.clientHeight;
-    if (!w) return;
-    if (jt.width !== w * DPR) { jt.width = w * DPR; jt.height = h * DPR; }
-    jg.setTransform(DPR, 0, 0, DPR, 0, 0);
-    jg.fillStyle = '#1a0f14'; jg.fillRect(0, 0, w, h);
-    const cyc = reduce ? 0.9 : (time % 2.4) / 2.4, hit = 0.42;
-    const since = cyc - hit;
-    const wob = since > 0 ? Math.exp(-since * 9) * Math.sin(since * 60) : 0;
-    const side = Math.floor(time / 2.4) % 2 ? 1 : -1;
-    const cx = w / 2 + wob * 16 * side, cy = h * 0.56, R = h * 0.32;
-    jg.fillStyle = 'rgba(0,0,0,.35)'; jg.beginPath(); jg.ellipse(w / 2, cy + R * 1.05, R * 0.8, R * 0.13, 0, 0, 7); jg.fill();
-    const gr = jg.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R * 1.1);
-    gr.addColorStop(0, '#ffd3e1'); gr.addColorStop(.55, '#f06c98'); gr.addColorStop(1, '#a8204e');
-    jg.fillStyle = gr; jg.beginPath();
-    jg.ellipse(cx, cy, R * (1.08 + wob * .14), R * (0.96 - wob * .12), wob * .2 * side, 0, 7); jg.fill();
-    // face
-    const squint = since > 0 && since < .25;
-    jg.strokeStyle = '#2a0f18'; jg.fillStyle = '#fff'; jg.lineWidth = 2.5; jg.lineCap = 'round';
-    for (const s of [-1, 1]) {
-      const ex = cx + s * R * .33, ey = cy - R * .14;
-      if (squint) { jg.beginPath(); jg.moveTo(ex + s * R * .1, ey - R * .07); jg.lineTo(ex - s * R * .07, ey); jg.lineTo(ex + s * R * .1, ey + R * .07); jg.stroke(); }
-      else { jg.fillStyle = '#fff'; jg.beginPath(); jg.arc(ex, ey, R * .13, 0, 7); jg.fill(); jg.fillStyle = '#2a0f18'; jg.beginPath(); jg.arc(ex - side * R * .04, ey, R * .06, 0, 7); jg.fill(); }
-    }
-    if (squint) { jg.fillStyle = '#5a1222'; jg.beginPath(); jg.ellipse(cx, cy + R * .32, R * .1, R * .14, 0, 0, 7); jg.fill(); }
-    else { jg.beginPath(); jg.moveTo(cx - R * .16, cy + R * .3); jg.quadraticCurveTo(cx, cy + R * .42, cx + R * .16, cy + R * .3); jg.stroke(); }
-    // the cheek where it landed
-    if (since > 0) {
-      jg.fillStyle = `rgba(225, 20, 60, ${Math.min(.5, Math.exp(-since * 2) * .6)})`;
-      jg.beginPath(); jg.ellipse(cx - side * R * .55, cy + R * .1, R * .2, R * .26, 0, 0, 7); jg.fill();
-    }
-    // the hand swooping in
-    if (!reduce && cyc > .2 && cyc < .6) {
-      const u = (cyc - .2) / .4, hx = w / 2 - side * (w * .5 - u * (w * .5 - R * .6)), hy = cy + R * .05;
-      jg.save(); jg.translate(hx, hy); jg.rotate(side * -1.4); jg.globalAlpha = Math.min(1, (0.6 - cyc) * 6);
-      jg.fillStyle = '#ffcf9e';
-      jg.beginPath(); jg.ellipse(0, 6, 14, 16, 0, 0, 7); jg.fill();
-      for (const [fx, fl] of [[-11, 13], [-4, 17], [4, 17], [11, 14]]) { jg.beginPath(); jg.ellipse(fx, -12, 3.6, fl / 2 + 4, 0, 0, 7); jg.fill(); }
-      jg.restore();
-    }
-    if (since > 0 && since < .5) {
-      jg.save(); jg.globalAlpha = 1 - since * 2; jg.translate(cx + side * R * .2, cy - R * 1.05); jg.rotate(-.12 * side);
-      jg.font = `900 ${Math.round(R * .42)}px system-ui, "Noto Sans Devanagari", sans-serif`; jg.textAlign = 'center';
-      jg.lineWidth = 5; jg.strokeStyle = '#2a0f18'; jg.strokeText('थप्पड़!', 0, 0); jg.fillStyle = '#ffd36b'; jg.fillText('थप्पड़!', 0, 0);
-      jg.restore();
-    }
-  }
-  // a cooker that rocks, hisses and whistles
-  const st = document.getElementById('seetiThumb'), sg = st.getContext('2d');
-  function sthumb(time) {
-    const w = st.clientWidth, h = st.clientHeight;
-    if (!w) return;
-    if (st.width !== w * DPR) { st.width = w * DPR; st.height = h * DPR; }
-    sg.setTransform(DPR, 0, 0, DPR, 0, 0);
-    sg.fillStyle = '#17110c'; sg.fillRect(0, 0, w, h);
-    const cyc = reduce ? 0.2 : (time % 3) / 3, whistle = cyc > 0.7;
-    const sh = reduce ? 0 : (whistle ? Math.sin(time * 70) * 2 : Math.sin(time * 30) * cyc * 0.8);
-    const cx = w / 2 + sh, base = h * 0.86, R = Math.min(w * 0.22, h * 0.3);
-    // flame
-    for (let i = -3; i <= 3; i++) {
-      const fl = 8 + Math.sin(time * 13 + i) * 3;
-      sg.fillStyle = 'rgba(90,160,255,.8)'; sg.beginPath(); sg.ellipse(w / 2 + i * R * 0.22, base + 4, 3, fl, 0, 0, 7); sg.fill();
-    }
-    // body
-    const body = sg.createLinearGradient(cx - R, 0, cx + R, 0);
-    body.addColorStop(0, '#6d6f74'); body.addColorStop(.45, '#e4e6ea'); body.addColorStop(1, '#55575c');
-    sg.fillStyle = body; sg.beginPath(); sg.roundRect(cx - R, base - R * 1.3, R * 2, R * 1.3, [6, 6, 16, 16]); sg.fill();
-    sg.fillStyle = '#2a2a2e'; sg.fillRect(cx - R * 1.05, base - R * 1.38, R * 2.1, R * 0.14);
-    sg.fillStyle = '#222'; sg.beginPath(); sg.roundRect(cx + R * 0.9, base - R * 1.34, R * 1.1, R * 0.16, 5); sg.fill();
-    // weight lifts when it whistles
-    const lift = whistle && !reduce ? 4 + Math.sin(time * 50) * 2 : 0;
-    sg.fillStyle = '#1b1b1e'; sg.beginPath(); sg.roundRect(cx - R * 0.12, base - R * 1.62 - lift, R * 0.24, R * 0.26, 4); sg.fill();
-    // steam
-    if (whistle && !reduce) {
-      for (let i = 0; i < 9; i++) {
-        const u = ((time * 2.2 + i / 9) % 1);
-        sg.fillStyle = `rgba(255,255,255,${0.5 * (1 - u)})`;
-        sg.beginPath(); sg.arc(cx + Math.sin(i * 3 + time) * 12 * u, base - R * 1.7 - u * h * 0.45, 4 + u * 14, 0, 7); sg.fill();
-      }
-      sg.save(); sg.translate(cx + R * 0.9, h * 0.2); sg.rotate(-.1);
-      sg.font = `900 ${Math.round(R * .38)}px system-ui, "Noto Sans Devanagari", sans-serif`; sg.textAlign = 'center';
-      sg.lineWidth = 4; sg.strokeStyle = '#2a1408'; sg.strokeText('सीटी!', 0, 0); sg.fillStyle = '#ffb36b'; sg.fillText('सीटी!', 0, 0);
-      sg.restore();
-    }
-    // the count
-    const n = Math.floor(time / 3) % 5 + 1;
-    sg.font = `800 13px system-ui, sans-serif`; sg.textAlign = 'left'; sg.fillStyle = 'rgba(255,220,180,.85)';
-    sg.fillText('●'.repeat(n) + '○'.repeat(5 - n), 12, 22);
-  }
-  // two kites, one cuts the other
-  const pt = document.getElementById('patangThumb'), pg = pt.getContext('2d');
-  function kite(x, y, rot, col, s) {
-    pg.save(); pg.translate(x, y); pg.rotate(rot);
-    pg.fillStyle = col; pg.beginPath(); pg.moveTo(0, -s); pg.lineTo(s * .8, 0); pg.lineTo(0, s); pg.lineTo(-s * .8, 0); pg.closePath(); pg.fill();
-    pg.strokeStyle = 'rgba(0,0,0,.35)'; pg.lineWidth = 1; pg.beginPath(); pg.moveTo(0, -s); pg.lineTo(0, s); pg.moveTo(-s * .8, 0); pg.quadraticCurveTo(0, -s * .4, s * .8, 0); pg.stroke();
-    pg.fillStyle = col; pg.beginPath(); pg.moveTo(0, s); pg.lineTo(-4, s + 8); pg.lineTo(4, s + 8); pg.fill();
-    pg.restore();
-  }
-  function pthumb(time) {
-    const w = pt.clientWidth, h = pt.clientHeight;
-    if (!w) return;
-    if (pt.width !== w * DPR) { pt.width = w * DPR; pt.height = h * DPR; }
-    pg.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const sky = pg.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#ffb86b'); sky.addColorStop(1, '#ffe1a8');
-    pg.fillStyle = sky; pg.fillRect(0, 0, w, h);
-    // roofs
-    pg.fillStyle = '#5a3d33';
-    for (let i = 0; i < 7; i++) { const rw = w / 6, rh = h * (0.12 + (i * 37 % 10) / 60); pg.fillRect(i * rw - 6, h - rh, rw - 4, rh); }
-    const cyc = reduce ? 0.3 : (time % 4) / 4, cut = cyc > 0.55;
-    const ax = w * 0.2, ay = h * 0.86, bx = w * 0.82, by = h * 0.84;
-    const k1x = w * (0.42 + 0.06 * Math.sin(time * 1.3)), k1y = h * (0.3 + 0.05 * Math.sin(time * 2.1));
-    let k2x = w * (0.6 - 0.05 * Math.sin(time * 1.7)), k2y = h * (0.28 + 0.04 * Math.cos(time * 1.9));
-    if (cut) { const u = (cyc - 0.55) / 0.45; k2x += u * w * 0.3; k2y += u * u * h * 0.5; }
-    pg.lineWidth = 1.2;
-    pg.strokeStyle = 'rgba(40,20,20,.7)'; pg.beginPath(); pg.moveTo(ax, ay); pg.quadraticCurveTo(w * 0.36, h * 0.7, k1x, k1y + 10); pg.stroke();
-    if (!cut) { pg.beginPath(); pg.moveTo(bx, by); pg.quadraticCurveTo(w * 0.62, h * 0.68, k2x, k2y + 10); pg.stroke(); }
-    else { pg.beginPath(); pg.moveTo(bx, by); pg.lineTo(w * 0.62, h * 0.62); pg.stroke(); }
-    kite(k1x, k1y, Math.sin(time * 2) * .2, '#e8304a', 13);
-    kite(k2x, k2y, cut ? time * 4 : Math.cos(time * 2) * .2, '#2d7fe0', 13);
-    if (cut && !reduce) {
-      const u = (cyc - 0.55) / 0.45;
-      pg.save(); pg.globalAlpha = 1 - u; pg.translate(w / 2, h * 0.16);
-      pg.font = `900 ${Math.round(h * .13)}px system-ui, "Noto Sans Devanagari", sans-serif`; pg.textAlign = 'center';
-      pg.lineWidth = 4; pg.strokeStyle = '#3a1408'; pg.strokeText('काई पो छे!', 0, 0); pg.fillStyle = '#fff'; pg.fillText('काई पो छे!', 0, 0);
-      pg.restore();
-    }
-  }
   function sized(c) {
     const w = c.clientWidth, h = c.clientHeight;
     if (!w) return null;
     if (c.width !== w * DPR) { c.width = w * DPR; c.height = h * DPR; }
     const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); return [x, w, h];
   }
-  // a balloon creature that swells, wobbles and then shoots off
-  const ct = document.getElementById('chilThumb');
-  function cthumb(time) {
-    const s = sized(ct); if (!s) return; const [x, w, h] = s;
-    x.fillStyle = '#1f1238'; x.fillRect(0, 0, w, h);
-    const cyc = reduce ? 0.4 : (time % 4) / 4;
-    let cx = w / 2, cy = h * 0.55, sz = 1, rot = 0;
-    if (cyc < 0.6) sz = 1 + cyc * 2.6; else { const u = (cyc - 0.6) / 0.4; sz = 2.56 - u * 1.4; cx += Math.sin(u * 17) * w * 0.3; cy -= Math.sin(u * 3.1) * h * 0.35; rot = u * 14; }
-    const r = h * 0.11 * sz, shake = cyc > 0.5 && cyc < 0.6 ? (Math.random() - 0.5) * 4 : 0;
-    x.save(); x.translate(cx + shake, cy + shake); x.rotate(rot);
-    const gr = x.createRadialGradient(-r * .35, -r * .45, r * .05, 0, 0, r * 1.1);
-    gr.addColorStop(0, '#ffd0e6'); gr.addColorStop(.55, '#ff5fa2'); gr.addColorStop(1, '#a8205a');
-    x.fillStyle = gr; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill();
-    x.fillStyle = '#a8205a'; x.beginPath(); x.moveTo(-4, r); x.lineTo(4, r); x.lineTo(0, r + 8); x.fill();
-    x.fillStyle = '#fff';
-    for (const d of [-1, 1]) { x.beginPath(); x.arc(d * r * .33, -r * .12, h * .035 * Math.sqrt(sz), 0, 7); x.fill(); }
-    x.fillStyle = '#2a1238';
-    for (const d of [-1, 1]) { x.beginPath(); x.arc(d * r * .33, -r * .1, h * .017 * Math.sqrt(sz), 0, 7); x.fill(); }
-    x.beginPath(); x.ellipse(0, r * .3, h * .02 * Math.sqrt(sz), h * .03 * Math.sqrt(sz), 0, 0, 7); x.fill();
-    x.restore();
-    if (cyc > 0.6 && !reduce) {
-      x.font = `900 ${Math.round(h * .12)}px system-ui, sans-serif`; x.textAlign = 'center';
-      x.fillStyle = `rgba(255, 210, 74, ${1 - (cyc - 0.6) / 0.4})`; x.fillText('pbbbbt!', w / 2, h * 0.2);
+  // a little blob pulling junk in, then flinging it out
+  const yt = document.getElementById('yoinkThumb');
+  const bits = Array.from({ length: 70 }, (_, i) => ({ a: Math.random() * 6.283, d: .25 + Math.random() * .75, k: i % 4, s: .6 + Math.random() * .8 }));
+  function ythumb(time) {
+    const z = sized(yt); if (!z) return; const [x, w, h] = z;
+    x.fillStyle = '#06070c'; x.fillRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2, R = Math.min(w, h) * .62;
+    const ph = reduce ? .5 : (time * .45) % 1;                       // 0..0.7 pull in, 0.7..1 blast out
+    const pull = ph < .7 ? 1 - Math.pow(ph / .7, 2) : 0, out = ph >= .7 ? (ph - .7) / .3 : 0;
+    for (const b of bits) {
+      const r = ph < .7 ? (14 + b.d * R * pull) : (14 + out * R * 1.3 * b.s), a = b.a + (ph < .7 ? (1 - pull) * 2 : 2);
+      const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r * .75;
+      x.fillStyle = b.k === 3 ? '#ffd24a' : ['#c9d3e6', '#e3b071', '#8fd0e0'][b.k];
+      x.fillRect(px - 2.5, py - 2.5, 5, 5);
     }
-  }
-  // a dark room, a buzzing speck, and a clap
-  const mt = document.getElementById('machThumb');
-  function mthumb(time) {
-    const s = sized(mt); if (!s) return; const [x, w, h] = s;
-    x.fillStyle = '#07090f'; x.fillRect(0, 0, w, h);
-    x.fillStyle = 'rgba(90, 120, 190, .12)'; x.beginPath(); x.moveTo(w * .62, h * .1); x.lineTo(w * .85, h * .35); x.lineTo(w * .45, h); x.lineTo(w * .1, h); x.fill();
-    x.fillStyle = '#0e1a33'; x.fillRect(w * .62, h * .1, w * .23, h * .25);
-    x.fillStyle = '#f2ecd0'; x.beginPath(); x.arc(w * .78, h * .18, h * .04, 0, 7); x.fill();
-    const cyc = reduce ? 0.3 : (time % 3.5) / 3.5;
-    const mx = w * (.45 + .25 * Math.sin(time * 2.3) * Math.cos(time * .9)), my = h * (.45 + .2 * Math.sin(time * 3.1));
-    const px = cyc > .8 ? w * .45 : mx, py = cyc > .8 ? h * .5 : my;
-    // the buzz drawn as a wiggly sound trail
-    if (cyc < .8) {
-      x.strokeStyle = 'rgba(255, 107, 125, .35)'; x.lineWidth = 1.5;
-      for (let k = 1; k < 4; k++) { x.beginPath(); x.arc(px, py, k * 8 + (time * 30) % 8, 0, 7); x.stroke(); }
-      x.fillStyle = '#ccd'; x.beginPath(); x.ellipse(px, py, 3, 1.4, time * 40, 0, 7); x.fill();
-    } else {
-      const u = (cyc - .8) / .2, gap = Math.max(0, 1 - u * 4) * 30;
-      x.fillStyle = '#c98e6a';
-      for (const d of [-1, 1]) { x.beginPath(); x.ellipse(px + d * (gap + 12), py, 12, 22, d * .2, 0, 7); x.fill(); }
-      x.font = `900 ${Math.round(h * .12)}px system-ui, "Noto Sans Devanagari", sans-serif`; x.textAlign = 'center';
-      x.fillStyle = '#ffd166'; x.fillText('मारा!', px, py - 34);
+    if (out > 0 && out < .5) { x.strokeStyle = `rgba(102,240,255,${.6 - out})`; x.lineWidth = 3; x.beginPath(); x.arc(cx, cy, 14 + out * R, 0, 7); x.stroke(); }
+    const gr = x.createRadialGradient(cx - 4, cy - 5, 2, cx, cy, 18); gr.addColorStop(0, '#e9fdff'); gr.addColorStop(.5, '#66f0ff'); gr.addColorStop(1, '#2a7fd6');
+    x.fillStyle = gr; x.beginPath(); x.arc(cx, cy, 13, 0, 7); x.fill();
+    x.fillStyle = '#0b1020'; x.fillRect(cx - 6, cy - 4, 3, pull > .2 ? 2 : 5); x.fillRect(cx + 3, cy - 4, 3, pull > .2 ? 2 : 5);
+    // two monsters creeping in, knocked back by each blast
+    for (const [i, col] of [[0, '#ff5f8a'], [1, '#ffa24a']]) {
+      const base = i ? -1 : 1, d = (out > 0 ? .95 : .95 - ph * .35) * w * .45;
+      const ex = cx + base * d, ey = cy + (i ? -.18 : .2) * h;
+      x.fillStyle = col; x.beginPath(); for (let k = 0; k < 18; k++) { const aa = k * Math.PI / 9 + time, rr = k % 2 ? 11 : 15; x.lineTo(ex + Math.cos(aa) * rr, ey + Math.sin(aa) * rr); } x.fill();
+      x.fillStyle = '#fff'; x.beginPath(); x.arc(ex - 4, ey - 2, 3, 0, 7); x.arc(ex + 4, ey - 2, 3, 0, 7); x.fill();
     }
-  }
-  // a metro door from above, people squeezing through
-  const dt2 = document.getElementById('dhakThumb');
-  const crowdDots = Array.from({ length: 34 }, (_, i) => ({ s: i * 0.37, c: ['#e0566b', '#6bc0e0', '#7bd389', '#b58cf0', '#f09a5a', '#e8e8e8', '#5a6fd6'][i % 7], side: i % 2 }));
-  function dthumb(time) {
-    const s = sized(dt2); if (!s) return; const [x, w, h] = s;
-    const dy = h * 0.5;
-    x.fillStyle = '#c7ced8'; x.fillRect(0, 0, w, dy);
-    x.fillStyle = '#4a4f5a'; x.fillRect(0, dy, w, h - dy);
-    x.fillStyle = '#e8c22a'; x.fillRect(0, dy + h * .08, w, 4);
-    const open = reduce ? 1 : Math.min(1, Math.max(0, Math.sin(time * 0.9) * 1.6));
-    const half = w * .14;
-    x.fillStyle = '#e4e8ee'; x.fillRect(0, dy - 3, w / 2 - half, 6); x.fillRect(w / 2 + half, dy - 3, w / 2, 6);
-    x.fillStyle = '#d0d6de'; x.fillRect(w / 2 - half - open * half, dy - 3, half, 6); x.fillRect(w / 2 + open * half, dy - 3, half, 6);
-    for (const d of crowdDots) {
-      const u = reduce ? 0.5 : ((time * .25 + d.s) % 1);
-      const inward = d.side ? 1 : -1;
-      const yy = dy - inward * h * (.42 - u * .84 * open) * (u < .5 || open > .3 ? 1 : 0.5);
-      const xx = w / 2 + Math.sin(d.s * 9) * (Math.abs(yy - dy) * 0.9 + 8);
-      x.fillStyle = d.c; x.beginPath(); x.ellipse(xx, yy, 8, 5, 0, 0, 7); x.fill();
-      x.fillStyle = '#1b1410'; x.beginPath(); x.arc(xx, yy, 3, 0, 7); x.fill();
-    }
-    x.strokeStyle = '#ffd23f'; x.lineWidth = 2;
-    x.beginPath(); x.arc(w / 2 + Math.sin(time * 2) * 6, dy + h * .25 - (reduce ? 0 : ((time * .25) % 1) * h * .3), 11, 0, 7); x.stroke();
   }
   let last = 0;
   function frame(ms) {
@@ -400,19 +185,16 @@
       s.style.transform = reduce ? '' : `translateY(${-Math.max(0, Math.sin(time * 2.4 - i * .5)) * 10}px)`;
     });
     thumb(time);
-    jthumb(time);
-    sthumb(time);
-    pthumb(time);
-    cthumb(time);
-    mthumb(time);
-    dthumb(time);
+    ythumb(time);
     boardNow = ms;
     spinFrame(dt, ms);
     requestAnimationFrame(frame);
   }
   /* ---------- the billboard: lottery reels that land on the visit count ---------- */
   const COUNTER = 'https://kahaan.goatcounter.com';
-  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', jhappad: '/lappad/jhappad/', seeti: '/lappad/seeti/', patang: '/lappad/patang/', chillao: '/lappad/chillao/', machhar: '/lappad/machhar/', dhakka: '/lappad/dhakka/' }; // every experiment's page, for the total
+  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', yoink: '/lappad/yoink/' };
+  // pages that used to be on the shelf: their visits still count toward the total
+  const RETIRED = ['/lappad/jhappad/', '/lappad/seeti/', '/lappad/patang/', '/lappad/chillao/', '/lappad/machhar/', '/lappad/dhakka/'];
   const board = document.getElementById('board'), reelsEl = document.getElementById('reels'), sub = document.getElementById('boardSub');
   let reels = [];
   function layout(digits) {
@@ -465,7 +247,12 @@
     landedCount = 0; landing = true;
   }
   async function countOf(path) {
-    const res = await fetch(`${COUNTER}/counter/${encodeURIComponent(path)}.json`, { cache: 'no-store' });
+    // GoatCounter keeps a saved answer for each address for hours, and the plain
+    // address had saved "0" from before the counts were switched on. Asking for a
+    // date range from the start of 2026, with a stamp that changes every five
+    // minutes, gets a fresh count instead.
+    const fresh = Math.floor(Date.now() / 300000);
+    const res = await fetch(`${COUNTER}/counter/${encodeURIComponent(path)}.json?start=2026-01-01&v=${fresh}`, { cache: 'no-store' });
     if (res.status === 404) return 0; // no visits on that page yet
     if (!res.ok) throw new Error('counter ' + res.status);
     const j = await res.json();
@@ -475,19 +262,16 @@
   let boardNow = 0;
   (async () => {
     try {
-      const [hub, rico, jhap, seeti, patang, chil, mach, dhak] = await Promise.all(['hub', 'rico', 'jhappad', 'seeti', 'patang', 'chillao', 'machhar', 'dhakka'].map(k => countOf(PAGES[k])));
-      const total = hub + rico + jhap + seeti + patang + chil + mach + dhak;
+      const [hub, rico, yoink, ...old] = await Promise.all([PAGES.hub, PAGES.rico, PAGES.yoink, ...RETIRED].map(p => countOf(p).catch(() => 0)));
+      const total = hub + rico + yoink + old.reduce((x, y) => x + y, 0);
+      if (!total && !hub) throw new Error('no answer');
       setTimeout(() => {
         land(total, boardNow);
         // GoatCounter adds a visit a little while after it happens, so this one is not in the total yet
         sub.textContent = `you are visitor No. ${(total + 1).toLocaleString('en-IN')}`; // each experiment's own count is on its card
         board.setAttribute('aria-label', `${total.toLocaleString('en-IN')} visits so far`);
       }, reduce ? 0 : 900);
-      const pl = document.getElementById('ricoPlays');
-      pl.textContent = `${rico.toLocaleString('en-IN')} visits`; pl.classList.add('on');
-      const jp = document.getElementById('jhapPlays');
-      jp.textContent = `${jhap.toLocaleString('en-IN')} visits`; jp.classList.add('on');
-      for (const [id, n] of [['seetiPlays', seeti], ['patangPlays', patang], ['chilPlays', chil], ['machPlays', mach], ['dhakPlays', dhak]]) {
+      for (const [id, n] of [['ricoPlays', rico], ['yoinkPlays', yoink]]) {
         const el = document.getElementById(id); el.textContent = `${n.toLocaleString('en-IN')} visits`; el.classList.add('on');
       }
     } catch (_) {
