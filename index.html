@@ -80,14 +80,6 @@
         <div class="tags"><span>sound</span><span>physics</span><span>touch</span><span>4 modes</span><span>11 instruments</span><span class="plays" id="ricoPlays"></span></div>
       </div>
     </a>
-    <a class="card" href="./yoink/">
-      <canvas id="yoinkThumb" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Yoink</h2>
-        <p>Hold to pull every scrap of junk in the room onto you, then let go and fling the lot at the things trying to eat you. Chain the wrecks, hit a frenzy, beat your best.</p>
-        <div class="tags"><span>physics</span><span>combos</span><span>endless waves</span><span>one more go</span><span class="plays" id="yoinkPlays"></span></div>
-      </div>
-    </a>
     <a class="card" href="./blitz/">
       <canvas id="blitzThumb" aria-hidden="true"></canvas>
       <div class="body">
@@ -169,33 +161,6 @@
     if (c.width !== w * DPR) { c.width = w * DPR; c.height = h * DPR; }
     const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); return [x, w, h];
   }
-  // a little blob pulling junk in, then flinging it out
-  const yt = document.getElementById('yoinkThumb');
-  const bits = Array.from({ length: 70 }, (_, i) => ({ a: Math.random() * 6.283, d: .25 + Math.random() * .75, k: i % 4, s: .6 + Math.random() * .8 }));
-  function ythumb(time) {
-    const z = sized(yt); if (!z) return; const [x, w, h] = z;
-    x.fillStyle = '#06070c'; x.fillRect(0, 0, w, h);
-    const cx = w / 2, cy = h / 2, R = Math.min(w, h) * .62;
-    const ph = reduce ? .5 : (time * .45) % 1;                       // 0..0.7 pull in, 0.7..1 blast out
-    const pull = ph < .7 ? 1 - Math.pow(ph / .7, 2) : 0, out = ph >= .7 ? (ph - .7) / .3 : 0;
-    for (const b of bits) {
-      const r = ph < .7 ? (14 + b.d * R * pull) : (14 + out * R * 1.3 * b.s), a = b.a + (ph < .7 ? (1 - pull) * 2 : 2);
-      const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r * .75;
-      x.fillStyle = b.k === 3 ? '#ffd24a' : ['#c9d3e6', '#e3b071', '#8fd0e0'][b.k];
-      x.fillRect(px - 2.5, py - 2.5, 5, 5);
-    }
-    if (out > 0 && out < .5) { x.strokeStyle = `rgba(102,240,255,${.6 - out})`; x.lineWidth = 3; x.beginPath(); x.arc(cx, cy, 14 + out * R, 0, 7); x.stroke(); }
-    const gr = x.createRadialGradient(cx - 4, cy - 5, 2, cx, cy, 18); gr.addColorStop(0, '#e9fdff'); gr.addColorStop(.5, '#66f0ff'); gr.addColorStop(1, '#2a7fd6');
-    x.fillStyle = gr; x.beginPath(); x.arc(cx, cy, 13, 0, 7); x.fill();
-    x.fillStyle = '#0b1020'; x.fillRect(cx - 6, cy - 4, 3, pull > .2 ? 2 : 5); x.fillRect(cx + 3, cy - 4, 3, pull > .2 ? 2 : 5);
-    // two monsters creeping in, knocked back by each blast
-    for (const [i, col] of [[0, '#ff5f8a'], [1, '#ffa24a']]) {
-      const base = i ? -1 : 1, d = (out > 0 ? .95 : .95 - ph * .35) * w * .45;
-      const ex = cx + base * d, ey = cy + (i ? -.18 : .2) * h;
-      x.fillStyle = col; x.beginPath(); for (let k = 0; k < 18; k++) { const aa = k * Math.PI / 9 + time, rr = k % 2 ? 11 : 15; x.lineTo(ex + Math.cos(aa) * rr, ey + Math.sin(aa) * rr); } x.fill();
-      x.fillStyle = '#fff'; x.beginPath(); x.arc(ex - 4, ey - 2, 3, 0, 7); x.arc(ex + 4, ey - 2, 3, 0, 7); x.fill();
-    }
-  }
   // Blitz: words flashing in one spot, the focus letter in red
   const bt = document.getElementById('blitzThumb');
   const BW = ['read', 'faster', 'without', 'moving', 'your', 'eyes', 'one', 'word', 'at', 'a', 'time'];
@@ -257,7 +222,6 @@
       s.style.transform = reduce ? '' : `translateY(${-Math.max(0, Math.sin(time * 2.4 - i * .5)) * 10}px)`;
     });
     thumb(time);
-    ythumb(time);
     bthumb(time); pthumb(time); kthumb(time);
     boardNow = ms;
     spinFrame(dt, ms);
@@ -265,9 +229,9 @@
   }
   /* ---------- the billboard: lottery reels that land on the visit count ---------- */
   const COUNTER = 'https://kahaan.goatcounter.com';
-  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', yoink: '/lappad/yoink/', blitz: '/lappad/blitz/', prism: '/lappad/prism/', knock: '/lappad/knock/' };
+  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', blitz: '/lappad/blitz/', prism: '/lappad/prism/', knock: '/lappad/knock/' };
   // pages that used to be on the shelf: their visits still count toward the total
-  const RETIRED = ['/lappad/jhappad/', '/lappad/seeti/', '/lappad/patang/', '/lappad/chillao/', '/lappad/machhar/', '/lappad/dhakka/'];
+  const RETIRED = ['/lappad/jhappad/', '/lappad/seeti/', '/lappad/patang/', '/lappad/chillao/', '/lappad/machhar/', '/lappad/dhakka/', '/lappad/yoink/'];
   const board = document.getElementById('board'), reelsEl = document.getElementById('reels'), sub = document.getElementById('boardSub');
   let reels = [];
   function layout(digits) {
@@ -335,8 +299,8 @@
   let boardNow = 0;
   (async () => {
     try {
-      const [hub, rico, yoink, blitz, prism, knock, ...old] = await Promise.all([PAGES.hub, PAGES.rico, PAGES.yoink, PAGES.blitz, PAGES.prism, PAGES.knock, ...RETIRED].map(p => countOf(p).catch(() => 0)));
-      const total = hub + rico + yoink + blitz + prism + knock + old.reduce((x, y) => x + y, 0);
+      const [hub, rico, blitz, prism, knock, ...old] = await Promise.all([PAGES.hub, PAGES.rico, PAGES.blitz, PAGES.prism, PAGES.knock, ...RETIRED].map(p => countOf(p).catch(() => 0)));
+      const total = hub + rico + blitz + prism + knock + old.reduce((x, y) => x + y, 0);
       if (!total && !hub) throw new Error('no answer');
       setTimeout(() => {
         land(total, boardNow);
@@ -344,7 +308,7 @@
         sub.textContent = `you are visitor No. ${(total + 1).toLocaleString('en-IN')}`; // each experiment's own count is on its card
         board.setAttribute('aria-label', `${total.toLocaleString('en-IN')} visits so far`);
       }, reduce ? 0 : 900);
-      for (const [id, n] of [['ricoPlays', rico], ['yoinkPlays', yoink], ['blitzPlays', blitz], ['prismPlays', prism], ['knockPlays', knock]]) {
+      for (const [id, n] of [['ricoPlays', rico], ['blitzPlays', blitz], ['prismPlays', prism], ['knockPlays', knock]]) {
         const el = document.getElementById(id); el.textContent = `${n.toLocaleString('en-IN')} visits`; el.classList.add('on');
       }
     } catch (_) {
