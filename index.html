@@ -64,7 +64,7 @@
 <canvas id="dots" aria-hidden="true"></canvas>
 <main>
   <h1 id="title" aria-label="lappad"></h1>
-  <p class="lede">A shelf of small experiments by jhaapad. Things that make noise, move, and are fun to poke. Each one runs in the browser, on a phone, a tablet or a computer.</p>
+  <p class="lede">A shelf of experiments by jhaapad, some to play with and some to actually use. Each one runs in the browser, on a phone, a tablet or a computer.</p>
   <section class="board" id="board" aria-live="polite">
     <div class="bulbs" id="bulbs" aria-hidden="true"></div>
     <p class="board-label">visitors so far</p>
@@ -86,6 +86,30 @@
         <h2>Yoink</h2>
         <p>Hold to pull every scrap of junk in the room onto you, then let go and fling the lot at the things trying to eat you. Chain the wrecks, hit a frenzy, beat your best.</p>
         <div class="tags"><span>physics</span><span>combos</span><span>endless waves</span><span>one more go</span><span class="plays" id="yoinkPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./blitz/">
+      <canvas id="blitzThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Blitz</h2>
+        <p>A speed reader. Paste an article or open a file and read it one flash at a time, with your eye held still, at two or three times your normal pace. Test your speed, sprint, then check what stuck.</p>
+        <div class="tags"><span>reading</span><span>speed test</span><span>recall quiz</span><span>6 themes</span><span class="plays" id="blitzPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./prism/">
+      <canvas id="prismThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Prism</h2>
+        <p>Point your camera at anything and hear its colours. A beat sweeps the picture, the colours pick the chords, movement plays notes, and you can record a clip of it.</p>
+        <div class="tags"><span>camera</span><span>sound</span><span>4 ways to play</span><span>7 moods</span><span class="plays" id="prismPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./knock/">
+      <canvas id="knockThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Knock</h2>
+        <p>Drum on your desk and the mic turns each tap into a real drum. Layer loops, teach it your own sounds, add a groove or a bass line, and save it as a WAV.</p>
+        <div class="tags"><span>mic</span><span>looper</span><span>8 kits</span><span>WAV export</span><span class="plays" id="knockPlays"></span></div>
       </div>
     </a>
     <div class="card soon">
@@ -172,6 +196,54 @@
       x.fillStyle = '#fff'; x.beginPath(); x.arc(ex - 4, ey - 2, 3, 0, 7); x.arc(ex + 4, ey - 2, 3, 0, 7); x.fill();
     }
   }
+  // Blitz: words flashing in one spot, the focus letter in red
+  const bt = document.getElementById('blitzThumb');
+  const BW = ['read', 'faster', 'without', 'moving', 'your', 'eyes', 'one', 'word', 'at', 'a', 'time'];
+  function bthumb(time) {
+    const z = sized(bt); if (!z) return; const [x, w, h] = z;
+    x.fillStyle = '#0d0e14'; x.fillRect(0, 0, w, h);
+    const i = Math.floor((reduce ? 1 : time * 3.2) % BW.length), word = BW[i], piv = word.length < 2 ? 0 : word.length < 6 ? 1 : 2;
+    const fs = Math.round(h * .2); x.font = `600 ${fs}px Georgia, serif`; x.textBaseline = 'middle';
+    const pre = x.measureText(word.slice(0, piv)).width, mid = x.measureText(word[piv]).width, cx = w * .45;
+    x.fillStyle = '#eef0f6'; x.fillText(word.slice(0, piv), cx - pre - mid / 2, h * .46);
+    x.fillStyle = '#ff4d5e'; x.fillText(word[piv], cx - mid / 2, h * .46);
+    x.fillStyle = '#eef0f6'; x.fillText(word.slice(piv + 1), cx + mid / 2, h * .46);
+    x.fillStyle = 'rgba(255,255,255,.3)'; x.fillRect(cx - 1, h * .46 - fs * .95, 2, fs * .3); x.fillRect(cx - 1, h * .46 + fs * .65, 2, fs * .3);
+    x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(w * .15, h * .84, w * .7, 4);
+    x.fillStyle = '#ff4d5e'; x.fillRect(w * .15, h * .84, w * .7 * ((reduce ? .3 : time * .08) % 1), 4);
+    x.font = `600 ${Math.round(h * .07)}px system-ui`; x.fillStyle = 'rgba(255,255,255,.45)'; x.textAlign = 'right'; x.fillText('450 wpm', w * .85, h * .74); x.textAlign = 'left';
+  }
+  // Prism: a grid of colours with a beat sweeping across
+  const pt = document.getElementById('prismThumb');
+  function pthumb(time) {
+    const z = sized(pt); if (!z) return; const [x, w, h] = z;
+    x.fillStyle = '#07080d'; x.fillRect(0, 0, w, h);
+    const C = 16, R = 10, cw = w / C, ch = h / R, col = reduce ? 5 : Math.floor(time * 6) % C;
+    for (let c = 0; c < C; c++) for (let r = 0; r < R; r++) {
+      const hue = (200 + Math.sin(c * .35 + time * .4) * 90 + Math.cos(r * .5 - time * .3) * 60 + 360) % 360;
+      const lit = Math.sin(c * .5 + r * .7 + time * .8) > .2;
+      x.fillStyle = `hsla(${hue}, 80%, ${c === col && lit ? 70 : 45}%, ${lit ? (c === col ? 1 : .7) : .15})`;
+      x.fillRect(c * cw + 1.5, r * ch + 1.5, cw - 3, ch - 3);
+    }
+    x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(col * cw, 0, cw, h);
+  }
+  // Knock: a beat grid filling in as a playhead loops
+  const kt = document.getElementById('knockThumb');
+  const KB = [[0, 0], [0, 6], [0, 8], [1, 4], [1, 12], [1, 14], [3, 11], ...Array.from({ length: 8 }, (_, i) => [2, i * 2])];
+  const KC = ['#ff5d5d', '#ffb547', '#5fd3ff', '#b78cff'];
+  function kthumb(time) {
+    const z = sized(kt); if (!z) return; const [x, w, h] = z;
+    x.fillStyle = '#0d0c0a'; x.fillRect(0, 0, w, h);
+    const gx = w * .08, gw = w * .84, top = h * .16, rh = h * .17, step = (reduce ? 10 : time * 8) % 16;
+    for (let r = 0; r < 4; r++) { x.fillStyle = r % 2 ? 'rgba(255,255,255,.03)' : 'rgba(255,255,255,.06)'; x.fillRect(gx, top + r * rh, gw, rh); }
+    for (const [r, s] of KB) {
+      const near = ((step - s + 16) % 16) < 1;
+      x.fillStyle = KC[r]; x.globalAlpha = near ? 1 : .55;
+      x.fillRect(gx + s / 16 * gw + 2, top + r * rh + rh * .18, gw / 16 - 4, rh * .64);
+      if (near) { x.globalAlpha = .25; x.beginPath(); x.arc(gx + (s + .5) / 16 * gw, top + r * rh + rh / 2, rh * .9, 0, 7); x.fill(); }
+    }
+    x.globalAlpha = 1; x.fillStyle = '#fff'; x.fillRect(gx + step / 16 * gw - 1, top, 2, rh * 4);
+  }
   let last = 0;
   function frame(ms) {
     const time = ms / 1000, dt = Math.min(.05, time - last); last = time;
@@ -186,13 +258,14 @@
     });
     thumb(time);
     ythumb(time);
+    bthumb(time); pthumb(time); kthumb(time);
     boardNow = ms;
     spinFrame(dt, ms);
     requestAnimationFrame(frame);
   }
   /* ---------- the billboard: lottery reels that land on the visit count ---------- */
   const COUNTER = 'https://kahaan.goatcounter.com';
-  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', yoink: '/lappad/yoink/' };
+  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', yoink: '/lappad/yoink/', blitz: '/lappad/blitz/', prism: '/lappad/prism/', knock: '/lappad/knock/' };
   // pages that used to be on the shelf: their visits still count toward the total
   const RETIRED = ['/lappad/jhappad/', '/lappad/seeti/', '/lappad/patang/', '/lappad/chillao/', '/lappad/machhar/', '/lappad/dhakka/'];
   const board = document.getElementById('board'), reelsEl = document.getElementById('reels'), sub = document.getElementById('boardSub');
@@ -262,8 +335,8 @@
   let boardNow = 0;
   (async () => {
     try {
-      const [hub, rico, yoink, ...old] = await Promise.all([PAGES.hub, PAGES.rico, PAGES.yoink, ...RETIRED].map(p => countOf(p).catch(() => 0)));
-      const total = hub + rico + yoink + old.reduce((x, y) => x + y, 0);
+      const [hub, rico, yoink, blitz, prism, knock, ...old] = await Promise.all([PAGES.hub, PAGES.rico, PAGES.yoink, PAGES.blitz, PAGES.prism, PAGES.knock, ...RETIRED].map(p => countOf(p).catch(() => 0)));
+      const total = hub + rico + yoink + blitz + prism + knock + old.reduce((x, y) => x + y, 0);
       if (!total && !hub) throw new Error('no answer');
       setTimeout(() => {
         land(total, boardNow);
@@ -271,7 +344,7 @@
         sub.textContent = `you are visitor No. ${(total + 1).toLocaleString('en-IN')}`; // each experiment's own count is on its card
         board.setAttribute('aria-label', `${total.toLocaleString('en-IN')} visits so far`);
       }, reduce ? 0 : 900);
-      for (const [id, n] of [['ricoPlays', rico], ['yoinkPlays', yoink]]) {
+      for (const [id, n] of [['ricoPlays', rico], ['yoinkPlays', yoink], ['blitzPlays', blitz], ['prismPlays', prism], ['knockPlays', knock]]) {
         const el = document.getElementById(id); el.textContent = `${n.toLocaleString('en-IN')} visits`; el.classList.add('on');
       }
     } catch (_) {

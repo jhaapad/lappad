@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05060a">
+<meta name="description" content="Prism: point your camera at anything and the colours and movement in front of you play as live music.">
+<title>Prism · colour into music · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060a'/%3E%3Cg%3E%3Crect x='10' y='14' width='10' height='10' rx='2' fill='%23ff5f6d'/%3E%3Crect x='22' y='26' width='10' height='10' rx='2' fill='%23ffc35a'/%3E%3Crect x='34' y='18' width='10' height='10' rx='2' fill='%2350e3a4'/%3E%3Crect x='46' y='34' width='10' height='10' rx='2' fill='%234aa8ff'/%3E%3Crect x='28' y='42' width='10' height='10' rx='2' fill='%23b66bff'/%3E%3C/g%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="What the camera sees, as a grid of coloured notes"></canvas>
+<video id="vid" playsinline muted hidden></video>
+
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Prism</h1>
+  <span class="pill" id="keyPill" hidden></span>
+  <button class="pill rec" id="btnRec" hidden aria-label="Record a clip"><i></i><span>Rec</span></button>
+  <button class="pill icon" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<section class="card" id="start">
+  <h2>Prism</h2>
+  <p>Point your camera at anything. The colours in front of you become notes, and movement becomes rhythm.</p>
+  <ul>
+    <li><b>Scan</b> sweeps across the picture like sheet music.</li>
+    <li><b>Chords</b> turns the room's main colour into harmony.</li>
+    <li><b>Wave</b> plays wherever something moves. Wave your hands.</li>
+    <li><b>Follow</b> tracks one colour you tap, like a theremin.</li>
+  </ul>
+  <div class="btns">
+    <button class="go" id="btnCam">Use the camera</button>
+    <label class="ghost" for="photo">Use a photo<input type="file" id="photo" accept="image/*" hidden></label>
+    <button class="ghost" id="btnDemo">Play the demo</button>
+  </div>
+  <small id="startNote">The picture never leaves your phone. Turn the sound up.</small>
+</section>
+
+<nav class="dock" id="dock" hidden>
+  <div class="seg" id="modes" role="group" aria-label="Mode">
+    <button data-m="scan" class="on">Scan</button><button data-m="chords">Chords</button><button data-m="wave">Wave</button><button data-m="follow">Follow</button>
+  </div>
+  <div class="row">
+    <button class="pill" id="btnMood" aria-label="Change mood">Mood: <b id="moodName">Dreamy</b></button>
+    <button class="pill icon" id="btnPlay" aria-label="Pause">❚❚</button>
+    <button class="pill icon" id="btnFreeze" aria-label="Freeze the picture">❄</button>
+    <button class="pill icon" id="btnFlip" aria-label="Switch camera">⟲</button>
+  </div>
+</nav>
+<p class="toast" id="toast" aria-live="polite"></p>
+
+<aside class="panel" id="panel" hidden aria-label="Settings">
+  <div class="panel-head"><h2>Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</aside>
+
+<script src="prism.js"></script>
+</body>
+</html>

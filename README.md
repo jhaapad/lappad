@@ -10,6 +10,9 @@ Live at **https://jhaapad.github.io/lappad/** once GitHub Pages is switched on (
 | --- | --- |
 | [`rico/`](rico/) | **Ricochet**, a music machine you draw. Draw strings, drop balls, and every bounce plays a note. Four modes (Classic, Meditation, Chaos, Berserk), a Minimal look and eleven instruments. |
 | [`yoink/`](yoink/) | **Yoink**, a junk magnet brawl. Hold to pull every scrap of junk in the room onto you, then let go to fling it at the monsters trying to eat you. A coat of junk is your armour, wrecked monsters burst into more junk, long chains start a frenzy, and the waves never stop. |
+| [`blitz/`](blitz/) | **Blitz**, a speed reader. Paste text or open a file and read it one flash at a time with the focus letter held in one spot, or in a flowing view with a moving highlight. Speed test, sprints, a recall quiz, reading stats, 6 themes and 6 fonts. |
+| [`prism/`](prism/) | **Prism**, colour to music with the camera. Four ways to play (scan, chords, wave, follow), 7 moods, 12 scales, 5 looks, drums, echo, reverb and clip recording. Works with a photo or a demo if there is no camera. |
+| [`knock/`](knock/) | **Knock**, a desk drummer. The mic hears taps on a table and turns them into kick, snare, hat and perc, then loops them in layers. Teach it your own sounds, use them as a kit, add a groove or a bass line, share a link or save a WAV. |
 
 Earlier experiments (Jhappad, Seeti, Patang, Chillao, Machhar and Dhakka) were taken off the shelf on 16 December 2026. They are still in the git history if you ever want one back.
 
@@ -23,7 +26,7 @@ Each experiment should stand on its own: no shared files between folders, so one
 
 ## Visit counter
 
-Every page loads GoatCounter (no cookies), counted on the `kahaan.goatcounter.com` site under the paths `/lappad/`, `/lappad/rico/` and `/lappad/yoink/`. Visits to the experiments that were taken off the shelf still count toward the total. The front page shows the total on a lottery-style billboard and each experiment's own count on its card. The experiment pages count visits but show nothing. Only the page address is counted.
+Every page loads GoatCounter (no cookies), counted on the `kahaan.goatcounter.com` site under the paths `/lappad/`, `/lappad/rico/`, `/lappad/yoink/`, `/lappad/blitz/`, `/lappad/prism/` and `/lappad/knock/`. Visits to the experiments that were taken off the shelf still count toward the total. The front page shows the total on a lottery-style billboard and each experiment's own count on its card. The experiment pages count visits but show nothing. Only the page address is counted.
 
 The billboard reads `https://kahaan.goatcounter.com/counter/<path>.json`, which works only while **Allow adding visitor counts on your website** is ticked in that GoatCounter site's settings. When you add an experiment, add its path to `PAGES` in `index.html` so it joins the total.
 

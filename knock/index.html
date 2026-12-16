@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0c0a09">
+<meta name="description" content="Knock: tap on a table and the mic turns your taps into a drum loop you can layer, edit and export.">
+<title>Knock · a desk drummer · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0a09'/%3E%3Crect x='9' y='40' width='46' height='6' rx='3' fill='%23ff8a3d'/%3E%3Ccircle cx='24' cy='26' r='7' fill='%23ff5d5d'/%3E%3Cpath d='M38 16a14 14 0 0 1 0 20M44 11a21 21 0 0 1 0 30' stroke='%23ffb547' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Knock</h1>
+  <button class="pill" id="btnTempo" aria-label="Tempo"><b id="bpmTxt">96</b> bpm</button>
+  <button class="pill icon" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main id="app">
+  <section class="scope">
+    <canvas id="scope" aria-hidden="true"></canvas>
+    <div class="big" id="big" aria-live="polite"></div>
+    <div class="micstate" id="micState">Mic off</div>
+  </section>
+
+  <section class="loop">
+    <canvas id="roll" aria-label="Your loop. Tap a square to add or remove a hit."></canvas>
+  </section>
+
+  <div class="transport">
+    <button class="tbtn rec" id="btnRec" aria-label="Record a layer"><i></i><span>Record</span></button>
+    <button class="tbtn" id="btnPlay" aria-label="Play">▶</button>
+    <button class="tbtn" id="btnUndo" aria-label="Remove the last layer">↶</button>
+    <button class="tbtn" id="btnClear" aria-label="Clear everything">✕</button>
+  </div>
+
+  <div class="layers" id="layers" aria-label="Layers"></div>
+
+  <section class="pads" id="pads">
+    <button class="pad" data-p="0"><b>Kick</b><small>A</small></button>
+    <button class="pad" data-p="1"><b>Snare</b><small>S</small></button>
+    <button class="pad" data-p="2"><b>Hat</b><small>D</small></button>
+    <button class="pad" data-p="3"><b>Perc</b><small>F</small></button>
+  </section>
+
+  <div class="extras">
+    <button class="chip" id="btnTeach">Teach my sounds</button>
+    <button class="chip" id="btnFill">Add a groove</button>
+    <button class="chip" id="btnBass">Add bass</button>
+    <button class="chip" id="btnKit">Kit: <b id="kitName">Acoustic</b></button>
+    <button class="chip" id="btnWav">Save as WAV</button>
+    <button class="chip" id="btnShare">Copy link</button>
+  </div>
+</main>
+
+<section class="card" id="start">
+  <h2>Knock</h2>
+  <p>Tap a table, drum your fingers, click your tongue. Knock hears every hit and turns it into a drum.</p>
+  <ul>
+    <li>Press <b>Record</b>, wait for the count of four, and knock out a beat.</li>
+    <li>It loops. Record again to layer hats, claps, anything on top.</li>
+    <li><b>Teach my sounds</b> tells Knock which knock is the kick and which is the snare. It can even use your knocks as the drum kit.</li>
+  </ul>
+  <div class="btns">
+    <button class="go" id="btnMic">Use the mic</button>
+    <button class="ghost" id="btnNoMic">Just use the pads</button>
+  </div>
+  <small id="startNote">Sound never leaves your phone. Headphones help when you layer over a loud loop.</small>
+</section>
+
+<section class="card" id="teach" hidden>
+  <h2 id="teachHead">Teach Knock</h2>
+  <p id="teachText"></p>
+  <div class="dots" id="teachDots"></div>
+  <div class="btns row">
+    <button class="ghost" id="btnTeachSkip">Skip this sound</button>
+    <button class="ghost" id="btnTeachCancel">Cancel</button>
+  </div>
+</section>
+
+<section class="card" id="latency" hidden>
+  <h2>Timing check</h2>
+  <p id="latText">Knock taps out eight clicks. Knock on the table in time with them.</p>
+  <div class="dots" id="latDots"></div>
+  <div class="btns row"><button class="go" id="btnLatGo">Start</button><button class="ghost" id="btnLatCancel">Cancel</button></div>
+</section>
+
+<p class="toast" id="toast" aria-live="polite"></p>
+
+<aside class="panel" id="panel" hidden aria-label="Settings">
+  <div class="panel-head"><h2>Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</aside>
+
+<script src="knock.js"></script>
+</body>
+</html>

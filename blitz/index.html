@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c10">
+<meta name="description" content="Blitz: a speed reader. Paste anything and read it one flash at a time, at two or three times your normal speed.">
+<title>Blitz · a speed reader · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c10'/%3E%3Cpath d='M32 10v8M32 46v8' stroke='%23ffffff55' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' font-weight='700' text-anchor='middle' fill='%23f3f0e8'%3Eb%3Ctspan fill='%23ff4d5e'%3El%3C/tspan%3Eitz%3C/text%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-night">
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Bl<b>i</b>tz</h1>
+  <button class="chip" id="btnLib" hidden>Library</button>
+  <button class="chip icon" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<!-- start screen -->
+<main id="setup" class="view">
+  <section class="intro">
+    <p class="lede">Paste anything and read it one flash at a time. Your eyes stop jumping, so you can read two or three times faster.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+  <section class="input">
+    <label for="txt" class="sr">Text to read</label>
+    <textarea id="txt" placeholder="Paste an article, an essay, notes, a chapter…" spellcheck="false"></textarea>
+    <div class="row wrap">
+      <button class="chip" id="btnPaste">Paste</button>
+      <label class="chip" for="file">Open a file<input type="file" id="file" accept=".txt,.md,.html,.htm,.srt,.vtt,.csv,text/*" hidden></label>
+      <button class="chip" id="btnClear">Clear</button>
+      <span class="meta" id="txtMeta"></span>
+    </div>
+    <div class="row wrap samples" id="samples"></div>
+  </section>
+  <section class="go-row">
+    <div class="wpm-pick">
+      <label for="wpmQuick">Speed</label>
+      <input type="range" id="wpmQuick" min="100" max="1200" step="25">
+      <output id="wpmQuickOut"></output>
+    </div>
+    <button class="go" id="btnGo" disabled>Start reading</button>
+    <div class="row wrap center">
+      <button class="chip" id="btnSprint">60 second sprint</button>
+      <button class="chip" id="btnTest">Test my normal speed</button>
+    </div>
+  </section>
+  <section class="recent" id="recentBox" hidden>
+    <h2>Carry on reading</h2>
+    <ul id="recent"></ul>
+  </section>
+</main>
+
+<!-- reader -->
+<main id="reader" class="view" hidden>
+  <div class="stage" id="stage" aria-live="off">
+    <div class="tick top-tick" aria-hidden="true"></div>
+    <div class="word" id="word" aria-hidden="true"><span id="wPre"></span><span id="wOrp" class="orp"></span><span id="wPost"></span></div>
+    <div class="tick bottom-tick" aria-hidden="true"></div>
+    <div class="flow" id="flow" hidden></div>
+    <p class="ctx" id="ctx"></p>
+    <div class="hint" id="hint">Tap the middle to start or pause · left side goes back a sentence · right side skips one</div>
+    <div class="sprint" id="sprintClock" hidden></div>
+  </div>
+  <div class="dock">
+    <input type="range" id="scrub" min="0" max="100" value="0" aria-label="Position in the text">
+    <div class="row between small">
+      <span id="posTxt">0%</span><span id="leftTxt"></span>
+    </div>
+    <div class="row controls">
+      <button class="ctl" id="btnBack" aria-label="Back a sentence">⟲</button>
+      <button class="ctl" id="btnSlow" aria-label="Slower">−</button>
+      <button class="ctl play" id="btnPlay" aria-label="Play">▶</button>
+      <button class="ctl" id="btnFast" aria-label="Faster">+</button>
+      <button class="ctl" id="btnFwd" aria-label="Skip a sentence">⟳</button>
+    </div>
+    <div class="row between small">
+      <span><b id="wpmNow">300</b> words a minute</span>
+      <span class="seg" role="group" aria-label="View">
+        <button id="modeWord" class="on">Flash</button><button id="modeFlow">Flow</button>
+      </span>
+    </div>
+  </div>
+</main>
+
+<!-- speed test -->
+<main id="test" class="view" hidden>
+  <section class="paper">
+    <p class="meta" id="testIntro">Read this the way you normally would, then press Done. No skimming.</p>
+    <div class="testtext" id="testText"></div>
+    <button class="go" id="btnTestDone">Done</button>
+  </section>
+</main>
+
+<!-- results and quiz -->
+<section class="card" id="done" hidden>
+  <h2 id="doneHead">Done</h2>
+  <div class="facts" id="doneFacts"></div>
+  <div id="quiz"></div>
+  <div class="row wrap center">
+    <button class="go" id="btnQuiz">Check what stuck</button>
+    <button class="chip" id="btnAgain">Read something else</button>
+  </div>
+</section>
+
+<!-- settings -->
+<aside class="panel" id="panel" hidden aria-label="Settings">
+  <div class="panel-head"><h2>Settings</h2><button class="chip" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</aside>
+
+<script src="blitz.js"></script>
+</body>
+</html>
