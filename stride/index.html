@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0a14">
+<meta name="description" content="Stride: put your phone in your pocket and walk. Every step plays a note, and your pace sets the tempo of the music.">
+<title>Stride · your walk makes the music · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0a14'/%3E%3Ccircle cx='22' cy='40' r='9' fill='%23ffb547'/%3E%3Ccircle cx='42' cy='24' r='9' fill='%23b07cff'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Stride</h1>
+  <button class="pill" id="btnHist">History</button>
+  <button class="pill" id="btnSet">Settings</button>
+</header>
+
+<main class="stage">
+  <canvas id="viz" aria-label="Visualizer. Tap here to take a step by hand."></canvas>
+  <div class="status" id="status"></div>
+  <div class="autobar" id="autobar" hidden>
+    <span>Auto-walk</span><input type="range" id="autoPace" min="60" max="190" step="1" aria-label="Auto-walk pace"><b id="autoTxt">110</b><small>steps/min</small>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="stats">
+    <div><b id="sSteps">0</b><small>steps</small></div>
+    <div><b id="sCad">–</b><small>steps/min</small></div>
+    <div><b id="sBpm">–</b><small>tempo</small></div>
+    <div><b id="sDist">0 m</b><small>distance</small></div>
+    <div><b id="sTime">0:00</b><small>time</small></div>
+  </div>
+  <div class="ctrls">
+    <button class="chip" id="btnStyle">Lo-fi</button>
+    <button class="chip" id="btnCoach" aria-pressed="false">Coach</button>
+    <button class="go" id="btnGo">Start</button>
+    <button class="chip" id="btnAuto" aria-pressed="false">Auto-walk</button>
+    <button class="chip" id="btnRec" aria-pressed="false">● Rec</button>
+  </div>
+</section>
+
+<section class="card" id="start">
+  <h2>Stride</h2>
+  <p>Put your phone in your pocket and walk. Every step plays a note, and the faster you go, the faster the music gets. Speed up and more of the band joins in.</p>
+  <ul>
+    <li><b>Keep this page open.</b> Your phone stops sending steps when the screen locks, so Stride keeps the screen awake while it plays.</li>
+    <li><b>On iPhone</b>, tap Allow when Safari asks about motion and orientation.</li>
+    <li><b>No sensor?</b> Tap the screen, press Space, or switch on Auto-walk.</li>
+  </ul>
+  <div class="btns">
+    <button class="go" id="btnStartSteps">Start with my steps</button>
+    <button class="ghost" id="btnStartTap">Try it without walking</button>
+  </div>
+  <small>Turn your volume up, or use headphones. Nothing leaves your phone.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="stride.js"></script>
+</body>
+</html>

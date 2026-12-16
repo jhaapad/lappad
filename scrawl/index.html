@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f0d">
+<meta name="description" content="Scrawl: type a word and get a walking, running or cycling route whose GPS trace writes it on the map. Export to Strava, Google Maps and more.">
+<title>Scrawl · write words with your feet · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f0d'/%3E%3Cpath d='M12 46V18l10 14 10-14v28M40 18v28h14' stroke='%233dffa8' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Map"></div>
+
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Scrawl</h1>
+  <button class="pill icon" id="btnLocate" aria-label="Go to my location">◎</button>
+  <button class="pill icon" id="btnSearch" aria-label="Search for a place">⌕</button>
+  <button class="pill icon" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<div class="searchbar" id="searchBar" hidden>
+  <form id="searchForm"><input id="searchIn" type="search" placeholder="Search a park, an area, a city…" autocomplete="off" enterkeyhint="search"><button class="go small">Search</button></form>
+  <div class="results" id="results"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<section class="card" id="start">
+  <h2>Scrawl</h2>
+  <p>Type a word, and Scrawl finds streets near you that spell it. Walk, run or cycle the route and your GPS trace writes the word on the map.</p>
+  <ul>
+    <li><b>Find the route</b> bends your word onto real paths and roads, and scores how readable it stays.</li>
+    <li><b>Export</b> it as a GPX file for Strava, Komoot, Garmin or OsmAnd, or open it in Google Maps.</li>
+    <li><b>Start</b> follows you as you go and saves your trace, so you can upload the finished word.</li>
+  </ul>
+  <div class="btns">
+    <button class="go" id="btnHere">Start near me</button>
+    <button class="ghost" id="btnElsewhere">Pick a place</button>
+  </div>
+  <small id="startNote">Your location stays on your phone. Grid-like neighbourhoods spell best.</small>
+</section>
+
+<section class="sheet" id="sheet">
+  <div class="grab" id="grab" aria-hidden="true"></div>
+
+  <div id="plan">
+    <div class="wordrow">
+      <input id="word" maxlength="14" placeholder="Type a word" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Word to write">
+      <button class="chip" id="btnShapes" aria-label="Shapes">♥ ★ →</button>
+    </div>
+    <div class="seg" id="modes" role="tablist" aria-label="How you travel">
+      <button data-m="walk" class="on">🚶 Walk</button>
+      <button data-m="run">🏃 Run</button>
+      <button data-m="cycle">🚲 Cycle</button>
+    </div>
+    <div class="row">
+      <label class="mini">Size <span id="sizeTxt">300 m</span></label>
+      <input type="range" id="size" min="80" max="3000" step="10" aria-label="Letter height">
+    </div>
+    <div class="row">
+      <label class="mini">Turn <span id="rotTxt">0°</span></label>
+      <input type="range" id="rot" min="-90" max="90" step="1" aria-label="Rotation">
+    </div>
+    <p class="est" id="est">Drag the guide to move it. Pinch the map to zoom.</p>
+    <div class="btns row2">
+      <button class="go" id="btnRoute">Find the route</button>
+      <button class="ghost" id="btnDraw" aria-pressed="false">✎ Draw your own</button>
+    </div>
+  </div>
+
+  <div id="result" hidden>
+    <div class="facts">
+      <div><b id="fDist">–</b><small>distance</small></div>
+      <div><b id="fTime">–</b><small id="fTimeLab">walking</small></div>
+      <div><b id="fFit">–</b><small>looks like the word</small></div>
+    </div>
+    <div class="btns row3">
+      <button class="go" id="btnGo">Start</button>
+      <button class="chip" id="btnBetter">Try a better fit</button>
+      <button class="chip" id="btnExport">Export</button>
+      <button class="chip" id="btnDirs">Directions</button>
+      <button class="chip" id="btnEdit">Change</button>
+    </div>
+    <p class="est" id="fitNote"></p>
+  </div>
+
+  <div id="follow" hidden>
+    <div class="facts">
+      <div><b id="gDone">0%</b><small>of the word</small></div>
+      <div><b id="gDist">0.0 km</b><small>so far</small></div>
+      <div><b id="gTime">0:00</b><small>time</small></div>
+    </div>
+    <p class="next" id="gNext">Waiting for your location…</p>
+    <div class="btns row3">
+      <button class="chip" id="btnRecenter">Follow me</button>
+      <button class="chip" id="btnSaveTrace">Save my trace</button>
+      <button class="ghost" id="btnStop">Stop</button>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+
+<div class="busy" id="busy" hidden><div><i></i><span id="busyTxt">Finding streets…</span></div></div>
+
+<script src="../lib/leaflet/leaflet.js"></script>
+<script src="font.js"></script>
+<script src="scrawl.js"></script>
+</body>
+</html>
