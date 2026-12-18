@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06121f">
+<meta name="description" content="Point your phone at any direction and see every city and country you would cross if you walked straight on around the world.">
+<title>Facing · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306121f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2346d6c2' stroke-width='4'/%3E%3Cpath d='M32 8 V32' stroke='%23ffb703' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23ffb703'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Facing</h1>
+  <button class="pill" id="btnList">Ahead</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+<canvas id="cv"></canvas><div class="cue" id="cue"></div><div class="turn" id="turn" hidden></div>
+</main>
+
+<section class="dock">
+  <div class="stats">
+    <div><b id="sHead">–</b><small>facing</small></div>
+    <div><b id="sNext">–</b><small>first city</small></div>
+    <div><b id="sAnti">–</b><small>far side</small></div>
+    <div><b id="sCountries">–</b><small>countries</small></div>
+  </div>
+  <p class="ahead" id="ahead"></p>
+  <div class="modes" id="modes"></div>
+  <div class="ctrls">
+    <button class="go" id="btnGo">Use the compass</button>
+    <button class="chip" id="btnHere">My location</button>
+    <button class="chip" id="btnPlace">Pick a place</button>
+  </div>
+</section>
+
+<section class="card" id="start">
+  <h2>Facing</h2>
+  <p>Point the top of your phone at anything: a wall, a window, the road. Facing draws the whole world as seen from where you stand, with that direction straight up.</p>
+  <ul>
+    <li><b>Straight on:</b> every city you'd pass if you walked that way forever, the countries and seas you'd cross, and the spot on the far side of the planet.</li>
+    <li><b>Point to:</b> pick any city and the phone tells you which way to turn to face it, along the shortest path over the globe.</li>
+  </ul>
+  <p>The map is a true distance map: every place sits at its real distance from you, and every straight line through the middle is a real great circle.</p>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Uses your location only on this phone, if you allow it. Without a compass you can drag the map round.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/world/topojson-client.min.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="facing.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+:root { --bg: #0b0716; --panel: #160f26; --hot: #ffcf3f; --two: #ff4fa3; --gocol: #1a1200; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.cue { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); font-size: 14px; background: rgba(0,0,0,.55); padding: 5px 12px; border-radius: 99px; white-space: nowrap; pointer-events: none; }
+.cue:empty { display: none; }
+.modes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }

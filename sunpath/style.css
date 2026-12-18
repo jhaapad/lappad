@@ -1,0 +1,18 @@
+:root { --bg: #0e0b07; --panel: #19140d; --hot: #ffc23d; --two: #ff7a3d; --gocol: #1d0f00; }
+#sky, #cam { position: absolute; inset: 0; width: 100%; height: 100%; }
+#cam { object-fit: cover; }
+.hud { position: absolute; left: 0; right: 0; top: 6px; display: flex; flex-direction: column; align-items: center; pointer-events: none; text-shadow: 0 1px 6px #000; }
+.hud b { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.hud span { font-size: 13px; color: var(--dim); }
+.aim { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 2px solid rgba(255,255,255,.7); border-radius: 50%; pointer-events: none; }
+.sliders { display: grid; gap: 4px; max-width: 720px; margin: 0 auto 6px; }
+.sliders label { display: grid; grid-template-columns: 44px 1fr 92px; align-items: center; gap: 8px; font-size: 13px; color: var(--dim); }
+.sliders b { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; }
+.months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; height: 140px; margin: 10px 0 4px; }
+.months div { background: linear-gradient(var(--hot), var(--two)); border-radius: 5px 5px 2px 2px; min-height: 2px; position: relative; }
+.months div span { position: absolute; top: -17px; left: 0; right: 0; text-align: center; font-size: 10px; color: var(--ink); }
+.mlab { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; font-size: 10px; color: var(--dim); text-align: center; }
+.cities { max-height: 50vh; overflow: auto; }
+.cities button { display: block; width: 100%; text-align: left; padding: 9px 4px; border-bottom: 1px solid var(--line); }
+.cities small { color: var(--dim); }
+.big { font-size: 22px; font-weight: 900; }

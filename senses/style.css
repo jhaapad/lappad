@@ -1,0 +1,14 @@
+:root { --bg: #0c0814; --panel: #160f22; --hot: #ff6fb1; --two: #7cf2ff; --gocol: #22041a; }
+.arena { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; text-align: center; gap: 14px; overflow: auto; }
+.arena h3 { margin: 0; font-size: 24px; }
+.arena p { margin: 0; color: var(--dim); max-width: 440px; }
+.arena .big { font-size: 56px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+.arena .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.arena .pick { min-width: 120px; padding: 18px 20px; border-radius: 18px; background: var(--chip); border: 1px solid var(--line); font-size: 18px; font-weight: 800; }
+.arena .pick:active { transform: scale(.96); }
+.grid { display: grid; gap: 6px; width: min(360px, 82vw); aspect-ratio: 1; }
+.grid button { border-radius: 10px; }
+.react { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; border-radius: 0; color: #fff; }
+.tests { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+.meter { width: min(360px, 80vw); height: 10px; border-radius: 99px; background: var(--chip); overflow: hidden; }
+.meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--hot), var(--two)); width: 0; }

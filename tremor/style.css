@@ -1,0 +1,11 @@
+:root { --bg: #0d0f0c; --panel: #171a15; --hot: #ff5a36; --two: #ffd166; --gocol: #200800; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cue { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); font-size: 14px; background: rgba(0,0,0,.6); padding: 5px 12px; border-radius: 99px; white-space: nowrap; pointer-events: none; }
+.cue:empty { display: none; }
+.modes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0 0; }
+.how { text-align: center; color: var(--dim); font-size: 13px; margin: 6px auto 0; max-width: 560px; }
+.evs { list-style: none; padding: 0; margin: 0; }
+.evs li { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.evs li small { color: var(--dim); }
+.bars { display: flex; align-items: flex-end; gap: 1px; height: 90px; margin: 8px 0; }
+.bars i { flex: 1; background: var(--hot); min-height: 1px; opacity: .85; }

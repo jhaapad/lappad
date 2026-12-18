@@ -1,0 +1,6 @@
+:root { --bg: #0a0a0a; --panel: #151515; --hot: #00d8ff; --two: #ff2a6d; --gocol: #001218; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cue { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); font-size: 14px; background: rgba(0,0,0,.6); padding: 5px 12px; border-radius: 99px; white-space: nowrap; pointer-events: none; }
+.cue:empty { display: none; }
+.modes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.how { text-align: center; color: var(--dim); font-size: 13px; margin: 6px auto 0; max-width: 560px; }

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0716">
+<meta name="description" content="Paint with your voice: pitch sets height, loudness sets thickness, tone sets colour. Then play the painting back.">
+<title>Voicebrush · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0716'/%3E%3Cpath d='M8 44 C18 20 26 50 34 30 S50 14 56 24' stroke='%23ffcf3f' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Voicebrush</h1>
+  <button class="pill" id="btnSave">Save</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+<canvas id="cv"></canvas><div class="cue" id="cue"></div>
+</main>
+
+<section class="dock">
+  <div class="stats">
+    <div><b id="sNote">–</b><small>note</small></div>
+    <div><b id="sHz">–</b><small>pitch</small></div>
+    <div><b id="sLoud">–</b><small>loudness</small></div>
+    <div><b id="sLen">0:00</b><small>painted</small></div>
+  </div>
+  <div class="modes" id="modes"></div>
+  <div class="ctrls">
+    <button class="go" id="btnGo">Start singing</button>
+    <button class="chip" id="btnPlay">Play it back</button>
+    <button class="chip" id="btnClear">Clear</button>
+    <button class="chip" id="btnDemo">Hear a demo</button>
+  </div>
+</section>
+
+<section class="card" id="start">
+  <h2>Voicebrush</h2>
+  <p>Hum, sing, whistle or talk, and your voice paints.</p>
+  <ul>
+    <li><b>Height</b> is your pitch. Slide up and down to draw hills.</li>
+    <li><b>Thickness</b> is how loud you are. Whisper for fine lines.</li>
+    <li><b>Colour</b> is the tone: an "ooo" paints deep blues, an "eee" or a hiss paints hot colours.</li>
+  </ul>
+  <p>Three canvases: a scrolling score, a growing spiral, and a mirror kaleidoscope. When you're done, play it back as a little synth, or save the picture.</p>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Uses the microphone. Nothing is recorded or sent anywhere: only the shape of the sound is kept, on this phone.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="voice.js?v=1"></script>
+</body>
+</html>

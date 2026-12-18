@@ -1,0 +1,18 @@
+:root { --bg: #100d14; --panel: #1a1621; --hot: #b388ff; --two: #00e5a0; --gocol: #160a2a; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cue { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); font-size: 14px; background: rgba(0,0,0,.6); padding: 5px 12px; border-radius: 99px; white-space: nowrap; pointer-events: none; z-index: 2; }
+.cue:empty { display: none; }
+.cue.nudge { background: #ffb703; color: #221400; font-weight: 700; }
+.taps { position: absolute; inset: auto 10px 10px 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.taps button { font: inherit; font-weight: 700; padding: 18px 8px; border-radius: 14px; border: 2px solid transparent; color: #0b0b0b; cursor: pointer; opacity: .55; }
+.taps button[aria-pressed="true"] { opacity: 1; border-color: #fff; box-shadow: 0 0 18px rgba(255,255,255,.35); }
+.taps button.none { background: #2a2630; color: var(--ink); }
+.modes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0 0; }
+.how { text-align: center; color: var(--dim); font-size: 13px; margin: 6px auto 0; max-width: 560px; }
+.ppl { list-style: none; padding: 0; margin: 0; }
+.ppl li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.ppl li i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.ppl li input { flex: 1; font: inherit; background: #0005; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; }
+.sumt { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sumt td, .sumt th { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; }
+.sumt td:first-child, .sumt th:first-child { text-align: left; }

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0b07">
+<meta name="description" content="Sunpath shows where the sun will be at any hour of any day, over your camera or on a sky map, and how many hours of direct sun a window gets through the year.">
+<title>Sunpath · where the sun goes · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0b07'/%3E%3Ccircle cx='32' cy='38' r='9' fill='%23ffc23d'/%3E%3Cpath d='M8 46 Q32 4 56 46' stroke='%23ff7a3d' stroke-width='4' fill='none' stroke-dasharray='4 5'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Sunpath</h1>
+  <button class="pill" id="btnPlace">Place</button>
+  <button class="pill" id="btnWin">Window</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <video id="cam" playsinline muted hidden></video>
+  <canvas id="sky" aria-label="Sun paths across the sky"></canvas>
+  <div class="hud"><b id="hTime">–</b><span id="hSun">–</span><span id="hPlace"></span></div>
+  <div class="aim" id="aim" hidden></div>
+</main>
+
+<section class="dock">
+  <div class="sliders">
+    <label><span>Day</span><input type="range" id="rDay" min="0" max="364" step="1" aria-label="Day of the year"><b id="lDay">–</b></label>
+    <label><span>Time</span><input type="range" id="rMin" min="0" max="1439" step="5" aria-label="Time of day"><b id="lMin">–</b></label>
+  </div>
+  <div class="stats">
+    <div><b id="sRise">–</b><small>sunrise</small></div>
+    <div><b id="sSet">–</b><small>sunset</small></div>
+    <div><b id="sLen">–</b><small>daylight</small></div>
+    <div><b id="sWin">–</b><small>sun in window</small></div>
+  </div>
+  <div class="ctrls">
+    <button class="chip" id="btnNow">Now</button>
+    <button class="go small" id="btnView">Camera view</button>
+    <button class="chip" id="btnYear">Year</button>
+  </div>
+</section>
+
+<section class="card" id="start">
+  <h2>Sunpath</h2>
+  <p>See where the sun will be at any hour of any day, drawn over your camera or on a map of the sky. Check how many hours of direct sun a window, a balcony or a plant spot really gets, in June and in December.</p>
+  <ul>
+    <li><b>Flat or house hunting:</b> stand at the window, point the phone out and see when the sun comes in.</li>
+    <li><b>Plants, solar panels, photos:</b> golden hour, shadow length and sun hours by month.</li>
+    <li><b>Camera view</b> needs the compass and motion sensors. Compasses drift near metal, so you can line it up on the real sun.</li>
+  </ul>
+  <div class="btns">
+    <button class="go" id="btnHere">Use my location</button>
+    <button class="ghost" id="btnPick">Pick a city</button>
+  </div>
+  <small>Your location stays on this phone.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="sunpath.js?v=1"></script>
+</body>
+</html>

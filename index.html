@@ -55,6 +55,16 @@
   .plays { margin-left: auto; font-size: 11px; color: #ffd36b; border-color: rgba(255,211,107,.35) !important; opacity: 0; transition: opacity .6s; }
   .plays.on { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .bulb { animation: none; background: #ffd36b; } }
+  .cats { position: sticky; top: 0; z-index: 3; display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 12px; margin: 0 -2px 8px; scrollbar-width: none;
+    background: linear-gradient(180deg, rgba(7,8,13,.96) 70%, rgba(7,8,13,0)); }
+  .cats::-webkit-scrollbar { display: none; }
+  .cats a { flex: none; color: var(--ink); text-decoration: none; font-size: 14px; padding: 7px 13px; border-radius: 99px; border: 1px solid var(--line); background: rgba(16,18,28,.85); }
+  .cats a:hover, .cats a:focus-visible { border-color: rgba(255,179,71,.6); outline: none; }
+  .cats small { color: var(--dim); margin-left: 3px; }
+  .group { margin: 22px 0 38px; scroll-margin-top: 64px; }
+  .group h3 { margin: 0; font-size: 26px; letter-spacing: -.01em; }
+  .gdesc { margin: 2px 0 16px; color: var(--dim); font-size: 15px; }
+  .new { font-style: normal; font-size: 11px; font-weight: 700; vertical-align: middle; margin-left: 6px; padding: 2px 8px; border-radius: 99px; background: var(--hot); color: #2a1600; letter-spacing: .04em; text-transform: uppercase; }
   footer { margin-top: 50px; color: #5c6280; font-size: 13px; }
   footer a { color: var(--dim); }
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
@@ -64,36 +74,24 @@
 <canvas id="dots" aria-hidden="true"></canvas>
 <main>
   <h1 id="title" aria-label="lappad"></h1>
-  <p class="lede">A shelf of experiments by jhaapad, some to play with and some to actually use. Each one runs in the browser, on a phone, a tablet or a computer.</p>
+  <p class="lede">A shelf of 20 experiments by jhaapad, some to play with and some to actually use, in five groups. Each one runs in the browser, on a phone, a tablet or a computer.</p>
   <section class="board" id="board" aria-live="polite">
     <div class="bulbs" id="bulbs" aria-hidden="true"></div>
     <p class="board-label">visitors so far</p>
     <div class="reels" id="reels" aria-hidden="true"></div>
     <p class="board-sub" id="boardSub">counting the crowd…</p>
   </section>
-  <div class="grid">
+  <nav class="cats" aria-label="Groups"><a href="#sound">Make sounds <small>5</small></a><a href="#world">Out in the world <small>5</small></a><a href="#light">Camera and light <small>3</small></a><a href="#measure">Measure things <small>4</small></a><a href="#mind">Mind and senses <small>3</small></a></nav>
+  <section class="group" id="sound">
+    <h3>Make sounds</h3>
+    <p class="gdesc">Instruments you play by drawing, drumming, walking, pointing a camera or singing.</p>
+    <div class="grid">
     <a class="card" href="./rico/">
       <canvas id="ricoThumb" aria-hidden="true"></canvas>
       <div class="body">
         <h2>Rico</h2>
         <p>Ricochet, a music machine you draw. Draw strings, drop balls, and every bounce plays a note.</p>
         <div class="tags"><span>sound</span><span>physics</span><span>touch</span><span>4 modes</span><span>11 instruments</span><span class="plays" id="ricoPlays"></span></div>
-      </div>
-    </a>
-    <a class="card" href="./blitz/">
-      <canvas id="blitzThumb" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Blitz</h2>
-        <p>A speed reader. Paste an article or open a file and read it one flash at a time, with your eye held still, at two or three times your normal pace. Test your speed, sprint, then check what stuck.</p>
-        <div class="tags"><span>reading</span><span>speed test</span><span>recall quiz</span><span>6 themes</span><span class="plays" id="blitzPlays"></span></div>
-      </div>
-    </a>
-    <a class="card" href="./prism/">
-      <canvas id="prismThumb" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Prism</h2>
-        <p>Point your camera at anything and hear its colours. A beat sweeps the picture, the colours pick the chords, movement plays notes, and you can record a clip of it.</p>
-        <div class="tags"><span>camera</span><span>sound</span><span>4 ways to play</span><span>7 moods</span><span class="plays" id="prismPlays"></span></div>
       </div>
     </a>
     <a class="card" href="./knock/">
@@ -104,12 +102,12 @@
         <div class="tags"><span>mic</span><span>looper</span><span>8 kits</span><span>WAV export</span><span class="plays" id="knockPlays"></span></div>
       </div>
     </a>
-    <a class="card" href="./scrawl/">
-      <canvas id="scrawlThumb" aria-hidden="true"></canvas>
+    <a class="card" href="./prism/">
+      <canvas id="prismThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Scrawl</h2>
-        <p>Type a word and get a walk, run or ride whose GPS trace writes it on the map. Follow it live, then send it to Strava, Komoot, Garmin or Google Maps.</p>
-        <div class="tags"><span>maps</span><span>walk · run · cycle</span><span>GPX</span><span>draw your own</span><span class="plays" id="scrawlPlays"></span></div>
+        <h2>Prism</h2>
+        <p>Point your camera at anything and hear its colours. A beat sweeps the picture, the colours pick the chords, movement plays notes, and you can record a clip of it.</p>
+        <div class="tags"><span>camera</span><span>sound</span><span>4 ways to play</span><span>7 moods</span><span class="plays" id="prismPlays"></span></div>
       </div>
     </a>
     <a class="card" href="./stride/">
@@ -120,6 +118,28 @@
         <div class="tags"><span>motion</span><span>sound</span><span>6 styles</span><span>pace coach</span><span class="plays" id="stridePlays"></span></div>
       </div>
     </a>
+    <a class="card" href="./voice/">
+      <canvas id="voiceThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Voicebrush <em class="new">new</em></h2>
+        <p>Paint with your voice. Pitch sets the height, loudness the thickness and the tone the colour. Paint a score, a spiral or a kaleidoscope, then play the painting back.</p>
+        <div class="tags"><span>mic</span><span>drawing</span><span>3 canvases</span><span>play back</span><span class="plays" id="voicePlays"></span></div>
+      </div>
+    </a>
+    </div>
+  </section>
+  <section class="group" id="world">
+    <h3>Out in the world</h3>
+    <p class="gdesc">For walks, rides and windows: things that use where you are and which way you face.</p>
+    <div class="grid">
+    <a class="card" href="./scrawl/">
+      <canvas id="scrawlThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Scrawl</h2>
+        <p>Type a word and get a walk, run or ride whose GPS trace writes it on the map. Follow it live, then send it to Strava, Komoot, Garmin or Google Maps.</p>
+        <div class="tags"><span>maps</span><span>walk · run · cycle</span><span>GPX</span><span>draw your own</span><span class="plays" id="scrawlPlays"></span></div>
+      </div>
+    </a>
     <a class="card" href="./din/">
       <canvas id="dinThumb" aria-hidden="true"></canvas>
       <div class="body">
@@ -128,6 +148,36 @@
         <div class="tags"><span>maps</span><span>mic</span><span>no sound recorded</span><span>GPX</span><span class="plays" id="dinPlays"></span></div>
       </div>
     </a>
+    <a class="card" href="./drift/">
+      <canvas id="driftThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Drift <em class="new">new</em></h2>
+        <p>A walk decided by chance. Draw a card or roll a die at each corner and let it pick the turn, then see the odd shape you walked. Five decks, a way home, GPX.</p>
+        <div class="tags"><span>maps</span><span>walks</span><span>cards and dice</span><span>GPX</span><span class="plays" id="driftPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./sunpath/">
+      <canvas id="sunpathThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Sunpath <em class="new">new</em></h2>
+        <p>Where the sun will be, all year, from any spot. Hold the phone up to see today's path over the real sky, check how much sun a window gets each month, and find golden hour.</p>
+        <div class="tags"><span>sun</span><span>camera</span><span>compass</span><span>window planner</span><span class="plays" id="sunpathPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./facing/">
+      <canvas id="facingThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Facing <em class="new">new</em></h2>
+        <p>Point the phone anywhere and see every city and country you'd cross if you walked straight on around the world, and what's on the far side. Or pick a city and turn to face it.</p>
+        <div class="tags"><span>compass</span><span>world map</span><span>great circles</span><span>point to a city</span><span class="plays" id="facingPlays"></span></div>
+      </div>
+    </a>
+    </div>
+  </section>
+  <section class="group" id="light">
+    <h3>Camera and light</h3>
+    <p class="gdesc">The camera as a counter, a paintbrush and a radio.</p>
+    <div class="grid">
     <a class="card" href="./glow/">
       <canvas id="glowThumb" aria-hidden="true"></canvas>
       <div class="body">
@@ -136,6 +186,28 @@
         <div class="tags"><span>camera</span><span>kaleidoscope</span><span>gallery</span><span>phone torch</span><span class="plays" id="glowPlays"></span></div>
       </div>
     </a>
+    <a class="card" href="./tally/">
+      <canvas id="tallyThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Tally <em class="new">new</em></h2>
+        <p>A traffic counter in your pocket. Prop the phone up, draw a line across a road or a doorway, and it counts what crosses, each way, minute by minute.</p>
+        <div class="tags"><span>camera</span><span>counting</span><span>both ways</span><span>CSV</span><span class="plays" id="tallyPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./blink/">
+      <canvas id="blinkThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Blink <em class="new">new</em></h2>
+        <p>Send a short message from one phone to another with nothing but a flashing screen. One flashes, the other reads it through its camera. No network, no pairing.</p>
+        <div class="tags"><span>light</span><span>camera</span><span>offline</span><span>torch mode</span><span class="plays" id="blinkPlays"></span></div>
+      </div>
+    </a>
+    </div>
+  </section>
+  <section class="group" id="measure">
+    <h3>Measure things</h3>
+    <p class="gdesc">A phone is full of sensors. These turn them into instruments.</p>
+    <div class="grid">
     <a class="card" href="./echo/">
       <canvas id="echoThumb" aria-hidden="true"></canvas>
       <div class="body">
@@ -144,10 +216,62 @@
         <div class="tags"><span>sound</span><span>mic</span><span>experimental</span><span>calibrate</span><span class="plays" id="echoPlays"></span></div>
       </div>
     </a>
-    <div class="card soon">
-      <div><b>More experiments coming</b>Each new one gets its own folder here.</div>
+    <a class="card" href="./room/">
+      <canvas id="roomThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Roomprint <em class="new">new</em></h2>
+        <p>Measure how a room sounds. A sweep from the speaker gives its echo time, band by band, like an acoustics lab, and works out how much soft stuff would tame it.</p>
+        <div class="tags"><span>sound</span><span>mic</span><span>acoustics</span><span>fix-it calculator</span><span class="plays" id="roomPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./tremor/">
+      <canvas id="tremorThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Tremor <em class="new">new</em></h2>
+        <p>Your phone as a seismograph. A paper drum records every shake through the floor, picks out steps, doors and passing trucks, and keeps an overnight log. Plus a steady-hand test.</p>
+        <div class="tags"><span>motion</span><span>seismograph</span><span>overnight log</span><span>CSV</span><span class="plays" id="tremorPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./airtime/">
+      <canvas id="airtimeThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Airtime <em class="new">new</em></h2>
+        <p>Leave the phone on the table at a meeting and see who's doing the talking: shares, turns, the longest monologue, and a nudge. Nothing is recorded. Or tap it like a chess clock.</p>
+        <div class="tags"><span>mic</span><span>meetings</span><span>nothing recorded</span><span>tap mode</span><span class="plays" id="airtimePlays"></span></div>
+      </div>
+    </a>
     </div>
-  </div>
+  </section>
+  <section class="group" id="mind">
+    <h3>Mind and senses</h3>
+    <p class="gdesc">Reading, seeing, hearing and timing, tested and tricked.</p>
+    <div class="grid">
+    <a class="card" href="./blitz/">
+      <canvas id="blitzThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Blitz</h2>
+        <p>A speed reader. Paste an article or open a file and read it one flash at a time, with your eye held still, at two or three times your normal pace. Test your speed, sprint, then check what stuck.</p>
+        <div class="tags"><span>reading</span><span>speed test</span><span>recall quiz</span><span>6 themes</span><span class="plays" id="blitzPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./senses/">
+      <canvas id="sensesThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Senses <em class="new">new</em></h2>
+        <p>Five quick tests of your own senses: the highest pitch you can hear, your ear for pitch, colour vision, your feel for ten seconds and your reactions. Track them over time.</p>
+        <div class="tags"><span>hearing</span><span>eyes</span><span>timing</span><span>history</span><span class="plays" id="sensesPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./after/">
+      <canvas id="afterThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Afterimage <em class="new">new</em></h2>
+        <p>Tricks your eyes play, with your own photos. Stare at a strange negative and see a grey copy in full colour, or stare at a spiral and watch a still photo melt.</p>
+        <div class="tags"><span>illusions</span><span>your photos</span><span>4 tricks</span><span class="plays" id="afterPlays"></span></div>
+      </div>
+    </a>
+    </div>
+  </section>
   <footer>lappad by <a href="https://github.com/jhaapad">jhaapad</a> · visits counted with <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, no cookies</footer>
 </main>
 <script>
@@ -343,6 +467,88 @@
     x.fillStyle = '#40ffb0'; x.font = `600 ${Math.round(h * .13)}px system-ui, sans-serif`; x.textAlign = 'center';
     x.fillText(T > .9 || reduce ? '1.6 m' : '', (ox + wall) / 2, h * .9);
   }
+  // ---------- thumbnails for the newer experiments ----------
+  const NT = {};
+  NT.sunpath = (x, w, h, t) => {
+    const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#1b3b6f'); g.addColorStop(1, '#f4a259'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.fillStyle = '#10141c'; x.fillRect(0, h * .78, w, h * .22);
+    const arc = (k, a) => { x.strokeStyle = a; x.setLineDash(k ? [5, 6] : []); x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= 40; i++) { const u = i / 40, px = w * (.08 + .84 * u), py = h * .78 - Math.sin(u * Math.PI) * h * (k === 1 ? .62 : k === 2 ? .3 : .48); i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); x.setLineDash([]); };
+    arc(1, 'rgba(255,255,255,.35)'); arc(2, 'rgba(255,255,255,.35)'); arc(0, '#ffd166');
+    const u = reduce ? .4 : (t * .12) % 1, px = w * (.08 + .84 * u), py = h * .78 - Math.sin(u * Math.PI) * h * .48;
+    x.fillStyle = 'rgba(255,209,102,.3)'; x.beginPath(); x.arc(px, py, h * .09, 0, 7); x.fill(); x.fillStyle = '#ffe08a'; x.beginPath(); x.arc(px, py, h * .045, 0, 7); x.fill();
+  };
+  NT.facing = (x, w, h, t) => {
+    x.fillStyle = '#06121f'; x.fillRect(0, 0, w, h); const R = h * .42, ox = w / 2, oy = h / 2, a = reduce ? .4 : Math.sin(t * .4) * .8;
+    x.fillStyle = '#0d2a45'; x.beginPath(); x.arc(ox, oy, R, 0, 7); x.fill();
+    x.save(); x.translate(ox, oy); x.rotate(a); x.fillStyle = '#1f4a40';
+    [[-.3, -.2, .32, .22], [.25, .1, .28, .3], [-.1, .45, .2, .14], [.1, -.55, .3, .12], [-.55, .35, .14, .2]].forEach(([u, v, rx, ry]) => { x.beginPath(); x.ellipse(u * R, v * R, rx * R, ry * R, u * 3, 0, 7); x.fill(); });
+    x.restore();
+    x.strokeStyle = '#ffb703'; x.lineWidth = 3; x.beginPath(); x.moveTo(ox, oy); x.lineTo(ox, oy - R); x.stroke();
+    x.setLineDash([4, 5]); x.strokeStyle = 'rgba(255,183,3,.4)'; x.beginPath(); x.moveTo(ox, oy); x.lineTo(ox, oy + R); x.stroke(); x.setLineDash([]);
+    [[.35], [.62], [.85]].forEach(([f], i) => { x.fillStyle = '#ffd166'; x.beginPath(); x.arc(ox, oy - R * f, 3, 0, 7); x.fill(); });
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(ox, oy, 4, 0, 7); x.fill(); x.strokeStyle = 'rgba(255,255,255,.4)'; x.lineWidth = 1; x.beginPath(); x.arc(ox, oy, R, 0, 7); x.stroke();
+  };
+  NT.drift = (x, w, h, t) => {
+    x.fillStyle = '#10130f'; x.fillRect(0, 0, w, h); const u = h / 8;
+    x.strokeStyle = 'rgba(255,255,255,.07)'; for (let gx = 0; gx < w; gx += u) { x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, h); x.stroke(); } for (let gy = 0; gy < h; gy += u) { x.beginPath(); x.moveTo(0, gy); x.lineTo(w, gy); x.stroke(); }
+    const path = [[3, 6], [3, 4], [5, 4], [5, 2], [8, 2], [8, 5], [11, 5], [11, 3], [13, 3]], n = reduce ? path.length : 1 + (t * 1.2) % (path.length + 2);
+    x.strokeStyle = '#ff7b54'; x.lineWidth = 4; x.lineJoin = x.lineCap = 'round'; x.beginPath();
+    for (let i = 0; i < path.length && i < n; i++) { const [a, b] = path[i]; i ? x.lineTo(a * u, b * u) : x.moveTo(a * u, b * u); } x.stroke();
+    const s = h * .26, dx = w - s - h * .1, dy = h * .1; x.fillStyle = '#f7f0e3'; x.beginPath(); x.roundRect ? x.roundRect(dx, dy, s, s, 6) : x.rect(dx, dy, s, s); x.fill();
+    const face = reduce ? 5 : 1 + Math.floor(t * 1.2) % 6, pips = { 1: [[.5, .5]], 2: [[.28, .28], [.72, .72]], 3: [[.25, .25], [.5, .5], [.75, .75]], 4: [[.28, .28], [.72, .28], [.28, .72], [.72, .72]], 5: [[.25, .25], [.75, .25], [.5, .5], [.25, .75], [.75, .75]], 6: [[.28, .22], [.72, .22], [.28, .5], [.72, .5], [.28, .78], [.72, .78]] }[face];
+    x.fillStyle = '#222'; pips.forEach(([a, b]) => { x.beginPath(); x.arc(dx + a * s, dy + b * s, s * .08, 0, 7); x.fill(); });
+  };
+  NT.blink = (x, w, h, t) => {
+    x.fillStyle = '#0a0b10'; x.fillRect(0, 0, w, h); const pw = h * .36, ph = h * .62, y = h * .19, on = reduce ? 1 : Math.floor(t * 4) % 3 !== 1;
+    x.fillStyle = on ? '#f2f2f2' : '#2a2a2a'; x.fillRect(w * .14, y, pw, ph); x.strokeStyle = '#555'; x.lineWidth = 3; x.strokeRect(w * .14, y, pw, ph);
+    x.fillStyle = '#16181f'; x.fillRect(w * .86 - pw, y, pw, ph); x.strokeRect(w * .86 - pw, y, pw, ph);
+    x.fillStyle = '#5cf2c0'; x.font = `700 ${h * .09}px ui-monospace, monospace`; x.textAlign = 'center'; const msg = 'hello'; x.fillText(msg.slice(0, reduce ? 5 : 1 + Math.floor(t * 1.5) % 6), w * .86 - pw / 2, y + ph / 2);
+    x.fillStyle = on ? 'rgba(255,255,255,.18)' : 'rgba(255,255,255,.04)'; x.beginPath(); x.moveTo(w * .14 + pw, y + ph * .2); x.lineTo(w * .86 - pw, y + ph * .4); x.lineTo(w * .86 - pw, y + ph * .6); x.lineTo(w * .14 + pw, y + ph * .8); x.fill();
+  };
+  NT.tally = (x, w, h, t) => {
+    x.fillStyle = '#121212'; x.fillRect(0, 0, w, h); x.fillStyle = '#2a2a2a'; x.fillRect(0, h * .35, w, h * .4);
+    x.strokeStyle = 'rgba(255,255,255,.3)'; x.setLineDash([12, 10]); x.lineWidth = 2; x.beginPath(); x.moveTo(0, h * .55); x.lineTo(w, h * .55); x.stroke(); x.setLineDash([]);
+    x.strokeStyle = '#ffd23d'; x.lineWidth = 3; x.beginPath(); x.moveTo(w * .5, h * .25); x.lineTo(w * .5, h * .85); x.stroke();
+    let n = 0; for (let k = 0; k < 4; k++) { const sp = .12 + k * .03, p = ((reduce ? .3 : t * sp) + k * .27) % 1, dir = k % 2 ? -1 : 1, px = dir > 0 ? p * w * 1.2 - w * .1 : w * 1.1 - p * w * 1.2, py = h * (dir > 0 ? .45 : .65); if ((dir > 0 && px > w * .5) || (dir < 0 && px < w * .5)) n++; x.fillStyle = ['#4cc9f0', '#f72585', '#90be6d', '#f8961e'][k]; x.fillRect(px - h * .09, py - h * .05, h * .18, h * .1); }
+    x.fillStyle = '#ffd23d'; x.font = `700 ${h * .12}px system-ui`; x.textAlign = 'left'; x.fillText('→ ' + (12 + n), w * .06, h * .2); x.textAlign = 'right'; x.fillText((9 + n) + ' ←', w * .94, h * .2);
+  };
+  NT.room = (x, w, h, t) => {
+    x.fillStyle = '#0d0f17'; x.fillRect(0, 0, w, h); const C = ['#4cc9f0', '#90be6d', '#f9c74f', '#f8961e', '#f94144'];
+    for (let k = 0; k < 5; k++) { x.strokeStyle = C[k]; x.lineWidth = 2; x.beginPath(); const T = .25 + k * .1, grow = reduce ? 1 : Math.min(1, (t % 5) / 3); for (let i = 0; i <= 60 * grow; i++) { const u = i / 60, px = w * (.08 + .84 * u), py = h * .12 + Math.min(h * .8, u / T * h * .32) + Math.sin(u * 40 + k) * 2; i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); }
+    x.fillStyle = '#fff'; x.font = `700 ${h * .12}px system-ui`; x.textAlign = 'right'; x.fillText('0.62 s', w * .92, h * .24);
+  };
+  NT.tremor = (x, w, h, t) => {
+    x.fillStyle = '#f1ecdf'; x.fillRect(0, 0, w, h); const C = ['#1b1b1b', '#1d3fa0', '#a0201d', '#1d7a3a'];
+    for (let r = 0; r < 6; r++) { const y0 = h * (.14 + r * .145); x.strokeStyle = C[r % 4]; x.lineWidth = 1.2; x.beginPath(); const lim = r === 5 ? (reduce ? .6 : (t * .15) % 1) : 1;
+      for (let i = 0; i <= 160 * lim; i++) { const u = i / 160, ev = (r === 2 && Math.abs(u - .4) < .05) ? 14 * Math.exp(-Math.abs(u - .4) * 60) : (r === 4 && u > .6 && u < .8 ? 4 : 0); const v = (Math.sin(i * 7.3 + r) + Math.sin(i * 3.1)) * 1.2 + ev * Math.sin(i * 2.3); i ? x.lineTo(w * .06 + u * w * .88, y0 + v) : x.moveTo(w * .06, y0 + v); } x.stroke(); }
+  };
+  NT.airtime = (x, w, h, t) => {
+    x.fillStyle = '#100d14'; x.fillRect(0, 0, w, h); const R = h * .3, ox = w / 2, oy = h / 2, sh = [.48 + .06 * Math.sin(reduce ? 0 : t * .5), .3, 0]; sh[2] = 1 - sh[0] - sh[1];
+    const C = ['#b388ff', '#00e5a0', '#ffb703']; let a = -Math.PI / 2; x.lineWidth = R * .38;
+    sh.forEach((f, i) => { x.strokeStyle = C[i]; x.beginPath(); x.arc(ox, oy, R, a, a + f * Math.PI * 2 - .03); x.stroke(); a += f * Math.PI * 2; });
+    x.fillStyle = '#fff'; x.font = `700 ${R * .45}px system-ui`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(Math.round(sh[0] * 100) + '%', ox, oy); x.textBaseline = 'alphabetic';
+  };
+  NT.voice = (x, w, h, t) => {
+    x.fillStyle = '#0b0716'; x.fillRect(0, 0, w, h); x.lineCap = 'round'; const n = reduce ? 90 : 20 + (t * 30) % 110;
+    for (let i = 1; i < n; i++) { const u = i / 110, y = h * (.55 - .28 * Math.sin(u * 7) * Math.cos(u * 3)), y0 = h * (.55 - .28 * Math.sin((i - 1) / 110 * 7) * Math.cos((i - 1) / 110 * 3)); x.strokeStyle = `hsl(${(240 - u * 300 + 360) % 360},90%,60%)`; x.lineWidth = 3 + 9 * Math.abs(Math.sin(u * 11)); x.beginPath(); x.moveTo(w * (.06 + .88 * (i - 1) / 110), y0); x.lineTo(w * (.06 + .88 * u), y); x.stroke(); }
+  };
+  NT.senses = (x, w, h, t) => {
+    x.fillStyle = '#0e1116'; x.fillRect(0, 0, w, h); const s = h * .16, ox = w * .1, oy = h * .18, odd = reduce ? 6 : Math.floor(t * .7) % 16;
+    for (let i = 0; i < 16; i++) { x.fillStyle = i === odd ? 'hsl(200,70%,58%)' : 'hsl(200,70%,52%)'; x.fillRect(ox + (i % 4) * (s + 4), oy + Math.floor(i / 4) * (s + 4), s, s); }
+    x.strokeStyle = '#ff9f1c'; x.lineWidth = 2; x.beginPath(); const f = reduce ? .6 : (t * .2) % 1;
+    for (let i = 0; i <= 120; i++) { const u = i / 120, px = w * .55 + u * w * .38, py = h * .5 + Math.sin(u * u * 90 * (0.3 + f)) * h * .18 * (1 - u * .5); i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke();
+  };
+  NT.after = (x, w, h, t) => {
+    x.fillStyle = '#0a0a0a'; x.fillRect(0, 0, w, h); const ox = w / 2, oy = h / 2, R = Math.hypot(w, h) / 2, rot = reduce ? 0 : t * 1.5;
+    for (let arm = 0; arm < 6; arm++) { x.beginPath(); for (let k = 0; k <= 50; k++) { const r = k / 50 * R, a = arm * Math.PI / 3 + r / 22 - rot; k ? x.lineTo(ox + Math.cos(a) * r, oy + Math.sin(a) * r) : x.moveTo(ox, oy); } for (let k = 50; k >= 0; k--) { const r = k / 50 * R, a = arm * Math.PI / 3 + Math.PI / 6 + r / 22 - rot; x.lineTo(ox + Math.cos(a) * r, oy + Math.sin(a) * r); } x.fillStyle = '#e8e8e8'; x.fill(); }
+    x.fillStyle = '#ff2a6d'; x.beginPath(); x.arc(ox, oy, 4, 0, 7); x.fill();
+  };
+  const NTC = Object.keys(NT).map(k => [document.getElementById(k + 'Thumb'), NT[k]]).filter(p => p[0]);
+  // only animate the thumbnails on screen
+  const seen = new Set(); const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))) : null;
+  document.querySelectorAll('.card canvas').forEach(c => { seen.add(c); io && io.observe(c); });
+  const vis = c => seen.has(c);
+  function newThumbs(time) { for (const [c, f] of NTC) { if (!vis(c)) continue; const z = sized(c); if (z) { z[0].textAlign = 'left'; f(z[0], z[1], z[2], time); } } }
   let last = 0;
   function frame(ms) {
     const time = ms / 1000, dt = Math.min(.05, time - last); last = time;
@@ -355,15 +561,15 @@
     [...t.children].forEach((s, i) => {
       s.style.transform = reduce ? '' : `translateY(${-Math.max(0, Math.sin(time * 2.4 - i * .5)) * 10}px)`;
     });
-    thumb(time);
-    bthumb(time); pthumb(time); kthumb(time); sthumb(time); wthumb(time); dthumb(time); gthumb(time); ethumb(time);
+    [[th, thumb], [bt, bthumb], [pt, pthumb], [kt, kthumb], [st2, sthumb], [wt, wthumb], [dt2, dthumb], [gt, gthumb], [et, ethumb]].forEach(([c, f]) => { if (vis(c)) f(time); });
+    newThumbs(time);
     boardNow = ms;
     spinFrame(dt, ms);
     requestAnimationFrame(frame);
   }
   /* ---------- the billboard: lottery reels that land on the visit count ---------- */
   const COUNTER = 'https://kahaan.goatcounter.com';
-  const PAGES = { hub: '/lappad/', rico: '/lappad/rico/', blitz: '/lappad/blitz/', prism: '/lappad/prism/', knock: '/lappad/knock/', scrawl: '/lappad/scrawl/', stride: '/lappad/stride/', din: '/lappad/din/', glow: '/lappad/glow/', echo: '/lappad/echo/' };
+  const SLUGS = [...document.querySelectorAll('.group .card')].map(a => a.getAttribute('href').replace(/\W/g, ''));
   // pages that used to be on the shelf: their visits still count toward the total
   const RETIRED = ['/lappad/jhappad/', '/lappad/seeti/', '/lappad/patang/', '/lappad/chillao/', '/lappad/machhar/', '/lappad/dhakka/', '/lappad/yoink/'];
   const board = document.getElementById('board'), reelsEl = document.getElementById('reels'), sub = document.getElementById('boardSub');
@@ -433,8 +639,8 @@
   let boardNow = 0;
   (async () => {
     try {
-      const [hub, rico, blitz, prism, knock, scrawl, stride, din, glow, echo, ...old] = await Promise.all([PAGES.hub, PAGES.rico, PAGES.blitz, PAGES.prism, PAGES.knock, PAGES.scrawl, PAGES.stride, PAGES.din, PAGES.glow, PAGES.echo, ...RETIRED].map(p => countOf(p).catch(() => 0)));
-      const total = hub + rico + blitz + prism + knock + scrawl + stride + din + glow + echo + old.reduce((x, y) => x + y, 0);
+      const [hub, ...rest] = await Promise.all(['/lappad/', ...SLUGS.map(k => `/lappad/${k}/`), ...RETIRED].map(p => countOf(p).catch(() => 0)));
+      const total = hub + rest.reduce((x, y) => x + y, 0);
       if (!total && !hub) throw new Error('no answer');
       setTimeout(() => {
         land(total, boardNow);
@@ -442,9 +648,7 @@
         sub.textContent = `you are visitor No. ${(total + 1).toLocaleString('en-IN')}`; // each experiment's own count is on its card
         board.setAttribute('aria-label', `${total.toLocaleString('en-IN')} visits so far`);
       }, reduce ? 0 : 900);
-      for (const [id, n] of [['ricoPlays', rico], ['blitzPlays', blitz], ['prismPlays', prism], ['knockPlays', knock], ['scrawlPlays', scrawl], ['stridePlays', stride], ['dinPlays', din], ['glowPlays', glow], ['echoPlays', echo]]) {
-        const el = document.getElementById(id); el.textContent = `${n.toLocaleString('en-IN')} visits`; el.classList.add('on');
-      }
+      SLUGS.forEach((k, i) => { const el = document.getElementById(k + 'Plays'), n = rest[i]; if (!el) return; el.textContent = `${n.toLocaleString('en-IN')} visit${n === 1 ? '' : 's'}`; el.classList.add('on'); });
     } catch (_) {
       setTimeout(() => {
         reels.forEach(r => { r.v = 3; });

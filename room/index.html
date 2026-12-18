@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a12">
+<meta name="description" content="Roomprint plays a short sweep and listens to how the room answers: echo time per band, speech clarity, and how much soft stuff it would take to fix it.">
+<title>Roomprint · how a room sounds · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0a12'/%3E%3Cpath d='M12 50V20l20-8 20 8v30' fill='none' stroke='%23b48cff' stroke-width='4'/%3E%3Cpath d='M20 44c6-14 18-14 24 0' fill='none' stroke='%2366e0ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='40' r='4' fill='%2366e0ff'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Roomprint</h1>
+  <button class="pill" id="btnRooms">Rooms</button>
+  <button class="pill" id="btnFix">Fix it</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="plot" aria-label="How the sound dies away in each band"></canvas>
+  <div class="head"><b id="bigRT">–</b><span id="bigWord">Press Measure, put the phone in the middle of the room and keep quiet for 6 seconds.</span></div>
+</main>
+
+<section class="dock">
+  <div class="stats">
+    <div><b id="sRT">–</b><small>echo time</small></div>
+    <div><b id="sC50">–</b><small>speech clarity</small></div>
+    <div><b id="sEDT">–</b><small>first fade</small></div>
+    <div><b id="sRange">–</b><small>quality</small></div>
+  </div>
+  <div class="ctrls">
+    <button class="go" id="btnMeasure">Measure</button>
+    <button class="chip" id="btnClap">Clap instead</button>
+    <button class="chip" id="btnDemo">Fake room</button>
+    <button class="chip" id="btnSave" disabled>Save</button>
+  </div>
+</section>
+
+<section class="card" id="start">
+  <h2>Roomprint</h2>
+  <p>Every room has a sound. Roomprint plays a short sweep through the speaker, listens to how the walls answer and measures how long the sound takes to die away.</p>
+  <ul>
+    <li><b>Echo time</b> per band, from deep to bright, the number acousticians use (RT60).</li>
+    <li><b>Speech clarity:</b> will calls, classes or a podcast sound clear in here?</li>
+    <li><b>Fix it:</b> how many square metres of curtains, rugs or books would bring the echo down.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>The sweep is loud for 3 seconds. Nothing is recorded or sent; the sound is analysed on the phone and thrown away.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="room.js?v=1"></script>
+</body>
+</html>

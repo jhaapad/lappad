@@ -1,0 +1,10 @@
+:root { --bg: #0b0a12; --panel: #15131f; --hot: #b48cff; --two: #66e0ff; --gocol: #120a24; }
+#plot { position: absolute; inset: 0; width: 100%; height: 100%; }
+.head { position: absolute; left: 0; right: 0; top: 8px; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 18px; pointer-events: none; }
+.head b { font-size: 46px; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; background: linear-gradient(90deg, var(--hot), var(--two)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.head span { font-size: 14px; color: var(--dim); max-width: 520px; }
+.dims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.dims label { font-size: 12px; color: var(--dim); }
+.dims input { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--chip); }
+.fix { font-size: 15px; padding: 12px; border-radius: 14px; background: var(--chip); margin-top: 10px; }
+.fix b { color: var(--hot); }

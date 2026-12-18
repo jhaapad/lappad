@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Afterimage tricks your own eyes: stare at a strange negative of your photo and see it in full colour on a grey copy, make still things move, and watch colours vanish.">
+<title>Afterimage · see colours that aren't there · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ccircle cx='24' cy='32' r='14' fill='%2300d8ff'/%3E%3Ccircle cx='40' cy='32' r='14' fill='%23ff2a6d' opacity='.85'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Afterimage</h1>
+  <button class="pill" id="btnPhoto">Your photo</button>
+  <input type="file" id="file" accept="image/*" hidden>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="cv" aria-label="The illusion"></canvas>
+  <div class="cue" id="cue"></div>
+</main>
+
+<section class="dock">
+  <div class="modes" id="modes"></div>
+  <p class="how" id="how"></p>
+  <div class="ctrls">
+    <button class="go" id="btnGo">Start staring</button>
+    <button class="chip" id="btnDemoPic">Use the sample picture</button>
+  </div>
+</section>
+
+<section class="card" id="start">
+  <h2>Afterimage</h2>
+  <p>Three tricks your eyes play on you, done with your own pictures.</p>
+  <ul>
+    <li><b>Colour from grey:</b> stare at a strange negative of a photo for 20 seconds. When it turns black and white, you see it in full colour.</li>
+    <li><b>Waterfall:</b> stare at a turning spiral, then at a photo. The photo breathes and melts.</li>
+    <li><b>Fade away:</b> keep your eyes on a cross and soft coloured spots vanish while you look.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>The spiral moves for half a minute. If moving patterns make you dizzy, skip the waterfall. Photos stay on this phone.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="after.js?v=1"></script>
+</body>
+</html>

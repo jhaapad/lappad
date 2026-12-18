@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d08">
+<meta name="description" content="Drift is a walk with no destination. It deals you instructions, rolls dice at junctions and draws your path, and always knows the way back.">
+<title>Drift · get lost on purpose · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100d08'/%3E%3Cpath d='M12 48c8-4 6-16 14-18s10 10 18 6 4-18 10-20' fill='none' stroke='%23ff9f43' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='36' y='34' width='16' height='16' rx='3' fill='%23fff3d6'/%3E%3Ccircle cx='41' cy='39' r='1.8' fill='%23100d08'/%3E%3Ccircle cx='47' cy='45' r='1.8' fill='%23100d08'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Drift</h1>
+  <button class="pill" id="btnPast">Past drifts</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div id="map"></div>
+  <div class="dcard" id="card" hidden><small id="cKind">Instruction</small><b id="cText"></b><span id="cTimer"></span></div>
+  <div class="home" id="home" hidden><div class="arrow" id="arrow">➤</div><span id="homeTxt"></span></div>
+</main>
+
+<section class="dock">
+  <div class="stats">
+    <div><b id="sDist">0 m</b><small>walked</small></div>
+    <div><b id="sTime">0:00</b><small>time</small></div>
+    <div><b id="sCards">0</b><small>turns</small></div>
+    <div><b id="sBack">–</b><small>to start</small></div>
+  </div>
+  <div class="ctrls">
+    <button class="go" id="btnGo">Start drifting</button>
+    <button class="chip" id="btnNext" disabled>Next instruction</button>
+    <button class="chip" id="btnDice" disabled>Roll at junction</button>
+    <button class="chip" id="btnBack" disabled>Way back</button>
+  </div>
+</section>
+
+<section class="card" id="start">
+  <h2>Drift</h2>
+  <p>A walk with no destination. Drift deals you an instruction, you follow it until it runs out, then you ask for the next. At junctions, roll the dice. Your path draws itself on the map.</p>
+  <ul>
+    <li><b>Decks:</b> the classic drift, follow your senses, hunt a colour, photo walk, or pure dice.</li>
+    <li><b>Always a way home:</b> an arrow and a distance back to where you started, and a nudge when you go further or longer than you set.</li>
+    <li><b>Keep your walks:</b> the squiggle of every drift, saved, and exportable as GPX.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Stay on public paths, watch the traffic and skip any instruction that feels unsafe. Your location stays on this phone.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/leaflet/leaflet.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="drift.js?v=1"></script>
+</body>
+</html>

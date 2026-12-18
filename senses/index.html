@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0814">
+<meta name="description" content="Senses measures your own perception: the highest pitch you can hear, how fine your ear and eye are, your sense of ten seconds and your reaction time.">
+<title>Senses · measure your own perception · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0814'/%3E%3Ccircle cx='24' cy='30' r='10' fill='none' stroke='%23ff6fb1' stroke-width='4'/%3E%3Ccircle cx='24' cy='30' r='3' fill='%23ff6fb1'/%3E%3Cpath d='M40 20c6 4 6 16 0 20M46 14c10 7 10 25 0 32' fill='none' stroke='%237cf2ff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Senses</h1>
+  <button class="pill" id="btnHist">History</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="arena" id="arena"></div>
+</main>
+
+<section class="dock">
+  <div class="tests" id="tests"></div>
+  <div class="stats">
+    <div><b id="sLast">–</b><small>this time</small></div>
+    <div><b id="sBest">–</b><small>your best</small></div>
+    <div><b id="sTyp">–</b><small>typical</small></div>
+    <div><b id="sN">0</b><small>tries</small></div>
+  </div>
+</section>
+
+<section class="card" id="start">
+  <h2>Senses</h2>
+  <p>Five small experiments on yourself. How high can you still hear? How small a step in pitch or colour can you tell? How long do you think ten seconds is? How fast do you react?</p>
+  <ul>
+    <li><b>Hearing:</b> headphones give the truest answer; phone speakers fade at the top.</li>
+    <li><b>Each test</b> adapts to you, getting harder until you start to miss, the way lab tests do.</li>
+    <li><b>History</b> keeps your results, so you can see if coffee, sleep or a cold change them.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>For curiosity, not a medical test. Keep the volume moderate. Results stay on this phone.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="senses.js?v=1"></script>
+</body>
+</html>

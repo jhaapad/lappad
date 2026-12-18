@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07100c">
+<meta name="description" content="Tally points the camera at a street, a door or a bird feeder and counts everything that crosses a line you draw, in both directions, minute by minute.">
+<title>Tally · count what goes past · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307100c'/%3E%3Cpath d='M32 10v44' stroke='%23ffe14d' stroke-width='4' stroke-dasharray='5 4'/%3E%3Crect x='10' y='26' width='14' height='10' rx='3' fill='%2342f59e'/%3E%3Cpath d='M44 31h10m-4-4 4 4-4 4' stroke='%2342f59e' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Tally</h1>
+  <button class="pill" id="btnLog">Log</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <video id="cam" playsinline muted hidden></video>
+  <canvas id="view" aria-label="Camera view with the counting line"></canvas>
+  <div class="hint" id="hint">Drag the yellow dots to move the counting line.</div>
+</main>
+
+<section class="dock">
+  <div class="stats">
+    <div><b id="sAB">0</b><small id="lAB">left to right</small></div>
+    <div><b id="sBA">0</b><small id="lBA">right to left</small></div>
+    <div><b id="sTot">0</b><small>total</small></div>
+    <div><b id="sRate">–</b><small>per hour</small></div>
+  </div>
+  <canvas id="bars" aria-label="Counts per minute"></canvas>
+  <div class="cats" id="cats"></div>
+  <div class="ctrls">
+    <button class="go small" id="btnCam">Start counting</button>
+    <button class="chip" id="btnDemo">Demo street</button>
+    <button class="chip" id="btnCSV">Export</button>
+    <button class="chip" id="btnReset">Reset</button>
+  </div>
+</section>
+
+<section class="card" id="start">
+  <h2>Tally</h2>
+  <p>Prop the phone up facing a street, a doorway or a bird feeder. Draw a line, and Tally counts everything that crosses it, in each direction, minute by minute.</p>
+  <ul>
+    <li><b>Evidence, not guesses:</b> how many cars really pass the school gate at 8, how busy a shop front is, how many people take the stairs.</li>
+    <li><b>Tap buttons</b> for your own categories when you want to split the count by hand: car, bike, person.</li>
+    <li><b>Export</b> a spreadsheet of counts per minute.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Pictures never leave the phone and are not saved. Only the counts are kept.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="tally.js?v=1"></script>
+</body>
+</html>

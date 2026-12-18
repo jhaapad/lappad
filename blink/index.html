@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06090f">
+<meta name="description" content="Blink sends a short message from one phone to another by flashing the screen, and reads it back with the camera. No network, no pairing.">
+<title>Blink · text between phones by light · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306090f'/%3E%3Crect x='14' y='18' width='16' height='28' rx='3' fill='%23ffffff'/%3E%3Crect x='36' y='18' width='16' height='28' rx='3' fill='none' stroke='%2333e1c4' stroke-width='3'/%3E%3Cpath d='M30 32h6' stroke='%2333e1c4' stroke-width='3'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Blink</h1>
+  <button class="pill" id="btnInbox">Inbox</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <video id="cam" playsinline muted hidden></video>
+  <div class="box" id="box" hidden><span>Point at the other screen</span></div>
+  <canvas id="trace" hidden></canvas>
+  <div class="idle" id="idle"><div class="glyph">◐ ◑</div><p>Type a short message below and press <b>Send</b> on one phone. Press <b>Receive</b> on the other phone and point its camera at the first screen.</p></div>
+  <div class="flash" id="flash" hidden><div class="fcap"><b id="fTxt">Sending</b><span id="fSub"></span><button class="pill" id="btnStop">Stop</button></div></div>
+</main>
+
+<section class="dock">
+  <div class="stats">
+    <div><b id="sMode">idle</b><small>mode</small></div>
+    <div><b id="sSig">–</b><small>signal</small></div>
+    <div><b id="sProg">–</b><small>progress</small></div>
+    <div><b id="sTime">–</b><small>one pass takes</small></div>
+  </div>
+  <div class="compose"><textarea id="msg" rows="2" maxlength="80" placeholder="A short message, up to 80 letters"></textarea></div>
+  <div class="ctrls">
+    <button class="go small" id="btnSend">Send</button>
+    <button class="go small" id="btnRecv">Receive</button>
+    <button class="chip" id="btnDemo">Try on one phone</button>
+  </div>
+</section>
+
+<section class="card" id="start">
+  <h2>Blink</h2>
+  <p>Send a message from one phone to another by flashing the screen. The other phone reads it with its camera. No internet, no Bluetooth, no pairing, no app.</p>
+  <ul>
+    <li><b>Works through glass</b> and across a quiet room. Slow on purpose: a short note takes 10 to 20 seconds.</li>
+    <li><b>Android torch:</b> blink the flashlight instead, and read it from across the street at night.</li>
+    <li><b>Flashing light warning:</b> the sending screen flickers several times a second. If flashing light affects you, don't look at it, and keep the gentle contrast on.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Nothing leaves the phones. Messages are not encrypted: anyone pointing a camera can read them.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="blink.js?v=1"></script>
+</body>
+</html>

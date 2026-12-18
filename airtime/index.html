@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d14">
+<meta name="description" content="Put the phone on the table and see who is doing the talking: shares, turns, the longest monologue and a gentle nudge. Nothing is recorded.">
+<title>Airtime · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100d14'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23b388ff' stroke-width='10' stroke-dasharray='60 66'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2300e5a0' stroke-width='10' stroke-dasharray='35 91' stroke-dashoffset='-62'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Airtime</h1>
+  <button class="pill" id="btnSum">Summary</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+<canvas id="cv"></canvas><div class="cue" id="cue"></div><div class="taps" id="taps" hidden></div>
+</main>
+
+<section class="dock">
+  <div class="stats">
+    <div><b id="sTime">0:00</b><small>meeting</small></div>
+    <div><b id="sTurns">0</b><small>turns</small></div>
+    <div><b id="sBal">–</b><small>balance</small></div>
+    <div><b id="sNow">–</b><small>talking now</small></div>
+  </div>
+  <div class="modes" id="modes"></div>
+  <p class="how" id="how"></p>
+  <div class="ctrls">
+    <button class="go" id="btnGo">Start listening</button>
+    <button class="chip" id="btnDemo">Demo</button>
+    <button class="chip" id="btnReset">Reset</button>
+  </div>
+</section>
+
+<section class="card" id="start">
+  <h2>Airtime</h2>
+  <p>Put the phone in the middle of the table at a meeting, a dinner or a call on speaker. Airtime shows who's doing the talking.</p>
+  <ul>
+    <li><b>Shares</b> of talking time, turns taken, the longest stretch without a pause, and how often people jump in.</li>
+    <li><b>Listen:</b> it tells voices apart by pitch and tone. It's rough: two people with similar voices can blur together.</li>
+    <li><b>Tap:</b> for an exact count, tap whoever is talking, like a chess clock.</li>
+    <li><b>Nudge:</b> a quiet flash when someone has held the floor for a long time.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Nothing is recorded or sent: only the pitch and loudness of each moment are looked at, then thrown away. Tell people at the table you're using it.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="airtime.js?v=1"></script>
+</body>
+</html>
