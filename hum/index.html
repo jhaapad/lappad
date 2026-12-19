@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1214">
+<meta name="description" content="Hum or whistle a tune and get it back as written notes, with the key, chords and a MIDI file.">
+<title>Hum · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1214'/%3E%3Cpath d='M10 22 H54 M10 30 H54 M10 38 H54 M10 46 H54' stroke='%2380ffdb' stroke-width='1.5' opacity='.5'/%3E%3Cellipse cx='22' cy='42' rx='6' ry='4.5' fill='%2380ffdb' transform='rotate(-20 22 42)'/%3E%3Cellipse cx='40' cy='34' rx='6' ry='4.5' fill='%23ffb86b' transform='rotate(-20 40 34)'/%3E%3Cpath d='M27.5 41 V16 M45.5 33 V12' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Hum</h1>
+  <button class="pill" id="btnView">Pitch</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="score" id="score"><canvas id="cv" aria-label="The tune as notes"></canvas></div>
+  <div class="cue" id="cue"></div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sKey">–</b><small>key</small></div><div><b id="sBpm">–</b><small>beats a minute</small></div><div><b id="sNotes">–</b><small>notes</small></div><div><b id="sTune">–</b><small>in tune</small></div></div>
+  <div class="ctrls"><button class="go" id="btnRec">Hum a tune</button><button class="chip" id="btnPlay" disabled>Play</button><button class="chip" id="btnMine" disabled>Your hum</button><button class="chip" id="btnMidi" disabled>MIDI</button><button class="chip" id="btnDemo">Demo</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Hum</h2>
+  <p>A tune in your head? Hum it, sing it on "da" or whistle it. Hum writes it down.</p>
+  <ul>
+    <li><b>Notes on a staff,</b> with the key worked out and gentle fixes for wobbly pitch and timing.</li>
+    <li><b>Chords</b> that fit, so it plays back as a little song.</li>
+    <li><b>Take it with you:</b> a MIDI file for GarageBand, FL Studio or any music app, or the notes as text.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Hum clearly, one note at a time, ideally with a "da" or "doo" on each note. Nothing is uploaded.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="hum.js?v=1"></script>
+</body>
+</html>

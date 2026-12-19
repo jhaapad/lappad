@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b12">
+<meta name="description" content="Tap or clap along to a beat and find out how tight your timing really is, whether you rush or drag, and how steady your inner clock is.">
+<title>Groove · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0b12'/%3E%3Cpath d='M8 32 H56' stroke='%23fff' stroke-width='2' opacity='.4'/%3E%3Cpath d='M16 20 V44 M32 20 V44 M48 20 V44' stroke='%23fff' stroke-width='2' opacity='.6'/%3E%3Ccircle cx='14' cy='32' r='5' fill='%23ff70a6'/%3E%3Ccircle cx='33' cy='32' r='5' fill='%2370d6ff'/%3E%3Ccircle cx='47' cy='32' r='5' fill='%23ff70a6'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Groove</h1>
+  <button class="pill" id="btnHist">Progress</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="cv" aria-label="Your taps against the beat"></canvas>
+  <div class="pad" id="pad"><b id="padBig">Tap here</b><span id="padSmall">or press any key</span></div>
+</main>
+
+<section class="dock">
+  <div class="modes" id="modes"></div>
+  <div class="stats"><div><b id="sOff">–</b><small>early or late</small></div><div><b id="sTight">–</b><small>spread</small></div><div><b id="sDrift">–</b><small>inner clock</small></div><div><b id="sScore">–</b><small>groove score</small></div></div>
+  <div class="ctrls"><button class="go" id="btnGo">Start</button><button class="chip" id="btnBpm">100 BPM</button><button class="chip" id="btnClap" aria-pressed="false">Clap instead</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Groove</h2>
+  <p>Good timing is not about being exactly on the beat; it is about being consistent. Groove measures both, to the millisecond.</p>
+  <ul>
+    <li><b>Steady:</b> tap with the beat for 16 bars. See if you rush or drag, and how spread out your taps are.</li>
+    <li><b>Inner clock:</b> the beat stops halfway; keep going and see if you speed up or slow down.</li>
+    <li><b>Off-beat</b> and <b>swing</b> for a harder test, and <b>clap mode</b> using the microphone.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Wired headphones or the phone's own speaker work best; Bluetooth adds a delay you can correct in Settings.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="groove.js?v=1"></script>
+</body>
+</html>

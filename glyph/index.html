@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110d">
+<meta name="description" content="Draw your own alphabet on the screen and download it as a real font file.">
+<title>Glyph · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314110d'/%3E%3Cpath d='M18 48 L32 14 L46 48 M23 36 H41' stroke='%23ffcf5a' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Glyph</h1>
+  <button class="pill" id="btnTry">Try it</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="sets" id="sets"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sDone">0</b><small>drawn</small></div><div><b id="sLeft">0</b><small>to go</small></div><div><b id="sName">Mine</b><small>font name</small></div><div><b id="sSize">–</b><small>file size</small></div></div>
+  <div class="ctrls"><button class="go" id="btnDraw">Draw next letter</button><button class="chip" id="btnSave">Download font</button><button class="chip" id="btnMore">More</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Glyph</h2>
+  <p>Draw each letter with your finger or a mouse, and Glyph turns your handwriting into a real font you can install and type with.</p>
+  <ul>
+    <li><b>Draw:</b> one big square per letter, with guide lines for the baseline and letter heights.</li>
+    <li><b>Try it:</b> type anything and see it set in your font straight away.</li>
+    <li><b>Download:</b> an .otf file that works in Word, Canva, Figma, your phone and websites.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start drawing</button></div>
+  <small>Your drawings stay in this browser. Missing small letters can borrow from the capitals.</small>
+</section>
+<section class="pad" id="pad" hidden>
+  <div class="padtop"><button class="pill" id="padPrev">‹</button><b id="padChar">A</b><button class="pill" id="padNext">›</button><span class="sp"></span><button class="pill" id="padUndo">Undo</button><button class="pill" id="padClear">Clear</button><button class="pill" id="padDone">Done</button></div>
+  <canvas id="padCv" aria-label="Drawing square"></canvas>
+  <div class="padbot"><span id="padHint">Draw the letter between the lines.</span></div>
+</section>
+<section class="try" id="try" hidden>
+  <div class="padtop"><b>Your font</b><span class="sp"></span><button class="pill" id="tryBig">Size</button><button class="pill" id="tryClose">Close</button></div>
+  <textarea id="tryText" spellcheck="false">The quick brown fox jumps over the lazy dog. 0123456789</textarea>
+  <div class="tryOut" id="tryOut"></div>
+</section>
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/opentype/opentype.min.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="glyph.js?v=1"></script>
+</body>
+</html>

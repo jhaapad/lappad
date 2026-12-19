@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0d0a">
+<meta name="description" content="Drop a ball near the phone. From the sound of the bounces alone it works out the drop height, how bouncy the ball is and every bounce after.">
+<title>Bounce · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0d0a'/%3E%3Cpath d='M8 54 H56' stroke='%23fff' stroke-width='2' opacity='.6'/%3E%3Cpath d='M10 54 Q18 14 26 54 Q32 28 38 54 Q42 40 46 54 Q48 48 50 54' stroke='%23ffd23f' stroke-width='3' fill='none'/%3E%3Ccircle cx='18' cy='20' r='6' fill='%23ff6b35'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Bounce</h1>
+  <button class="pill" id="btnBoard">Balls</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="cv" aria-label="The bounces"></canvas>
+  <div class="cue" id="cue"></div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sH">–</b><small>dropped from</small></div><div><b id="sE">–</b><small>bounciness</small></div><div><b id="sN">–</b><small>bounces heard</small></div><div><b id="sLoss">–</b><small>energy lost a bounce</small></div></div>
+  <div class="ctrls"><button class="go" id="btnGo">Listen for a drop</button><button class="chip" id="btnSave" disabled>Save this ball</button><button class="chip" id="btnDemo">Demo</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Bounce</h2>
+  <p>A falling ball is a clock. The gaps between bounces give away how high it bounced, and the way the gaps shrink tells how bouncy it is. Bounce listens and does the maths.</p>
+  <ul>
+    <li><b>Drop</b> a ball on a hard floor near the phone. Tennis, ping pong, a marble, a basketball.</li>
+    <li><b>See</b> the height you dropped it from, each bounce's height, and its bounciness as a percentage.</li>
+    <li><b>Compare</b> balls, or the same ball on wood, tile and carpet.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>A quiet room helps. Works best with at least four clear bounces. Nothing is recorded.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="bounce.js?v=1"></script>
+</body>
+</html>

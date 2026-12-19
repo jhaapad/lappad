@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="description" content="Leave the phone watching your desk, door or bag. It snaps a photo whenever something moves and shows you what happened while you were away.">
+<title>Sentry · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%237df9ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ff5c8a'/%3E%3Cpath d='M32 8 V14 M32 50 V56 M8 32 H14 M50 32 H56' stroke='%237df9ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Sentry</h1>
+  <button class="pill" id="btnSeen">Seen</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <video id="cam" playsinline muted hidden></video>
+  <canvas id="view" aria-label="Camera view"></canvas>
+  <div class="hint" id="hint"></div>
+  <div class="blackout" id="black" hidden><span id="blackClock"></span><small>Watching. Double-tap to wake.</small></div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sState">Off</b><small>status</small></div><div><b id="sEvents">0</b><small>times it moved</small></div><div><b id="sLast">–</b><small>last movement</small></div><div><b id="sTime">–</b><small>watching for</small></div></div>
+  <div class="ctrls"><button class="go" id="btnArm">Start watching</button><button class="chip" id="btnFlip">Front camera</button><button class="chip" id="btnDemo">Demo</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Sentry</h2>
+  <p>Who touched your desk? Did the cat get on the table? Did someone open your bag? Prop the phone up, start watching, and walk away.</p>
+  <ul>
+    <li><b>Snaps photos</b> whenever something moves inside the area you choose, three in a row so you see what happened.</li>
+    <li><b>Dark screen mode</b> makes the phone look switched off while it watches.</li>
+    <li><b>When you are back,</b> see every visit on a timeline, or save them all as one sheet.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Photos stay on this phone. Keep it plugged in for long watches. Only watch your own things and spaces, and tell people if you are watching shared ones.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="sentry.js?v=1"></script>
+</body>
+</html>

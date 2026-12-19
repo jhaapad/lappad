@@ -8,7 +8,7 @@
 <title>Rico · Ricochet, a music machine you draw · lappad</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Cpath d='M10 46 L40 38' stroke='%23ffb347' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M26 22 L54 30' stroke='%2363e6be' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='12' r='6' fill='%23fff'/%3E%3C/svg%3E">
 <script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <canvas id="stage" aria-label="Ricochet canvas: draw lines here"></canvas>
@@ -79,6 +79,8 @@
     <label class="row"><span>Gravity <b id="valGrav"></b></span><input type="range" id="rngGrav" min="0" max="2500" step="10"></label>
     <label class="row"><span>Bounce <b id="valBounce"></b></span><input type="range" id="rngBounce" min="30" max="98" step="1"></label>
     <label class="row"><span>Volume <b id="valVol"></b></span><input type="range" id="rngVol" min="0" max="100" step="1"></label>
+    <label class="row"><span>Band</span><select id="selBacking"><option value="0">None, just the strings</option><option value="1">Drone</option><option value="2">Chords and bass</option><option value="3">Drum beat</option><option value="4">Beat, chords and bass</option></select></label>
+    <label class="row"><span>Snap bounces to the beat</span><select id="selSnap"><option value="0">Off, play when they land</option><option value="1">Eighth notes</option><option value="2">Sixteenth notes</option></select></label>
     <label class="row check"><span>Balls bump into each other</span><input type="checkbox" id="chkCollide"></label>
     <label class="row"><span>Spray <b id="valJitter"></b></span><input type="range" id="rngJitter" min="0" max="100" step="1"></label>
     <label class="row"><span>Balls per drip <b id="valBurst"></b></span><input type="range" id="rngBurst" min="1" max="3" step="1"></label>
@@ -86,6 +88,7 @@
     <label class="row check"><span>Note names on strings</span><input type="checkbox" id="chkLabels" checked></label>
     <label class="row check"><span>Minimal look</span><input type="checkbox" id="chkMinimal"></label>
     <label class="row check"><span>Keep the screen awake</span><input type="checkbox" id="chkAwake" checked></label>
+    <button class="ghost wide-btn" id="btnMidi">Save the last minute as MIDI</button>
     <button class="ghost wide-btn" id="btnFull">Full screen</button>
     <p class="fine">Changing the scale or key retunes every string at once. Try it while it plays.</p>
   </div>
@@ -106,11 +109,11 @@
     <div class="sheet-head"><h2>How it works</h2><button class="x" data-close aria-label="Close">×</button></div>
     <ol class="how">
       <li><b>Draw</b> a line to make a string. <em>Shorter strings sing higher</em>, and every pitch snaps to the scale, so nothing sounds wrong.</li>
-      <li>Pick an instrument before you draw. There are eleven, from marimba and kalimba to steel pan, music box, bass, woodblock and a little choir. Turn on <b>Mirror</b> to draw two strings at once. Drag a string's end to retune it, or its middle to move it. Tap a string to hear it.</li>
+      <li>Pick an instrument before you draw. There are twenty-three, from marimba, piano and guitar to sitar, koto, vibes, glass, flute, organ, an 808, a hand drum and a drum kit, where long strings kick and short ones tick. Turn on <b>Mirror</b> to draw two strings at once. Drag a string's end to retune it, or its middle to move it. Tap a string to hear it.</li>
       <li><b>Drip</b>: tap to place a drip that drops a ball on the beat. Drag while placing to throw balls in a direction. Tap a drip to change how often it drips.</li>
       <li><b>Erase</b>: swipe across strings and drips.</li>
       <li>Every bounce is a note. Balls fall on the beat and the physics is exact, so a machine plays the same tune each time round, until you change it.</li>
-      <li><b>Modes</b> change the whole feel: Meditation is slow and wide, Chaos sprays balls that bump into each other, Berserk is fast, loud and shakes the screen. Tap the name at the top left to switch. <b>Minimal</b> hides everything but the lines.</li>
+      <li><b>Modes</b> change the whole feel: Meditation is slow and wide, Chaos sprays balls that bump into each other, Berserk is fast, loud and shakes the screen, Lo-fi is dusty, Space floats, Underwater is muffled, Rain scatters, Gamelan and Raga bring their own tunings, Arcade crunches and Groove brings a band. Tap the name at the top left to switch. <b>Minimal</b> hides everything but the lines.</li>
       <li>Share sends a link with your whole machine inside it. Record saves what you hear as an audio file.</li>
     </ol>
     <p class="fine">Keys: D draw · R drip · E erase · M next mode · N minimal · F mirror · Space play/pause · Z undo · 1–9 instruments</p>
@@ -128,8 +131,8 @@
   </div>
 </div>
 
-<script src="engine.js"></script>
-<script src="audio.js"></script>
-<script src="app.js"></script>
+<script src="engine.js?v=2"></script>
+<script src="audio.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

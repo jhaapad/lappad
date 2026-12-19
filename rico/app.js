@@ -9,12 +9,15 @@
   const $ = id => document.getElementById(id);
 
   const LOOK = 0.035;             // how far the physics runs ahead of the speakers (s)
-  const INST_COLORS = ['#ffb347', '#8fd3ff', '#63e6be', '#ff6b9a', '#ffd86b', '#4fd1ff', '#f5c2ff', '#b39dff', '#ff8a3d', '#c8a27a', '#ffffff'];
+  const INST_COLORS = ['#ffb347', '#8fd3ff', '#63e6be', '#ff6b9a', '#ffd86b', '#4fd1ff', '#f5c2ff', '#b39dff', '#ff8a3d', '#c8a27a', '#ffffff',
+    '#f1f1e6', '#e0a96d', '#9ad1ff', '#c6f6ff', '#b8f2c8', '#ffcf99', '#ff9e9e', '#ffb86b', '#ff5ec4', '#d9a066', '#bfbfbf', '#ffe9b0'];
   // per instrument: core width, cap, extra decoration
   const INST_STYLE = [
     [5.5, 'round', ''], [3.2, 'round', 'ring'], [2.2, 'round', 'double'], [4, 'square', ''],
     [3.6, 'round', 'tine'], [4.6, 'round', 'ring'], [2, 'round', 'dots'], [7, 'round', 'soft'],
     [6.5, 'butt', ''], [4.2, 'butt', 'notch'], [3, 'round', 'soft'],
+    [4.4, 'butt', ''], [2.4, 'round', 'double'], [4.8, 'round', 'ring'], [2.4, 'round', 'soft'], [3, 'round', 'soft'], [5.5, 'square', ''],
+    [2.6, 'round', 'tine'], [2.2, 'round', 'double'], [7.5, 'butt', ''], [6, 'round', 'notch'], [5, 'butt', 'notch'], [2.6, 'round', 'dots'],
   ];
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const INTERVAL_LABEL = { 0.5: '½', 1: '1', 1.5: '1½', 2: '2', 3: '3', 4: '4' };
@@ -87,10 +90,13 @@
     b.scale(DPR, DPR);
     if (state.minimal) { b.fillStyle = '#000'; b.fillRect(0, 0, W, H); return; }
     const grad = b.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.75);
-    grad.addColorStop(0, '#11131f');
-    grad.addColorStop(1, '#05060a');
+    const LOOKBG = { lofi: ['#2a2018', '#0d0a07'], space: ['#0b0d24', '#000004'], water: ['#0a2a3a', '#020a12'], rain: ['#151d26', '#06090d'], gold: ['#2a200c', '#0a0703'], dusk: ['#2a1426', '#08040a'], arcade: ['#120a24', '#04020a'] }[state.look] || ['#11131f', '#05060a'];
+    grad.addColorStop(0, LOOKBG[0]);
+    grad.addColorStop(1, LOOKBG[1]);
     b.fillStyle = grad;
     b.fillRect(0, 0, W, H);
+    if (state.look === 'space') { let sd = 7; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647); for (let i = 0; i < 260; i++) { b.fillStyle = `rgba(255,255,255,${0.2 + r() * 0.7})`; const z = r() * 1.6 + 0.3; b.fillRect(r() * W, r() * H, z, z); } return; }
+    if (state.look === 'lofi') { let sd = 3; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647); for (let i = 0; i < 1800; i++) { b.fillStyle = `rgba(255,220,170,${r() * 0.05})`; b.fillRect(r() * W, r() * H, 1, 1); } }
     const step = 50 * scale;
     if (step > 6) {
       b.fillStyle = 'rgba(255,255,255,0.055)';
@@ -104,8 +110,17 @@
   }
 
   /* ---------- world events ---------- */
+  const notes = []; // recent notes for the MIDI file: [audio time, midi, inst, vel]
+  function snapDelay(time) {
+    const sn = world.settings.snap | 0; if (!sn) return 0;
+    const div = sn === 1 ? 2 : 4, bps = world.settings.bpm / 60, pos = world.beat - (world.time - time) * bps;
+    const q = Math.ceil(pos * div - 0.05) / div, d = (q - pos) / bps;
+    return d > 0.004 ? d : 0;
+  }
   world.onHit = e => {
-    if (sound.running) sound.play(e.midi, e.inst, e.amp, clamp(e.x / 550, -1, 1), e.time + off);
+    const when = e.time + off + snapDelay(e.time);
+    if (sound.running) sound.play(e.midi, e.inst, e.amp, clamp(e.x / 550, -1, 1), when);
+    notes.push([when, e.midi, e.inst, e.amp]); if (notes.length > 4000) notes.splice(0, 1000);
     if (fx.length > 220) fx.shift();
     fx.push({ t: e.time, x: e.x, y: e.y, midi: e.midi, amp: e.amp });
     e.ball.nextTint = e.midi; e.ball.nextTintT = e.time;
@@ -154,8 +169,10 @@
   function applyLook() {
     const m = R.MODES[world.settings.mode] || R.MODES.Classic;
     state.look = m.look;
+    const was = document.body.dataset.look;
     document.body.dataset.look = m.look;
     sound.setFx(m.fx);
+    if (was !== m.look) buildBackground();
     if (m.look !== 'glitch') hueShift = 0;
   }
   function setMode(name) {
@@ -609,13 +626,67 @@
     if (flashA > 0.004) { g.setTransform(DPR, 0, 0, DPR, 0, 0); g.fillStyle = `rgba(255,240,220,${flashA})`; g.fillRect(0, 0, W, H); }
   }
 
+  /* ---------- backing band ---------- */
+  // chords for the bar: built on scale degrees, so they always fit the strings
+  function chordFor(bar) {
+    const sc = R.SCALES[world.settings.scale] || R.SCALES['Major pentatonic'], n = sc.length;
+    const prog = n >= 7 ? [0, 5, 3, 4] : n === 6 ? [0, 3, 2, 4] : [0, 3, 1, 4];
+    const d0 = prog[bar % 4], at = d => 48 + world.settings.key + 12 * Math.floor(d / n) + sc[d % n];
+    return [at(d0), at(d0 + 2), at(d0 + (n >= 7 ? 4 : 3))];
+  }
+  function backing(b0, b1) {
+    const bk = world.settings.backing | 0;
+    sound.setDrone(bk === 1 ? 36 + world.settings.key : null);
+    if (!bk || bk === 1 || !sound.running) return;
+    const spb = 60 / world.settings.bpm;
+    for (let h = Math.floor(b0 * 2) + 1; h <= Math.floor(b1 * 2); h++) {
+      const beat = h / 2, when = off + world.time - (b1 - beat) * spb, inBar = beat % 4;
+      if ((bk === 3 || bk === 4)) {
+        if (inBar === 0 || inBar === 2) sound.drum('kick', when, 0.9);
+        if (inBar === 2.5 && world.settings.mode === 'Groove') sound.drum('kick', when, 0.6);
+        if (inBar === 1 || inBar === 3) sound.drum('snare', when, 0.7);
+        sound.drum('hat', when, Number.isInteger(beat) ? 0.7 : 0.45);
+      }
+      if ((bk === 2 || bk === 4) && inBar === 0) chordFor(Math.floor(beat / 4)).forEach(m => sound.play(m, 7, 0.32, 0, when));
+      if ((bk === 2 || bk === 4) && inBar === 0) sound.play(chordFor(Math.floor(beat / 4))[0] - 12, 8, 0.5, 0, when);
+    }
+  }
+
+  /* ---------- MIDI file of what just played ---------- */
+  const GM = [12, 14, 46, 81, 108, 114, 10, 89, 33, 115, 52, 0, 25, 11, 92, 73, 16, 107, 104, 38, 116, -1, 8];
+  function midiFile(seconds) {
+    const end = sound.now, from = end - seconds, list = notes.filter(n => n[0] >= from && n[0] <= end + 1);
+    if (!list.length) return null;
+    const tpq = 480, bpm = world.settings.bpm, tick = t => Math.max(0, Math.round((t - list[0][0]) * bpm / 60 * tpq));
+    const vlq = n => { const b = [n & 127]; while ((n >>= 7)) b.unshift((n & 127) | 128); return b; };
+    const trk = ev => { ev.sort((a, b) => a[0] - b[0] || (a[1][0] & 0xf0) - (b[1][0] & 0xf0)); let last = 0; const d = []; ev.forEach(([t, by]) => { d.push(...vlq(t - last), ...by); last = t; }); d.push(0, 0xff, 0x2f, 0); return [0x4d, 0x54, 0x72, 0x6b, (d.length >>> 24) & 255, (d.length >>> 16) & 255, (d.length >>> 8) & 255, d.length & 255, ...d]; };
+    const us = Math.round(60e6 / bpm), tracks = [trk([[0, [0xff, 0x51, 3, (us >> 16) & 255, (us >> 8) & 255, us & 255]]])];
+    const insts = [...new Set(list.map(n => n[2]))].slice(0, 15);
+    insts.forEach((inst, k) => {
+      const drum = GM[inst] < 0, ch = drum ? 9 : (k >= 9 ? k + 1 : k), ev = [], name = [...R.INSTRUMENTS[inst]].map(c => c.charCodeAt(0));
+      ev.push([0, [0xff, 0x03, name.length, ...name]]);
+      if (!drum) ev.push([0, [0xc0 | ch, GM[inst]]]);
+      list.filter(n => n[2] === inst).forEach(([t, m, , v]) => {
+        let note = m + (inst === 6 || inst === 22 || inst === 14 ? 12 : inst === 8 ? -12 : 0);
+        if (drum) { const r = m - 36; note = r < 10 ? 36 : r < 20 ? 38 : r < 30 ? 45 : 42; }
+        const vel = Math.max(20, Math.min(127, Math.round(30 + v * 97)));
+        ev.push([tick(t), [0x90 | ch, note & 127, vel]]); ev.push([tick(t) + Math.round(tpq / 2), [0x80 | ch, note & 127, 0]]);
+      });
+      tracks.push(trk(ev));
+    });
+    const head = [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 1, 0, tracks.length, tpq >> 8, tpq & 255];
+    return new Blob([new Uint8Array([].concat(head, ...tracks))], { type: 'audio/midi' });
+  }
+
   /* ---------- main loop ---------- */
   function frame(now) {
     if (!state.paused) {
       if (sound.running) {
         let dt = sound.now + LOOK - off - world.time;
         if (dt > 0.25) { off += dt - 1 / 60; dt = 1 / 60; } // came back from a hidden tab
+        const b0 = world.beat;
         if (dt > 0) world.advance(dt);
+        backing(b0, world.beat);
       } else {
         world.advance(Math.min(0.05, (now - lastPerf) / 1000));
       }
@@ -721,6 +792,7 @@
     $('rngBurst').value = s.burst; $('valBurst').textContent = s.burst;
     $('chkMirror').checked = state.mirror;
     $('chkMinimal').checked = state.minimal;
+    $('selBacking').value = s.backing | 0; $('selSnap').value = s.snap | 0;
   }
   let settingsUndoArmed = true;
   function settingsChanged() {
@@ -742,6 +814,14 @@
   $('chkCollide').onchange = e => { world.settings.collide = e.target.checked; settingsChanged(); };
   $('rngJitter').oninput = e => { world.settings.jitter = +e.target.value / 100; settingsChanged(); };
   $('rngBurst').oninput = e => { world.settings.burst = +e.target.value; settingsChanged(); };
+  $('selBacking').onchange = e => { world.settings.backing = +e.target.value; settingsChanged(); };
+  $('selSnap').onchange = e => { world.settings.snap = +e.target.value; settingsChanged(); };
+  $('btnMidi').onclick = () => {
+    const b = midiFile(60);
+    if (!b) { toast('Nothing has played yet. Let it run for a bit first.'); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'rico-' + Date.now() + '.mid'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+    toast('Saved the last minute as a MIDI file, one track per instrument.', 3200);
+  };
   $('chkMirror').onchange = e => setMirror(e.target.checked);
   $('chkMinimal').onchange = e => setMinimal(e.target.checked);
   $('btnMinimal').onclick = () => setMinimal(!state.minimal);
@@ -778,6 +858,16 @@
     'Zen garden': 'Meditation mode. Slow, wide and soft, with long echoes.',
     'Pachinko': 'Chaos mode. Balls spray through rows of pegs and knock into each other.',
     'Meltdown': 'Berserk mode. Three balls a beat into a bowl. Hold on to something.',
+    'Lo-fi beat': 'Lo-fi mode. Dusty piano and vibes over an 808, with a beat playing along.',
+    'Drum circle': 'Drum kit strings: long ones kick, middling ones snap, short ones tick.',
+    'Raga evening': 'Raga mode. Sitar and koto over a drone, in the evening raga Yaman.',
+    'Gamelan court': 'Gamelan mode. Rows of bronze bells and vibes over a deep drum.',
+    'Wind chimes': 'Space mode. Glass and celesta chimes in near-zero gravity.',
+    'Rain on tin roofs': 'Rain mode. A shower on staggered sloping roofs.',
+    'Arpeggiator': 'A rising stair of piano strings, snapped to the beat, with chords.',
+    'Underwater cave': 'Underwater mode. An arch of choir and glass, heard through water.',
+    'Pinball': 'Arcade mode. Bumpers, flippers and crunchy 8-bit sound.',
+    'Pop machine': 'Groove mode. Piano, guitar and bass over a beat and chords.',
     'Random machine': 'I invent 30 machines, listen to each one silently, and keep the best.',
     'Empty canvas': 'Just you and gravity.',
   };
@@ -812,7 +902,7 @@
       c.beginPath(); c.arc(tx(d.x), ty(d.y), 3, 0, Math.PI * 2); c.fill();
     }
   }
-  const MODE_ICON = { Classic: '◐', Meditation: '◯', Chaos: '✳', Berserk: '⚡' };
+  const MODE_ICON = { Classic: '◐', Meditation: '◯', Chaos: '✳', Berserk: '⚡', 'Lo-fi': '☕', Space: '✦', Underwater: '≈', Rain: '☂', Gamelan: '◎', Raga: '❋', Arcade: '▣', Groove: '♫' };
   function buildModes() {
     const list = $('modeList');
     if (!list) return;
@@ -972,5 +1062,5 @@
     wakeUI();
   }, true));
   document.body.dataset.look = state.look;
-  window.__ricochet = { world, sound, state, start, loadPreset, setMode, setMinimal, setMirror };
+  window.__ricochet = { world, sound, state, start, loadPreset, setMode, setMinimal, setMirror, midiFile, notes, chordFor, applyScene };
 })();

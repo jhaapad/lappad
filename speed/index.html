@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="description" content="Measure how fast cars really go past your street with the phone camera, and get the numbers traffic engineers use.">
+<title>Speedtrap · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Cpath d='M12 44 A20 20 0 0 1 52 44' stroke='%23fff' stroke-width='4' fill='none'/%3E%3Cpath d='M32 44 L44 26' stroke='%23ff4757' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='44' r='4' fill='%23ff4757'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Speedtrap</h1>
+  <button class="pill" id="btnLog">Log</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <video id="cam" playsinline muted hidden></video>
+  <canvas id="view" aria-label="Camera view with two timing lines"></canvas>
+  <div class="hint" id="hint">Drag the two lines to marks on the road, then set the distance between them.</div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sLast">–</b><small id="sLastL">last car</small></div><div><b id="sCount">0</b><small>timed</small></div><div><b id="s85">–</b><small>85% go under</small></div><div><b id="sOver">–</b><small id="sOverL">over the limit</small></div></div>
+  <div class="ctrls"><button class="go" id="btnCam">Start timing</button><button class="chip" id="btnDist">Gap: 10 m</button><button class="chip" id="btnDemo">Demo street</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Speedtrap</h2>
+  <p>Find out how fast traffic really goes past your home or a school gate. Prop the phone side-on to the road, and it times every car between two lines.</p>
+  <ul>
+    <li><b>Two lines</b> on the screen at two marks you can measure on the road, such as lamp posts or the edges of a gate. Longer gaps are more accurate.</li>
+    <li><b>Both directions,</b> each car's speed and a snapshot, the average, and the speed 85% of drivers stay under, the figure councils use.</li>
+    <li><b>Export a CSV</b> to back up a request for a speed bump or a crossing.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>A rough measure, not proof for a fine: aim for 10 to 30 m between the lines and keep the phone still. Nothing leaves this phone.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="speed.js?v=1"></script>
+</body>
+</html>

@@ -17,10 +17,22 @@
     'Harmonic minor': [0, 2, 3, 5, 7, 8, 11],
     'Prometheus': [0, 2, 4, 6, 9, 10],
     'Raga Bhupali': [0, 2, 4, 7, 9],
+    // added later: new scales go at the end so old share links keep their scale
+    'Major': [0, 2, 4, 5, 7, 9, 11],
+    'Natural minor': [0, 2, 3, 5, 7, 8, 10],
+    'Mixolydian': [0, 2, 4, 5, 7, 9, 10],
+    'Phrygian': [0, 1, 3, 5, 7, 8, 10],
+    'Pelog': [0, 1, 3, 7, 8],
+    'Raga Yaman': [0, 2, 4, 6, 7, 9, 11],
+    'Raga Bhairav': [0, 1, 4, 5, 7, 8, 11],
+    'Egyptian': [0, 2, 5, 7, 10],
+    'Hungarian minor': [0, 2, 3, 6, 7, 8, 11],
+    'Kumoi': [0, 2, 3, 7, 9],
   };
   const KEYS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   const INTERVALS = [0.5, 1, 1.5, 2, 3, 4];
-  const INSTRUMENTS = ['Marimba', 'Bell', 'Harp', 'Synth', 'Kalimba', 'Steel pan', 'Music box', 'Pad', 'Bass', 'Woodblock', 'Choir'];
+  const INSTRUMENTS = ['Marimba', 'Bell', 'Harp', 'Synth', 'Kalimba', 'Steel pan', 'Music box', 'Pad', 'Bass', 'Woodblock', 'Choir',
+    'Piano', 'Guitar', 'Vibes', 'Glass', 'Flute', 'Organ', 'Koto', 'Sitar', '808', 'Hand drum', 'Drum kit', 'Celesta'];
 
   /* Modes change the feel of whatever machine is on screen: physics, tempo, scale and effects. */
   const MODES = {
@@ -32,6 +44,22 @@
       fx: { verb: 0.3, echo: 0.24, fb: 0.45, drive: 0.15 }, look: 'glitch', blurb: 'Balls spray in random directions and crash into each other.' },
     Berserk: { bpm: 176, gravity: 2100, bounce: 0.97, scale: 'Blues', collide: true, jitter: 0.35, burst: 3, 
       fx: { verb: 0.24, echo: 0.26, fb: 0.5, drive: 0.55 }, look: 'berserk', blurb: 'Triple drips, heavy gravity, distortion and a shaking screen.' },
+    'Lo-fi': { bpm: 78, gravity: 900, bounce: 0.8, scale: 'Dorian', collide: false, jitter: 0, burst: 1,
+      fx: { verb: 0.28, echo: 0.2, fb: 0.35, drive: 0.12, lp: 2400, crackle: 0.5, wow: 1 }, look: 'lofi', blurb: 'Warm and dusty: a muffled tape, vinyl crackle and a lazy tempo.' },
+    Space: { bpm: 64, gravity: 120, bounce: 0.97, scale: 'Lydian', collide: true, jitter: 0, burst: 1,
+      fx: { verb: 0.82, echo: 0.42, fb: 0.6, drive: 0 }, look: 'space', blurb: 'Almost no gravity. Balls drift and ring out among the stars.' },
+    Underwater: { bpm: 70, gravity: 320, bounce: 0.6, scale: 'Minor pentatonic', collide: false, jitter: 0.1, burst: 1,
+      fx: { verb: 0.6, echo: 0.3, fb: 0.5, drive: 0, lp: 650 }, look: 'water', blurb: 'Slow, heavy and muffled, as if heard from under the sea.' },
+    Rain: { bpm: 120, gravity: 1400, bounce: 0.7, scale: 'Japanese In', collide: false, jitter: 0.35, burst: 2,
+      fx: { verb: 0.45, echo: 0.18, fb: 0.3, drive: 0 }, look: 'rain', blurb: 'Two drops a beat, scattered like a shower on a roof.' },
+    Gamelan: { bpm: 104, gravity: 1100, bounce: 0.86, scale: 'Pelog', collide: false, jitter: 0, burst: 1,
+      fx: { verb: 0.4, echo: 0.22, fb: 0.4, drive: 0 }, look: 'gold', blurb: 'The bronze tuning of Javanese gongs and metallophones.' },
+    Raga: { bpm: 66, gravity: 700, bounce: 0.88, scale: 'Raga Yaman', collide: false, jitter: 0, burst: 1, backing: 1,
+      fx: { verb: 0.55, echo: 0.24, fb: 0.42, drive: 0 }, look: 'dusk', blurb: 'An evening raga over a constant drone, like a tanpura.' },
+    Arcade: { bpm: 150, gravity: 1600, bounce: 0.9, scale: 'Major', collide: true, jitter: 0.1, burst: 1,
+      fx: { verb: 0.12, echo: 0.15, fb: 0.3, drive: 0, crush: 0.7 }, look: 'arcade', blurb: 'Crunchy 8-bit sound and bright pixel colours.' },
+    Groove: { bpm: 96, gravity: 1100, bounce: 0.82, scale: 'Mixolydian', collide: false, jitter: 0, burst: 1, backing: 4, snap: 2,
+      fx: { verb: 0.25, echo: 0.14, fb: 0.32, drive: 0.05 }, look: 'classic', blurb: 'A beat and chords play along, and every bounce snaps to the groove.' },
   };
 
   const BALL_R = 9;
@@ -66,7 +94,7 @@
   }
 
   function defaultSettings() {
-    return { bpm: 96, gravity: 1100, bounce: 0.84, scale: 'Major pentatonic', key: 2, collide: false, jitter: 0, burst: 1, mode: 'Classic' };
+    return { bpm: 96, gravity: 1100, bounce: 0.84, scale: 'Major pentatonic', key: 2, collide: false, jitter: 0, burst: 1, mode: 'Classic', backing: 0, snap: 0 };
   }
 
   class World {
@@ -115,7 +143,7 @@
       const m = MODES[name];
       if (!m) return;
       Object.assign(this.settings, { bpm: m.bpm, gravity: m.gravity, bounce: m.bounce, scale: m.scale,
-        collide: m.collide, jitter: m.jitter, burst: m.burst, mode: name });
+        collide: m.collide, jitter: m.jitter, burst: m.burst, mode: name, backing: m.backing || 0, snap: m.snap || 0 });
     }
     clearBalls() { this.balls = []; }
 
@@ -138,7 +166,7 @@
       return {
         v: 1,
         s: [s.bpm, s.gravity, Math.round(s.bounce * 100), Object.keys(SCALES).indexOf(s.scale), s.key,
-          s.collide ? 1 : 0, Math.round(s.jitter * 100), s.burst, Object.keys(MODES).indexOf(s.mode)],
+          s.collide ? 1 : 0, Math.round(s.jitter * 100), s.burst, Object.keys(MODES).indexOf(s.mode), s.backing || 0, s.snap || 0],
         l: this.lines.map(l => [r(l.x1), r(l.y1), r(l.x2), r(l.y2), l.inst]),
         d: this.drips.map(d => [r(d.x), r(d.y), r(d.vx), r(d.vy), INTERVALS.indexOf(d.every)]),
       };
@@ -160,6 +188,8 @@
         jitter: num(s[6], 0, 100, 0) / 100,
         burst: num(s[7], 1, 3, 1) | 0,
         mode: Object.keys(MODES)[num(s[8], 0, Object.keys(MODES).length - 1, 0) | 0],
+        backing: num(s[9], 0, 4, 0) | 0,
+        snap: num(s[10], 0, 2, 0) | 0,
       };
       for (const a of (obj.l || []).slice(0, 400)) {
         if (Array.isArray(a) && a.length >= 4 && a.slice(0, 4).every(v => typeof v === 'number' && isFinite(v))) {
@@ -429,6 +459,81 @@
       }
       w.addDrip(-120, -440, 0, 0, 2);
       w.addDrip(120, -440, 0, 0, 3);
+    },
+    'Lo-fi beat': (w) => {
+      // a dusty piano and vibes in a V, an 808 below, with the beat playing along
+      w.settings = defaultSettings(); w.applyMode('Lo-fi'); w.settings.key = 5; w.settings.backing = 3; w.settings.snap = 1;
+      const left = [[-300, -150, 210, 22, 11], [-190, 10, 170, 18, 13], [-90, 160, 140, 14, 11]];
+      left.forEach(([x, y, len, ang, inst]) => { const a = polar(x, y, len, ang); w.addLine(...a, inst); const b = polar(-x, y + 40, len * 0.84, -ang); w.addLine(...b, inst === 11 ? 13 : 11); });
+      w.addLine(-260, 420, 260, 420, 19);
+      w.addDrip(-330, -440, 0, 0, 2); w.addDrip(320, -420, 0, 0, 3); w.addDrip(-60, -440, 0, 0, 1.5);
+    },
+    'Drum circle': (w) => {
+      // long strings thump like kicks, middling ones crack like snares, short ones tick like hats
+      w.settings = Object.assign(defaultSettings(), { bpm: 100, bounce: 0.55, gravity: 1300, scale: 'Major pentatonic', key: 0 });
+      w.addLine(-420, 300, 20, 330, 21); // kick
+      w.addLine(80, 140, 320, 150, 21);  // snare
+      w.addLine(-300, -60, -210, -50, 21); w.addLine(250, -120, 330, -112, 21); // hats
+      w.addLine(-80, 40, 80, 50, 20); w.addLine(340, 300, 470, 260, 20); // hand drums
+      w.addDrip(-200, -440, 0, 0, 1); w.addDrip(200, -440, 0, 0, 2); w.addDrip(-255, -440, 0, 0, 0.5); w.addDrip(290, -440, 0, 0, 1.5); w.addDrip(0, -440, 0, 0, 3); w.addDrip(410, -440, 0, 0, 4);
+    },
+    'Raga evening': (w) => {
+      // sitar and koto strings over a drone, in the evening raga Yaman
+      w.settings = defaultSettings(); w.applyMode('Raga'); w.settings.key = 1;
+      const rows = [[-330, -120, 240, 10, 18], [-130, 40, 200, -12, 17], [70, -40, 170, 14, 18], [260, 120, 150, -10, 17], [-40, 260, 300, 4, 2], [330, 330, 120, -18, 18]];
+      rows.forEach(([x, y, len, ang, inst]) => w.addLine(...polar(x, y, len, ang), inst));
+      w.addDrip(-330, -440, 0, 0, 3); w.addDrip(-130, -440, 0, 0, 2); w.addDrip(70, -440, 0, 0, 4); w.addDrip(260, -440, 0, 0, 1.5);
+    },
+    'Gamelan court': (w) => {
+      // rows of bronze: bells, vibes and celesta above a deep hand drum
+      w.settings = defaultSettings(); w.applyMode('Gamelan'); w.settings.key = 3;
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+        const x = -330 + c * 220 + (r % 2 ? 110 : 0), y = -200 + r * 150, len = 150 - r * 25 - c * 8;
+        if (x > 440) continue;
+        w.addLine(...polar(x, y, len, (c + r) % 2 ? 12 : -12), [1, 13, 22, 5][(r + c) % 4]);
+      }
+      w.addLine(-350, 380, 350, 400, 20);
+      w.addDrip(-330, -440, 0, 0, 1); w.addDrip(-110, -440, 0, 0, 2); w.addDrip(110, -440, 0, 0, 1.5); w.addDrip(330, -440, 0, 0, 3);
+    },
+    'Wind chimes': (w) => {
+      // short glass and celesta chimes hanging in near-zero gravity, nudged by drifting balls
+      w.settings = defaultSettings(); w.applyMode('Space'); w.settings.key = 7; w.settings.jitter = 0.25;
+      for (let i = 0; i < 9; i++) { const x = -360 + i * 90, len = 60 + (i % 4) * 22; w.addLine(x, -120 + (i % 3) * 40, x + 8, -120 + (i % 3) * 40 + len, i % 2 ? 14 : 22); }
+      w.addLine(-420, 200, 420, 240, 7);
+      w.addDrip(-200, -400, 60, 40, 3); w.addDrip(200, -400, -60, 40, 4);
+    },
+    'Rain on tin roofs': (w) => {
+      // staggered sloping roofs: kalimba, steel and glass, under a scattered shower
+      w.settings = defaultSettings(); w.applyMode('Rain'); w.settings.key = 2;
+      const roofs = [[-300, -120, 220, 24, 4], [40, -80, 200, -22, 5], [330, -10, 170, 26, 14], [-180, 150, 240, -18, 4], [190, 210, 210, 20, 5], [-20, 380, 320, -6, 8]];
+      roofs.forEach(([x, y, len, ang, inst]) => w.addLine(...polar(x, y, len, ang), inst));
+      w.addDrip(-280, -440, 0, 0, 1); w.addDrip(60, -440, 0, 0, 1.5); w.addDrip(320, -440, 0, 0, 2);
+    },
+    'Arpeggiator': (w) => {
+      // a rising stair of piano strings; every note snaps to the sixteenth grid with chords underneath
+      w.settings = Object.assign(defaultSettings(), { bpm: 112, bounce: 0.6, scale: 'Major', key: 0, backing: 2, snap: 2 });
+      const n = 7, dx = 120;
+      for (let i = 0; i < n; i++) { const len = 230 - i * 26, x = -360 + i * dx, y = 320 - i * 70; w.addLine(x - len / 2, y, x + len / 2, y + 8, i % 3 === 2 ? 13 : 11); }
+      w.addDrip(-360, -440, 0, 0, 1); w.addDrip(-120, -440, 0, 0, 2); w.addDrip(120, -440, 0, 0, 1.5); w.addDrip(360, -440, 0, 0, 3);
+    },
+    'Underwater cave': (w) => {
+      // an arch of choir and glass strings, heard through the water
+      w.settings = defaultSettings(); w.applyMode('Underwater'); w.settings.key = 9;
+      for (let i = 0; i < 7; i++) { const a = Math.PI * (0.15 + 0.7 * i / 6), x = -Math.cos(a) * 380, y = 320 - Math.sin(a) * 380; w.addLine(...polar(x, y, 130 - Math.abs(3 - i) * 10, (a * 180 / Math.PI) - 90), [10, 14, 7][i % 3]); }
+      w.addDrip(-150, -440, 0, 0, 2); w.addDrip(150, -440, 0, 0, 3); w.addDrip(0, -440, 0, 0, 4);
+    },
+    'Pinball': (w) => {
+      // Arcade mode: bumpers, flippers and a crunchy 8-bit sound
+      w.settings = defaultSettings(); w.applyMode('Arcade'); w.settings.key = 0;
+      [[-260, -160, 80, 30, 3], [0, -220, 70, -30, 3], [260, -160, 80, 30, 3], [-130, 0, 70, -40, 9], [130, 0, 70, 40, 9], [0, 120, 60, 0, 21]].forEach(([x, y, len, ang, inst]) => w.addLine(...polar(x, y, len, ang), inst));
+      w.addLine(-440, 200, -120, 380, 8); w.addLine(440, 200, 120, 380, 8); w.addLine(-460, -300, -440, 200, 3); w.addLine(460, -300, 440, 200, 3);
+      w.addDrip(-60, -440, 220, 0, 1); w.addDrip(60, -440, -220, 0, 1.5);
+    },
+    'Pop machine': (w) => {
+      // Groove mode: piano and guitar strings with bass below, over a beat and chords
+      w.settings = defaultSettings(); w.applyMode('Groove'); w.settings.key = 7;
+      [[-320, -120, 190, 16, 11], [-120, -40, 160, -14, 12], [90, -110, 170, 18, 11], [300, -20, 150, -16, 12], [-200, 180, 230, -8, 13], [180, 200, 220, 10, 13], [0, 400, 380, 2, 8]].forEach(([x, y, len, ang, inst]) => w.addLine(...polar(x, y, len, ang), inst));
+      w.addDrip(-320, -440, 0, 0, 2); w.addDrip(-120, -440, 0, 0, 1); w.addDrip(90, -440, 0, 0, 3); w.addDrip(300, -440, 0, 0, 1.5);
     },
     'Random machine': (w) => {
       // dream up 30 contraptions, audition each one silently for 12 seconds, keep the most musical

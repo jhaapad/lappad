@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1410">
+<meta name="description" content="A walking tour made on the spot from the notable places around you, read aloud as you reach each one.">
+<title>Wander · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1410'/%3E%3Cpath d='M14 50 C22 30 30 44 36 28 S48 18 50 12' stroke='%23b8f28a' stroke-width='4' fill='none' stroke-dasharray='5 5' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='50' r='5' fill='%23ffb347'/%3E%3Ccircle cx='36' cy='28' r='5' fill='%23ffb347'/%3E%3Ccircle cx='50' cy='12' r='5' fill='%23ffb347'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Wander</h1>
+  <button class="pill" id="btnList">Stops</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div id="map" aria-label="Map"></div>
+  <div class="cue" id="cue"></div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sStops">–</b><small>stops</small></div><div><b id="sDist">–</b><small>walk</small></div><div><b id="sTime">–</b><small>with stops</small></div><div><b id="sNext">–</b><small id="sNextL">to the next</small></div></div>
+  <div class="ctrls"><button class="go" id="btnGo">Make a tour</button><button class="chip" id="btnWalk" disabled>Start walking</button><button class="chip" id="btnOut" disabled>Open in Maps</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Wander</h2>
+  <p>Wherever you are, there are stories within a short walk: an old well, a forgotten battle, the house where someone famous grew up. Wander finds them and links them into a loop.</p>
+  <ul>
+    <li><b>Pick how long</b> you have, half an hour to two hours, and get a loop back to where you started.</li>
+    <li><b>As you arrive</b> at each stop, it reads the story out loud.</li>
+    <li><b>Mystery mode</b> hides the names until you get there.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Find places near me</button><button class="ghost" id="btnDemo">See a demo</button></div>
+  <small>Places and stories come from Wikipedia. Only your rough location is sent to it. Lines on the map are straight; follow the streets.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/leaflet/leaflet.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="wander.js?v=1"></script>
+</body>
+</html>

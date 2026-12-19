@@ -1,0 +1,15 @@
+:root { --bg: #12100c; --panel: #1b1812; --hot: #e9c46a; --two: #f4a261; --gocol: #2a1a00; }
+.stage { overflow: auto; }
+.svgwrap { min-height: 100%; display: grid; place-items: center; padding: 10px; }
+.svgwrap svg { width: min(100%, 720px); height: auto; background: #fbf7ec; border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.where { text-align: center; margin: 0; color: var(--dim); font-size: 14px; }
+.where b { color: var(--ink); }
+.picker input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); }
+#printArea { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 10mm; }
+  body { overflow: visible; height: auto; background: #fff; }
+  .top, .dock, .stage, .card, .panel, .toast { display: none !important; }
+  #printArea { display: block; }
+  #printArea svg { display: block; break-after: page; }
+}

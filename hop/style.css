@@ -1,0 +1,6 @@
+:root { --bg: #0d0f14; --panel: #141821; --hot: #a3ff6f; --two: #ff9f43; --gocol: #0c1a03; }
+#cv { position: absolute; left: 0; right: 0; bottom: 0; height: 35%; width: 100%; }
+.big { position: absolute; left: 0; right: 0; top: 8%; text-align: center; }
+.big b { display: block; font-size: min(26vw, 150px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, var(--hot), var(--two)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.big span { color: var(--dim); font-size: 16px; padding: 0 20px; display: block; margin-top: 6px; }
+.modes { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; }

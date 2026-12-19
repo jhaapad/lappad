@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0e10">
+<meta name="description" content="Find and map the hole in your vision where the optic nerve leaves the eye, then use it to make things vanish.">
+<title>Blindspot · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e10'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23fff'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%234361ee'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23000'/%3E%3Ccircle cx='42' cy='36' r='5' fill='%23ff4d6d'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Blindspot</h1>
+  <button class="pill" id="btnEye">Right eye</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="cv" aria-label="Test area"></canvas>
+  <div class="msg" id="msg"></div>
+</main>
+
+<section class="dock">
+  <div class="steps" id="steps"></div>
+  <div class="ctrls"><button class="go" id="btnGo">Begin</button><button class="chip" id="btnSee" hidden>I see it</button><button class="chip" id="btnTricks">Make things vanish</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Blindspot</h2>
+  <p>Each eye has a patch about the size of an orange held at arm's length where it sees nothing at all, because that is where the nerve leaves the eye. Your brain paints over it so well that you never notice.</p>
+  <ul>
+    <li><b>Find it</b> in a few seconds, and work out how far you are from the screen from where it sits.</li>
+    <li><b>Map its exact shape</b> with flashing dots, and see how big your optic disc is.</li>
+    <li><b>Tricks:</b> make a coin, a face or a gap in a line disappear.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>On a phone, turn it sideways. You will close one eye and keep looking at a cross. This is a curiosity, not an eye test.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="blindspot.js?v=1"></script>
+</body>
+</html>

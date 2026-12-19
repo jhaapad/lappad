@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="description" content="Split a password or secret into printable cards. Any few of them bring it back, and fewer reveal nothing.">
+<title>Shards · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Cpath d='M14 20 L30 12 L34 30 Z' fill='%2366e3c4'/%3E%3Cpath d='M36 14 L52 22 L38 34 Z' fill='%23a78bfa'/%3E%3Cpath d='M16 34 L34 36 L26 52 Z' fill='%23a78bfa'/%3E%3Cpath d='M38 38 L52 36 L46 52 Z' fill='%2366e3c4'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Shards</h1>
+  <button class="pill" id="tabSplit" aria-pressed="true">Split</button><button class="pill" id="tabJoin" aria-pressed="false">Join</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="wrap" id="split">
+    <label class="fld"><span>Your secret</span><textarea id="secret" rows="3" spellcheck="false" autocomplete="off" placeholder="A password, a recovery phrase, a safe code, a note…"></textarea></label>
+    <label class="fld"><span>Name for this set <small>(printed on every card)</small></span><input id="label" type="text" maxlength="40" placeholder="Laptop password"></label>
+    <div class="row"><label class="fld"><span>Cards</span><select id="n"></select></label><label class="fld"><span>Needed to unlock</span><select id="k"></select></label></div>
+    <p class="why" id="why"></p>
+    <div class="cards" id="cards"></div>
+  </div>
+  <div class="wrap" id="join" hidden>
+    <p class="why">Type or paste each card's code, or scan its square code. Codes from different sets will not mix.</p>
+    <div id="inputs"></div>
+    <div class="rowbtns"><button class="chip" id="addBox">Add a box</button><button class="chip" id="scan">Scan a card</button></div>
+    <video id="vid" playsinline muted hidden></video>
+    <div class="out" id="out"></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="go" id="btnGo">Make the cards</button><button class="chip" id="btnPrint" disabled>Print</button><button class="chip" id="btnText" disabled>Save as text</button><button class="chip" id="btnClear">Clear</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Shards</h2>
+  <p>Split a secret into cards and give them to people you trust, or hide them in different places.</p>
+  <ul>
+    <li><b>Any 3 of 5</b> (or whatever you pick) bring the secret back. Two cards, or one lost card, reveal nothing at all, not even a hint.</li>
+    <li><b>Print</b> them with a scannable code and a short code to type.</li>
+    <li><b>Join</b> works years later on any device, from this same page.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Everything happens on this device. For anything important, switch on airplane mode before you type. This uses Shamir's secret sharing, the method banks and crypto wallets use.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/qr/qrcode.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="shards.js?v=1"></script>
+</body>
+</html>

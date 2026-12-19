@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100a14">
+<meta name="description" content="A camera that photographs time instead of space: photo-finish strips for races, frozen sweeps and melting time warps.">
+<title>Smear · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100a14'/%3E%3Cpath d='M10 16 C24 16 26 48 40 48 S54 28 54 16' stroke='%23ff6ec7' stroke-width='5' fill='none'/%3E%3Cpath d='M10 28 C22 28 28 52 42 52' stroke='%2378f0ff' stroke-width='5' fill='none' opacity='.8'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Smear</h1>
+  <button class="pill" id="btnFlip">Flip</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <video id="cam" playsinline muted hidden></video>
+  <canvas id="out" aria-label="The picture being made"></canvas>
+  <canvas id="live" aria-label="Live camera"></canvas>
+  <div class="hint" id="hint"></div>
+</main>
+
+<section class="dock">
+  <div class="modes" id="modes"></div>
+  <p class="how" id="how"></p>
+  <div class="ctrls"><button class="go" id="btnGo">Start</button><button class="chip" id="btnSave" disabled>Save</button><button class="chip" id="btnDemo">Demo</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Smear</h2>
+  <p>A normal photo is one moment. Smear builds a picture from a slice of many moments, so movement turns into shape.</p>
+  <ul>
+    <li><b>Photo finish:</b> point it at a finish line and it records who crossed when, with a time scale, like the cameras at athletics races.</li>
+    <li><b>Sweep:</b> a line moves down the picture and freezes whatever is above it. Move while it passes for stretched, impossible portraits.</li>
+    <li><b>Time warp:</b> the top of the picture is now and the bottom is a second ago, so anything moving bends and melts.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Works best with a steady phone. Pictures stay on this device.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="smear.js?v=1"></script>
+</body>
+</html>

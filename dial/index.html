@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12100c">
+<meta name="description" content="Print a working sundial made for your exact spot, with the gnomon to cut out and a table to read clock time.">
+<title>Dial · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312100c'/%3E%3Ccircle cx='32' cy='34' r='20' fill='none' stroke='%23e9c46a' stroke-width='3'/%3E%3Cpath d='M32 34 L32 12 M32 34 L18 20 M32 34 L46 20 M32 34 L12 34 M32 34 L52 34' stroke='%23e9c46a' stroke-width='2'/%3E%3Cpath d='M32 34 L40 48' stroke='%23f4a261' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Dial</h1>
+  <button class="pill" id="btnNow">Now</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="svgwrap" id="wrap"></div>
+</main>
+
+<section class="dock">
+  <p class="where" id="where">Finding your place…</p>
+  <div class="ctrls"><button class="go" id="btnPrint">Print the sundial</button><button class="chip" id="btnLoc">My location</button><button class="chip" id="btnPick">Pick a place</button><button class="chip" id="btnSave">Save</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Dial</h2>
+  <p>A sundial only tells the right time where it was designed. This one is drawn for your exact latitude and longitude, so it reads your clock time, not just "sun time".</p>
+  <ul>
+    <li><b>Print</b> it at true size on A4 or Letter, cut out the gnomon (the shadow fin) and glue it on.</li>
+    <li><b>Correction table:</b> the sun runs up to 16 minutes fast or slow over the year. The table on the dial fixes that.</li>
+    <li><b>Lining it up:</b> it tells you the exact minute today when a shadow points true north.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Make my sundial</button></div>
+  <small>Your location is used on this device only. Without it, pick a city.</small>
+</section>
+<div id="printArea"></div>
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="dial.js?v=1"></script>
+</body>
+</html>

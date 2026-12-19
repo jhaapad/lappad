@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1220">
+<meta name="description" content="Hear the weather. The next two days of forecast play as music, or the weather outside right now becomes a calm sound to work to.">
+<title>Skysound · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1220'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%23ffd166'/%3E%3Cpath d='M18 44 a9 9 0 0 1 4-17 a12 12 0 0 1 23 3 a7 7 0 0 1 0 14 Z' fill='%23cfe8ff'/%3E%3Cpath d='M24 50 l-2 6 M34 50 l-2 6 M44 50 l-2 6' stroke='%2366b3ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Skysound</h1>
+  <button class="pill" id="btnPlace">Place</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="cv" aria-label="The forecast"></canvas>
+  <div class="now" id="now"></div>
+</main>
+
+<section class="dock">
+  <div class="modes" id="modes"></div>
+  <div class="ctrls"><button class="go" id="btnPlay">Play the forecast</button><button class="chip" id="btnRain" aria-pressed="false">Tell me when it rains</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Skysound</h2>
+  <p>Listen to tomorrow. Each hour of the forecast becomes a bar of music, so you can hear the day coming.</p>
+  <ul>
+    <li><b>Warmth</b> lifts the tune, <b>clouds</b> soften it, <b>rain</b> falls as notes, <b>wind</b> blows through it and <b>night</b> turns it gentle.</li>
+    <li><b>Right now</b> turns the weather outside into a calm, endless sound to work or sleep to. It follows the sky as it changes.</li>
+    <li><b>Rain alert:</b> keeps an ear out and plays a chime when rain is close.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Use my location</button><button class="ghost" id="btnPick0">Pick a city</button></div>
+  <small>Forecasts come from Open-Meteo, a free weather service. Only the place is sent to it.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="sky.js?v=1"></script>
+</body>
+</html>

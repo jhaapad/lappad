@@ -1,0 +1,12 @@
+:root { --bg: #0f1410; --panel: #161d17; --hot: #b8f28a; --two: #ffb347; --gocol: #0d1a05; }
+#map { position: absolute; inset: 0; background: #1b221c; }
+.cue { position: absolute; z-index: 600; left: 50%; top: 8px; transform: translateX(-50%); font-size: 13.5px; background: rgba(0,0,0,.7); padding: 6px 12px; border-radius: 14px; max-width: calc(100% - 20px); text-align: center; pointer-events: none; }
+.cue:empty { display: none; }
+.pin { width: 28px; height: 28px; border-radius: 50%; background: var(--two); color: #2a1600; font: 800 14px system-ui; display: grid; place-items: center; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.pin.done { background: var(--hot); }
+.pin.next { animation: pulse 1.4s infinite; }
+@keyframes pulse { 50% { transform: scale(1.18); } }
+.me { width: 16px; height: 16px; border-radius: 50%; background: #4fc3ff; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(79,195,255,.25); }
+.story img { float: right; width: 96px; border-radius: 10px; margin: 0 0 8px 10px; }
+.story h3 { margin: 4px 0; } .story p { color: var(--ink) !important; font-size: 15px !important; }
+.leaflet-popup-content { font: 14px system-ui; }

@@ -1,0 +1,5 @@
+:root { --bg: #0c1214; --panel: #131b1e; --hot: #80ffdb; --two: #ffb86b; --gocol: #031410; }
+.score { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; }
+#cv { display: block; height: 100%; }
+.cue { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); font-size: 14px; background: rgba(0,0,0,.6); padding: 5px 12px; border-radius: 14px; max-width: calc(100% - 20px); width: max-content; text-align: center; pointer-events: none; }
+.cue:empty { display: none; }

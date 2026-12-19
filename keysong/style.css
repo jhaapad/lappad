@@ -1,0 +1,7 @@
+:root { --bg: #0e0b16; --panel: #17121f; --hot: #92f2ff; --two: #ff8bd1; --gocol: #12061a; }
+#roll { position: absolute; left: 0; right: 0; top: 0; height: 55%; width: 100%; }
+.words { position: absolute; left: 0; right: 0; bottom: 0; top: 55%; overflow: auto; padding: 10px 16px; font-size: 22px; line-height: 1.5; text-align: center; color: rgba(255,255,255,.35); word-break: break-word; white-space: pre-wrap; }
+.words span.on { color: var(--hot); text-shadow: 0 0 12px var(--hot); }
+.words span.past { color: var(--ink); }
+#txt { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); resize: none; font-size: 16px; }
+.modes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }

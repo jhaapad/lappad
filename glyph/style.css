@@ -1,0 +1,18 @@
+:root { --bg: #14110d; --panel: #1d1914; --hot: #ffcf5a; --two: #ff7a45; --gocol: #2a1600; }
+.stage { overflow: auto; padding: 8px 12px 16px; }
+.sets { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 4px 0 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; max-width: 900px; margin: 0 auto; }
+.cell { position: relative; aspect-ratio: 1; border-radius: 12px; background: #221d17; border: 1px solid var(--line); padding: 0; overflow: hidden; }
+.cell.done { background: #2b241b; border-color: rgba(255,207,90,.35); }
+.cell .ch { position: absolute; left: 6px; top: 3px; font-size: 12px; color: var(--dim); }
+.cell.done .ch { color: var(--hot); }
+.cell canvas { width: 100%; height: 100%; display: block; }
+.cell .ghost-ch { position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; color: rgba(255,255,255,.12); font-family: Georgia, serif; }
+.pad, .try { position: fixed; z-index: 1600; inset: 0; background: var(--bg); display: flex; flex-direction: column; }
+.padtop { display: flex; align-items: center; gap: 6px; padding: calc(10px + env(safe-area-inset-top)) 12px 8px; }
+.padtop b { font-size: 26px; min-width: 40px; text-align: center; color: var(--hot); }
+.sp { flex: 1; }
+#padCv { flex: 1; min-height: 0; width: 100%; touch-action: none; cursor: crosshair; }
+.padbot { text-align: center; color: var(--dim); font-size: 13px; padding: 6px 12px calc(12px + env(safe-area-inset-bottom)); }
+#tryText { margin: 0 12px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); min-height: 70px; resize: vertical; }
+.tryOut { flex: 1; overflow: auto; padding: 16px; font-size: 46px; line-height: 1.25; white-space: pre-wrap; word-break: break-word; }
