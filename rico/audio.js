@@ -221,8 +221,23 @@
       if (this.voices > 46) return;
       const ctx = this.ctx;
       const t = Math.max(when || 0, ctx.currentTime);
+      const ig = this.instGain ? this.instGain[inst] : undefined;
+      if (ig === 0) return;
+      if (inst === 23) { // your own recorded sound, pitched from where it was recorded
+        if (this.userBuf) {
+          const src = ctx.createBufferSource(), vg = ctx.createGain(), tt = Math.max(when || 0, ctx.currentTime);
+          src.buffer = this.userBuf; src.playbackRate.value = Math.pow(2, (midi - (this.userRoot || 60)) / 12);
+          vg.gain.setValueAtTime((0.15 + 0.7 * Math.pow(vel, 0.8)) * (ig == null ? 1 : ig), tt);
+          vg.gain.setTargetAtTime(0, tt + Math.min(1.2, this.userBuf.duration / src.playbackRate.value), 0.08);
+          let nd = vg; if (ctx.createStereoPanner) { const pp = ctx.createStereoPanner(); pp.pan.value = Math.max(-0.9, Math.min(0.9, pan)); vg.connect(pp); nd = pp; }
+          src.connect(vg); nd.connect(this.bus); src.start(tt); src.stop(tt + 2.5);
+          this.voices++; src.onended = () => { this.voices--; };
+          return;
+        }
+        inst = 0;
+      }
       const f = mtof(midi);
-      const amp = 0.06 + 0.5 * Math.pow(vel, 0.8);
+      const amp = (0.06 + 0.5 * Math.pow(vel, 0.8)) * (ig == null ? 1 : ig);
       const v = ctx.createGain();
       let node = v;
       if (ctx.createStereoPanner) {

@@ -10,7 +10,7 @@
 
   const LOOK = 0.035;             // how far the physics runs ahead of the speakers (s)
   const INST_COLORS = ['#ffb347', '#8fd3ff', '#63e6be', '#ff6b9a', '#ffd86b', '#4fd1ff', '#f5c2ff', '#b39dff', '#ff8a3d', '#c8a27a', '#ffffff',
-    '#f1f1e6', '#e0a96d', '#9ad1ff', '#c6f6ff', '#b8f2c8', '#ffcf99', '#ff9e9e', '#ffb86b', '#ff5ec4', '#d9a066', '#bfbfbf', '#ffe9b0'];
+    '#f1f1e6', '#e0a96d', '#9ad1ff', '#c6f6ff', '#b8f2c8', '#ffcf99', '#ff9e9e', '#ffb86b', '#ff5ec4', '#d9a066', '#bfbfbf', '#ffe9b0', '#ff7ad0'];
   // per instrument: core width, cap, extra decoration
   const INST_STYLE = [
     [5.5, 'round', ''], [3.2, 'round', 'ring'], [2.2, 'round', 'double'], [4, 'square', ''],
@@ -18,6 +18,7 @@
     [6.5, 'butt', ''], [4.2, 'butt', 'notch'], [3, 'round', 'soft'],
     [4.4, 'butt', ''], [2.4, 'round', 'double'], [4.8, 'round', 'ring'], [2.4, 'round', 'soft'], [3, 'round', 'soft'], [5.5, 'square', ''],
     [2.6, 'round', 'tine'], [2.2, 'round', 'double'], [7.5, 'butt', ''], [6, 'round', 'notch'], [5, 'butt', 'notch'], [2.6, 'round', 'dots'],
+    [4.4, 'round', 'ring'],
   ];
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const INTERVAL_LABEL = { 0.5: '½', 1: '1', 1.5: '1½', 2: '2', 3: '3', 4: '4' };
@@ -653,7 +654,7 @@
   }
 
   /* ---------- MIDI file of what just played ---------- */
-  const GM = [12, 14, 46, 81, 108, 114, 10, 89, 33, 115, 52, 0, 25, 11, 92, 73, 16, 107, 104, 38, 116, -1, 8];
+  const GM = [12, 14, 46, 81, 108, 114, 10, 89, 33, 115, 52, 0, 25, 11, 92, 73, 16, 107, 104, 38, 116, -1, 8, 53];
   function midiFile(seconds) {
     const end = sound.now, from = end - seconds, list = notes.filter(n => n[0] >= from && n[0] <= end + 1);
     if (!list.length) return null;
@@ -687,6 +688,7 @@
         const b0 = world.beat;
         if (dt > 0) world.advance(dt);
         backing(b0, world.beat);
+        evolveTick(b0, world.beat);
       } else {
         world.advance(Math.min(0.05, (now - lastPerf) / 1000));
       }
@@ -710,12 +712,14 @@
     const p = $('palette');
     p.innerHTML = '';
     if (state.tool === 'draw') {
+      const SIMPLE = [0, 1, 2, 11, 4, 21];
       R.INSTRUMENTS.forEach((name, i) => {
+        if (state.simple && !SIMPLE.includes(i) && state.inst !== i) return;
         const b = document.createElement('button');
         b.className = 'swatch' + (state.inst === i ? ' on' : '');
         b.innerHTML = `<i style="background:${INST_COLORS[i]}"></i><span>${name}</span>`;
         b.setAttribute('aria-label', `Instrument: ${name}`);
-        b.onclick = () => { state.inst = i; buildPalette(); if (sound.running) sound.tick(62 + world.settings.key, i); };
+        b.onclick = () => { if (i === 23 && !sound.userBuf) { openSheet('sheetStudio'); studioOpen(); return toast('Record your sound first, then draw with it.'); } state.inst = i; buildPalette(); if (sound.running) sound.tick(62 + world.settings.key, i); };
         p.appendChild(b);
       });
       const mb = document.createElement('button');
@@ -775,7 +779,7 @@
   new MutationObserver(() => requestAnimationFrame(palArrows)).observe(pal, { childList: true });
   setTimeout(palArrows, 300);
 
-  const INST_GROUPS = [['Melodic', ['Marimba', 'Bell', 'Harp', 'Kalimba', 'Steel pan', 'Music box', 'Piano', 'Guitar', 'Vibes', 'Glass', 'Celesta', 'Koto', 'Sitar']], ['Long notes', ['Synth', 'Pad', 'Choir', 'Flute', 'Organ', 'Bass']], ['Drums', ['Woodblock', '808', 'Hand drum', 'Drum kit']]];
+  const INST_GROUPS = [['Melodic', ['Marimba', 'Bell', 'Harp', 'Kalimba', 'Steel pan', 'Music box', 'Piano', 'Guitar', 'Vibes', 'Glass', 'Celesta', 'Koto', 'Sitar']], ['Long notes', ['Synth', 'Pad', 'Choir', 'Flute', 'Organ', 'Bass']], ['Drums', ['Woodblock', '808', 'Hand drum', 'Drum kit']], ['Yours', ['Your sound']]];
   function openInstruments() {
     const g = $('instGrid'); g.innerHTML = ''; const used = new Set();
     const add = i => { const b = document.createElement('button'); b.className = state.inst === i ? 'on' : ''; b.innerHTML = `<i style="background:${INST_COLORS[i]}"></i><span>${R.INSTRUMENTS[i]}</span>`; b.onclick = () => { state.inst = i; if (state.tool !== 'draw') setTool('draw'); else buildPalette(); closeSheets(); if (sound.running) sound.tick(62 + world.settings.key, i); }; g.appendChild(b); used.add(i); };
@@ -1100,5 +1104,128 @@
     wakeUI();
   }, true));
   document.body.dataset.look = state.look;
-  window.__ricochet = { world, sound, state, start, loadPreset, setMode, setMinimal, setMirror, midiFile, notes, chordFor, applyScene };
+  /* ---------- studio: evolve, photo into a machine, your own sound, tilt, mixer ---------- */
+  state.simple = localStorage.getItem('rico.simple') === '1';
+  document.body.classList.toggle('simple', state.simple);
+  $('chkSimple').checked = state.simple;
+  $('chkSimple').onchange = () => { state.simple = $('chkSimple').checked; localStorage.setItem('rico.simple', state.simple ? '1' : '0'); document.body.classList.toggle('simple', state.simple); buildPalette(); };
+  $('btnStudio').onclick = () => { openSheet('sheetStudio'); studioOpen(); };
+  function studioOpen() { buildMixer(); $('yoursInfo').textContent = sound.userBuf ? `Recorded: ${sound.userBuf.duration.toFixed(1)} s, heard as ${R.noteName ? R.noteName(sound.userRoot || 60) : ''}. It is the last instrument in the list.` : ''; }
+  // evolve: every few bars, change one thing
+  state.evolve = false; state.evolveBars = 2;
+  $('chkEvolve').onchange = () => { state.evolve = $('chkEvolve').checked; if (state.evolve && !world.lines.length) loadPreset(Object.keys(R.PRESETS)[0]); toast(state.evolve ? 'The machine will change a little every ' + (state.evolveBars === 1 ? 'bar' : state.evolveBars + ' bars') + '.' : 'Evolving stopped.'); };
+  $('selEvolve').onchange = () => { state.evolveBars = +$('selEvolve').value; };
+  function evolveTick(b0, b1) {
+    if (!state.evolve || !world.lines.length) return; const span = 4 * state.evolveBars;
+    if (Math.floor(b1 / span) > Math.floor(b0 / span)) mutate();
+  }
+  function mutate() {
+    const r = world.rand(), L = world.lines, l = L[Math.floor(world.rand() * L.length)];
+    if (r < .4 && l) { // tilt a string about its middle, keeping its length and so its note
+      const cx0 = (l.x1 + l.x2) / 2, cy0 = (l.y1 + l.y2) / 2, a = (world.rand() - .5) * .5, c = Math.cos(a), sn = Math.sin(a);
+      const rot = (x, y) => [cx0 + (x - cx0) * c - (y - cy0) * sn, cy0 + (x - cx0) * sn + (y - cy0) * c];
+      [l.x1, l.y1] = rot(l.x1, l.y1); [l.x2, l.y2] = rot(l.x2, l.y2); l.hitT = world.time; l.hitAmp = .6;
+    } else if (r < .6 && l) { // a new instrument for one string, from those already in the machine or a neighbour
+      const used = [...new Set(L.map(x => x.inst))], pool = used.length > 1 && world.rand() < .6 ? used : [0, 1, 2, 4, 5, 6, 11, 12, 13, 14, 17, 22];
+      l.inst = pool[Math.floor(world.rand() * pool.length)]; l.hitT = world.time; l.hitAmp = 1;
+    } else if (r < .8 && world.drips.length) { // slide a drip sideways
+      const d = world.drips[Math.floor(world.rand() * world.drips.length)], B = world.bounds; d.x = Math.max(B.minX + 30, Math.min(B.maxX - 30, d.x + (world.rand() - .5) * 120)); d.pulseT = world.time;
+    } else if (l) { // stretch or shrink a string by a step of the scale
+      const k = world.rand() < .5 ? .89 : 1.12, cx0 = (l.x1 + l.x2) / 2, cy0 = (l.y1 + l.y2) / 2;
+      l.x1 = cx0 + (l.x1 - cx0) * k; l.y1 = cy0 + (l.y1 - cy0) * k; l.x2 = cx0 + (l.x2 - cx0) * k; l.y2 = cy0 + (l.y2 - cy0) * k; l.hitT = world.time; l.hitAmp = .8;
+    }
+  }
+  // photo into a machine: strong straight edges become strings
+  $('btnPhoto').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => { if (i.files[0]) photoMachine(i.files[0]); }; i.click(); };
+  async function photoMachine(file) {
+    let img; try { img = await createImageBitmap(file); } catch (e) { return toast('Could not open that picture.'); }
+    const segs = edgesToSegments(img); if (!segs.length) return toast('No clear edges found. Try a photo with strong lines.');
+    pushUndo(); world.clear(); const B = world.bounds, W = B.maxX - B.minX, H = B.maxY - B.minY, k = Math.min(W * .86 / segs.w, H * .78 / segs.h);
+    const ox = (B.minX + B.maxX) / 2 - segs.w * k / 2, oy = (B.minY + B.maxY) / 2 - segs.h * k / 2 + H * .05;
+    const insts = [state.inst, 0, 1, 2, 11, 4, 13]; segs.list.forEach((sg, n) => world.addLine(ox + sg[0] * k, oy + sg[1] * k, ox + sg[2] * k, oy + sg[3] * k, insts[n % 3 === 0 ? 0 : (n % insts.length)]));
+    const tops = world.lines.slice().sort((a, b) => Math.min(a.y1, a.y2) - Math.min(b.y1, b.y2));
+    const used = []; tops.forEach(l => { const x = (l.x1 + l.x2) / 2; if (used.length < 4 && used.every(u => Math.abs(u - x) > W * .12)) { used.push(x); world.addDrip(x, B.minY + H * .06, 0, 0, [1, 2, 1.5, 3][used.length - 1]); } });
+    closeSheets(); start(); saveHash(); toast(`${segs.list.length} strings from your photo.`);
+  }
+  function edgesToSegments(img) {
+    const S = 140, sc = S / Math.max(img.width, img.height), w = Math.round(img.width * sc), h = Math.round(img.height * sc);
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+    const px = x.getImageData(0, 0, w, h).data, gray = new Float32Array(w * h); for (let i = 0; i < w * h; i++) gray[i] = .3 * px[i * 4] + .59 * px[i * 4 + 1] + .11 * px[i * 4 + 2];
+    const mag = new Float32Array(w * h); for (let yy = 1; yy < h - 1; yy++) for (let xx = 1; xx < w - 1; xx++) { const i = yy * w + xx, gx = gray[i + 1 - w] + 2 * gray[i + 1] + gray[i + 1 + w] - gray[i - 1 - w] - 2 * gray[i - 1] - gray[i - 1 + w], gy = gray[i + w - 1] + 2 * gray[i + w] + gray[i + w + 1] - gray[i - w - 1] - 2 * gray[i - w] - gray[i - w + 1]; mag[i] = Math.hypot(gx, gy); }
+    const sorted = Array.from(mag).sort((a, b) => b - a), thr = Math.max(40, sorted[Math.floor(sorted.length * .1)]);
+    const pts = []; for (let i = 0; i < w * h; i++) if (mag[i] >= thr) pts.push([i % w, Math.floor(i / w)]);
+    const NT = 60, diag = Math.hypot(w, h), NR = Math.ceil(diag) * 2, acc = new Int32Array(NT * NR);
+    const cs = [], sn = []; for (let t = 0; t < NT; t++) { const a = t * Math.PI / NT; cs.push(Math.cos(a)); sn.push(Math.sin(a)); }
+    pts.forEach(([a, b]) => { for (let t = 0; t < NT; t++) acc[t * NR + Math.round(a * cs[t] + b * sn[t] + diag)]++; });
+    const edge = new Uint8Array(w * h); pts.forEach(([a, b]) => edge[b * w + a] = 1);
+    const list = [], idx = [...acc.keys()].filter(i => acc[i] > 12).sort((a, b) => acc[b] - acc[a]);
+    for (const i of idx) {
+      if (list.length >= 16) break;
+      const t = Math.floor(i / NR), r = i % NR - diag, ang = t * Math.PI / NT; // normal angle
+      const lineAng = ang + Math.PI / 2; if (Math.abs(Math.cos(lineAng)) < .35) continue; // skip steep lines: balls slide off them
+      // walk along the line and keep the longest run of edge pixels
+      const dx = -sn[t], dy = cs[t], x0 = r * cs[t], y0 = r * sn[t]; let best = null, run = null, gap = 0;
+      for (let s = -diag; s <= diag; s += .5) { const xx = Math.round(x0 + dx * s), yy = Math.round(y0 + dy * s); const on = xx >= 0 && yy >= 0 && xx < w && yy < h && (edge[yy * w + xx] || (xx + 1 < w && edge[yy * w + xx + 1]) || (yy + 1 < h && edge[(yy + 1) * w + xx])); if (on) { if (!run) run = [s, s]; run[1] = s; gap = 0; } else if (run && ++gap > 6) { if (!best || run[1] - run[0] > best[1] - best[0]) best = run; run = null; gap = 0; } }
+      if (run && (!best || run[1] - run[0] > best[1] - best[0])) best = run;
+      if (!best || best[1] - best[0] < S * .12) continue;
+      const sg = [x0 + dx * best[0], y0 + dy * best[0], x0 + dx * best[1], y0 + dy * best[1]];
+      const mx = (sg[0] + sg[2]) / 2, my = (sg[1] + sg[3]) / 2;
+      const segD = (o, px, py) => { const ex = o[2] - o[0], ey = o[3] - o[1], L2 = ex * ex + ey * ey || 1, u = Math.max(0, Math.min(1, ((px - o[0]) * ex + (py - o[1]) * ey) / L2)); return Math.hypot(o[0] + ex * u - px, o[1] + ey * u - py); };
+      const angOf = o => Math.atan2(o[3] - o[1], o[2] - o[0]), a1 = angOf(sg);
+      if (list.some(o => { let da = Math.abs(angOf(o) - a1) % Math.PI; da = Math.min(da, Math.PI - da); return da < .3 && (segD(o, mx, my) < S * .06 || segD(o, sg[0], sg[1]) < S * .05 || segD(o, sg[2], sg[3]) < S * .05); })) continue;
+      list.push(sg.map(v => Math.round(v * 10) / 10));
+      // use up the edge pixels this string came from, so the next ones come from elsewhere
+      for (let q = best[0]; q <= best[1]; q += .5) { const xx = Math.round(x0 + dx * q), yy = Math.round(y0 + dy * q); for (let oy = -2; oy <= 2; oy++) for (let ox = -2; ox <= 2; ox++) { const X2 = xx + ox, Y2 = yy + oy; if (X2 >= 0 && Y2 >= 0 && X2 < w && Y2 < h) edge[Y2 * w + X2] = 0; } }
+    }
+    return { list, w, h };
+  }
+  // your own sound: a second from the microphone, trimmed and tuned
+  $('btnYours').onclick = recordYours;
+  async function recordYours() {
+    if (!sound.running) start();
+    let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); } catch (e) { return toast('The microphone is blocked, so a sound can\'t be recorded.'); }
+    const ctx = sound.ctx, src = ctx.createMediaStreamSource(stream), sp = ctx.createScriptProcessor(2048, 1, 1), mute = ctx.createGain(); mute.gain.value = 0; const chunks = [];
+    sp.onaudioprocess = e => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0))); src.connect(sp); sp.connect(mute); mute.connect(ctx.destination);
+    $('btnYours').textContent = 'Listening… make your sound'; await new Promise(r => setTimeout(r, 2000));
+    src.disconnect(); sp.disconnect(); stream.getTracks().forEach(t => t.stop()); $('btnYours').textContent = 'Record it again';
+    const n = chunks.reduce((a, c) => a + c.length, 0), x = new Float32Array(n); let o = 0; chunks.forEach(c => { x.set(c, o); o += c.length; });
+    const res = useSample(x, ctx.sampleRate); if (!res) return toast('That was too quiet. Try again, closer to the phone.');
+    toast('Your sound is ready. Draw strings with it.'); state.inst = 23; buildPalette(); studioOpen(); sound.tick(62 + world.settings.key, 23);
+  }
+  function useSample(x, sr) {
+    let peak = 0, pi = 0; for (let i = 0; i < x.length; i++) if (Math.abs(x[i]) > peak) { peak = Math.abs(x[i]); pi = i; }
+    if (peak < .02) return false;
+    let a = pi; while (a > 0 && Math.abs(x[a]) > peak * .05) a -= 64; a = Math.max(0, a - 256);
+    let b = Math.min(x.length, a + Math.round(sr * 1.2)); const len = b - a, buf = sound.ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) { const fade = Math.min(1, i / 64, (len - i) / (sr * .15)); d[i] = x[a + i] / peak * .9 * fade; }
+    // the pitch it was recorded at, by autocorrelation; unclear sounds count as middle C
+    const N = Math.min(4096, len - 1), lo = Math.floor(sr / 1000), hi = Math.floor(sr / 70); let best = 0, bl = 0;
+    for (let lag = lo; lag < hi && lag < N / 2; lag++) { let s = 0, e1 = 0, e2 = 0; for (let i = 0; i < N - lag; i++) { s += d[i] * d[i + lag]; e1 += d[i] * d[i]; e2 += d[i + lag] * d[i + lag]; } const c = s / Math.sqrt(e1 * e2 || 1); if (c > best) { best = c; bl = lag; } }
+    sound.userBuf = buf; sound.userRoot = best > .6 && bl ? Math.round(69 + 12 * Math.log2(sr / bl / 440)) : 60;
+    return true;
+  }
+  // tilt steers gravity
+  function onTilt(e) { if (e.beta == null) return; const gx = Math.sin((e.gamma || 0) * Math.PI / 180), gy = Math.sin((e.beta || 0) * Math.PI / 180), m = Math.hypot(gx, gy); if (m < .12) { world.tilt = [world.tilt[0] * .98, world.tilt[1] * .98]; return; } const k = Math.min(1, m * 1.6); world.tilt = [gx / m * k, gy / m * k]; }
+  $('chkTilt').onchange = async () => {
+    if ($('chkTilt').checked) {
+      if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) { try { if (await DeviceOrientationEvent.requestPermission() !== 'granted') { $('chkTilt').checked = false; return toast('Motion access is needed to steer with tilt.'); } } catch (e) { $('chkTilt').checked = false; return; } }
+      addEventListener('deviceorientation', onTilt); toast('Tilt the phone to steer the balls.');
+    } else { removeEventListener('deviceorientation', onTilt); world.tilt = [0, 1]; }
+  };
+  // mixer
+  sound.instGain = sound.instGain || {};
+  function buildMixer() {
+    const m = $('mixer'); m.innerHTML = ''; const used = [...new Set(world.lines.map(l => l.inst))].sort((a, b) => a - b);
+    if (!used.length) { m.innerHTML = '<p class="fine">Draw some strings first.</p>'; return; }
+    used.forEach(i => {
+      const row = document.createElement('div'), g0 = sound.instGain[i] == null ? 1 : sound.instGain[i]; row.className = 'mixrow' + (g0 === 0 ? ' off' : '');
+      row.innerHTML = `<button><i style="background:${INST_COLORS[i]}"></i>${R.INSTRUMENTS[i]}</button><input type="range" min="0" max="150" value="${Math.round((g0 || row.dataset.k || 1) * 100)}" aria-label="${R.INSTRUMENTS[i]} level"><span>${Math.round(g0 * 100)}%</span>`;
+      const rng = row.querySelector('input'), lab = row.querySelector('span');
+      rng.oninput = () => { sound.instGain[i] = rng.value / 100; lab.textContent = rng.value + '%'; row.classList.toggle('off', rng.value == 0); };
+      row.querySelector('button').onclick = () => { if (sound.instGain[i] === 0) { sound.instGain[i] = (+rng.value || 100) / 100; row.classList.remove('off'); lab.textContent = Math.round(sound.instGain[i] * 100) + '%'; } else { sound.instGain[i] = 0; row.classList.add('off'); lab.textContent = 'muted'; } };
+      m.appendChild(row);
+    });
+  }
+
+  window.__ricochet = { mutate, edgesToSegments, useSample, buildMixer, world, sound, state, start, loadPreset, setMode, setMinimal, setMirror, midiFile, notes, chordFor, applyScene };
 })();

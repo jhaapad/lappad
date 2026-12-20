@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0f0c">
+<meta name="description" content="Endless one-line drawings that loop around a grid of dots, made by the old mirror rule: every pattern drawn live as a single closed line, ready to print or trace.">
+<title>Kolam · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a0f0c'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='22' cy='22' r='2.5'/%3E%3Ccircle cx='42' cy='22' r='2.5'/%3E%3Ccircle cx='22' cy='42' r='2.5'/%3E%3Ccircle cx='42' cy='42' r='2.5'/%3E%3C/g%3E%3Cpath d='M32 12 C44 12 52 20 52 32 C52 44 44 52 32 52 C20 52 12 44 12 32 C12 20 20 12 32 12 M32 22 L42 32 L32 42 L22 32 Z' stroke='%23ffcf8a' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Kolam</h1>
+  <button class="pill" id="btnSave">Save</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="cv" aria-label="The kolam drawing"></canvas>
+</main>
+
+<section class="dock">
+  <div class="modes" id="shapes"></div>
+  <div class="ctrls"><button class="go" id="btnNew">New kolam</button><button class="chip" id="btnSize">5 × 5</button><button class="chip" id="btnSym" aria-pressed="true">Symmetric</button><button class="chip" id="btnRedraw">Draw again</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Kolam</h2>
+  <p>Kolam are line drawings made on doorsteps each morning with rice flour: a grid of dots, and a line that loops around every dot and closes on itself.</p>
+  <ul>
+    <li><b>The mirror rule:</b> picture tiny mirrors between some dots. A line bouncing between them can only ever make loops, and with the right mirrors, one single loop.</li>
+    <li><b>Grids</b> as squares, diamonds and steps, any size, symmetric or free.</li>
+    <li><b>Tap a gap</b> between two dots to add or remove a mirror and watch the line rearrange.</li>
+    <li><b>Save</b> a picture or an SVG to print, cut or trace.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="kolam.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+:root { --bg: #0e0f12; --panel: #16181d; --hot: #70e0ff; --two: #ff7ad0; --gocol: #031418; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 10px; height: 100%; }
+.phrase { font: 600 22px/1.4 ui-monospace, Menlo, monospace; text-align: center; letter-spacing: .02em; padding: 10px 0 0; }
+.phrase span.ok { color: var(--hot); }
+.phrase span.bad { color: #ff6b6b; text-decoration: underline; }
+.phrase span.cur { border-bottom: 2px solid var(--hot); }
+#box { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--chip); font: 18px ui-monospace, Menlo, monospace; text-align: center; }
+.msg { text-align: center; min-height: 48px; font-size: 16px; }
+.msg b { font-size: 28px; display: block; }
+.msg.yes b { color: #6ee7a0; } .msg.no b { color: #ff7a7a; } .msg.maybe b { color: #ffd25c; }
+#cv { flex: 1; min-height: 140px; width: 100%; }

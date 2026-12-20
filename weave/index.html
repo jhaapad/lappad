@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d0b">
+<meta name="description" content="Turn a name or a sentence into a weaving draft, the way weavers once wove names into cloth: see the fabric, change the loom, and save a WIF file for loom software.">
+<title>Weave · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100d0b'/%3E%3Cg fill='%23e8b86a'%3E%3Crect x='10' y='10' width='8' height='44'/%3E%3Crect x='26' y='10' width='8' height='44'/%3E%3Crect x='42' y='10' width='8' height='44'/%3E%3C/g%3E%3Cg fill='%23c0504d'%3E%3Crect x='10' y='18' width='44' height='8' opacity='.9'/%3E%3Crect x='10' y='38' width='44' height='8' opacity='.9'/%3E%3C/g%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Weave</h1>
+  <button class="pill" id="btnDraft">Draft</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="cv" aria-label="The woven cloth"></canvas>
+</main>
+
+<section class="dock">
+  <input class="words" id="words" value="" placeholder="Type a name or a few words" maxlength="80" spellcheck="false">
+  <div class="modes" id="pal"></div>
+  <div class="ctrls"><button class="chip" id="btnShafts">4 shafts</button><button class="chip" id="btnTie">Twill</button><button class="chip" id="btnTread">As drawn in</button><button class="chip" id="btnSave">Save</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Weave</h2>
+  <p>Weavers have long hidden names in cloth with "name drafts": each letter sets which shaft of the loom a thread goes on, and the pattern that comes out is the name's own.</p>
+  <ul>
+    <li><b>Type a name</b> and watch its cloth appear, thread by thread.</li>
+    <li><b>Change the loom:</b> 4 or 8 shafts, twill, plain, rosepath or a lacy tie-up, and how the weft follows.</li>
+    <li><b>Real drafts:</b> see the threading, tie-up and treadling, print them, or save a WIF file that loom software and dobby looms read.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>No loom? The cloth makes a good pattern for prints, wraps and backgrounds too.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="weave.js?v=1"></script>
+</body>
+</html>

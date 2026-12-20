@@ -216,3 +216,17 @@ body.minimal.idle .dock { opacity: 0; transform: translate(-50%, 20px); pointer-
 body.minimal.idle .top { opacity: 0; pointer-events: none; }
 body.minimal.idle .top > * { pointer-events: none; }
 body.minimal.idle #stage { cursor: none; }
+
+/* ---------- studio ---------- */
+.studio { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.scard { border: 1px solid var(--line); border-radius: 16px; padding: 12px; background: rgba(255,255,255,.03); }
+.scard h3 { margin: 0 0 4px; font-size: 15px; }
+.scard.wide2 { grid-column: 1 / -1; }
+.mixrow { display: grid; grid-template-columns: 110px 1fr 44px; gap: 10px; align-items: center; padding: 4px 0; }
+.mixrow button { text-align: left; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); }
+.mixrow button i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.mixrow.off button { opacity: .4; text-decoration: line-through; }
+.mixrow span { font-size: 12px; color: var(--dim); text-align: right; font-variant-numeric: tabular-nums; }
+body.simple .adv { display: none; }
+@media (max-width: 560px) { .studio { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .top-actions { gap: 4px; } .top-actions .icon { width: 36px; height: 36px; } .top-actions .icon svg { width: 18px; height: 18px; } }

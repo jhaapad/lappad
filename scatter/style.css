@@ -1,0 +1,18 @@
+:root { --bg: #0c1210; --panel: #131b18; --hot: #50e3a4; --two: #ffc35c; --gocol: #06150e; }
+#map { position: absolute; inset: 0; background: #0f1713; }
+.hint { position: absolute; z-index: 500; left: 50%; top: 10px; transform: translateX(-50%); max-width: calc(100% - 24px); padding: 7px 13px; border-radius: 12px; background: rgba(10,16,14,.92); border: 1px solid var(--line); font-size: 13.5px; text-align: center; pointer-events: none; }
+.hint:empty { display: none; }
+.pt { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 800 10.5px/1 system-ui; color: #06150e; background: var(--hot); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.pt.spare { background: #ffffff; opacity: .55; color: #333; }
+.pt.done { background: #4a90ff; color: #fff; }
+.pt.refused, .pt.unreachable { background: #777; color: #ddd; text-decoration: line-through; }
+.pt.active { background: var(--two); }
+.vx { width: 14px; height: 14px; border-radius: 50%; background: var(--hot); border: 2px solid #fff; }
+.me { width: 16px; height: 16px; border-radius: 50%; background: #4a90ff; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(74,144,255,.25); }
+.plist li { align-items: flex-start; }
+.plist .tag { flex: none; width: 34px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 12px; background: var(--chip); }
+.plist .st { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
+.plist .st button { padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); font-size: 12px; }
+.plist .st button.on { border-color: var(--hot); color: var(--hot); }
+.plist input { width: 100%; margin-top: 5px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--chip); font-size: 13px; }
+.method { font-size: 13px; background: var(--chip); padding: 10px; border-radius: 10px; color: var(--ink); }

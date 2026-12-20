@@ -8,7 +8,7 @@
 <title>Rico · Ricochet, a music machine you draw · lappad</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080d'/%3E%3Cpath d='M10 46 L40 38' stroke='%23ffb347' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M26 22 L54 30' stroke='%2363e6be' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='12' r='6' fill='%23fff'/%3E%3C/svg%3E">
 <script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <canvas id="stage" aria-label="Ricochet canvas: draw lines here"></canvas>
@@ -28,6 +28,9 @@
     </button>
     <button class="icon" id="btnShare" aria-label="Share this machine" title="Share">
       <svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+    </button>
+    <button class="icon" id="btnStudio" aria-label="Studio" title="Studio">
+      <svg viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><rect x="4" y="13" width="4" height="3" rx="1"/><rect x="10" y="7" width="4" height="3" rx="1"/><rect x="16" y="11" width="4" height="3" rx="1"/></svg>
     </button>
     <button class="icon" id="btnSettings" aria-label="Sound and physics settings" title="Settings">
       <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
@@ -73,17 +76,18 @@
 <section class="sheet" id="sheetSettings" aria-label="Settings" hidden>
   <div class="sheet-card">
     <div class="sheet-head"><h2>Tune the machine</h2><button class="x" data-close aria-label="Close">×</button></div>
+    <label class="row check"><span>Simple controls<small class="fine" style="display:block">Fewer instruments and settings on show</small></span><input type="checkbox" id="chkSimple"></label>
     <label class="row"><span>Scale</span><select id="selScale"></select></label>
     <label class="row"><span>Key</span><select id="selKey"></select></label>
     <label class="row"><span>Tempo <b id="valBpm"></b></span><input type="range" id="rngBpm" min="40" max="200" step="1"></label>
     <label class="row"><span>Gravity <b id="valGrav"></b></span><input type="range" id="rngGrav" min="0" max="2500" step="10"></label>
     <label class="row"><span>Bounce <b id="valBounce"></b></span><input type="range" id="rngBounce" min="30" max="98" step="1"></label>
     <label class="row"><span>Volume <b id="valVol"></b></span><input type="range" id="rngVol" min="0" max="100" step="1"></label>
-    <label class="row"><span>Band</span><select id="selBacking"><option value="0">None, just the strings</option><option value="1">Drone</option><option value="2">Chords and bass</option><option value="3">Drum beat</option><option value="4">Beat, chords and bass</option></select></label>
-    <label class="row"><span>Snap bounces to the beat</span><select id="selSnap"><option value="0">Off, play when they land</option><option value="1">Eighth notes</option><option value="2">Sixteenth notes</option></select></label>
-    <label class="row check"><span>Balls bump into each other</span><input type="checkbox" id="chkCollide"></label>
-    <label class="row"><span>Spray <b id="valJitter"></b></span><input type="range" id="rngJitter" min="0" max="100" step="1"></label>
-    <label class="row"><span>Balls per drip <b id="valBurst"></b></span><input type="range" id="rngBurst" min="1" max="3" step="1"></label>
+    <label class="row adv"><span>Band</span><select id="selBacking"><option value="0">None, just the strings</option><option value="1">Drone</option><option value="2">Chords and bass</option><option value="3">Drum beat</option><option value="4">Beat, chords and bass</option></select></label>
+    <label class="row adv"><span>Snap bounces to the beat</span><select id="selSnap"><option value="0">Off, play when they land</option><option value="1">Eighth notes</option><option value="2">Sixteenth notes</option></select></label>
+    <label class="row adv check"><span>Balls bump into each other</span><input type="checkbox" id="chkCollide"></label>
+    <label class="row adv"><span>Spray <b id="valJitter"></b></span><input type="range" id="rngJitter" min="0" max="100" step="1"></label>
+    <label class="row adv"><span>Balls per drip <b id="valBurst"></b></span><input type="range" id="rngBurst" min="1" max="3" step="1"></label>
     <label class="row check"><span>Mirror drawing</span><input type="checkbox" id="chkMirror"></label>
     <label class="row check"><span>Note names on strings</span><input type="checkbox" id="chkLabels" checked></label>
     <label class="row check"><span>Minimal look</span><input type="checkbox" id="chkMinimal"></label>
@@ -104,6 +108,24 @@
   </div>
 </section>
 
+<section class="sheet" id="sheetStudio" aria-label="Studio" hidden>
+  <div class="sheet-card wide">
+    <div class="sheet-head"><h2>Studio</h2><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="studio">
+      <div class="scard"><h3>Evolve</h3><p class="fine">The machine rewrites itself as it plays: a string tilts, a drip slides over, an instrument changes. Endless music that never quite repeats.</p>
+        <label class="row check"><span>Let it evolve</span><input type="checkbox" id="chkEvolve"></label>
+        <label class="row"><span>Change every</span><select id="selEvolve"><option value="1">bar</option><option value="2" selected>2 bars</option><option value="4">4 bars</option><option value="8">8 bars</option></select></label></div>
+      <div class="scard"><h3>Photo into a machine</h3><p class="fine">The strong edges in a photo become strings, and drips appear above them. Buildings, stairs, cables and leaves work well.</p>
+        <button class="ghost wide-btn" id="btnPhoto">Pick a photo</button></div>
+      <div class="scard"><h3>Your sound</h3><p class="fine">Record a second of anything: a clap, a word, a cup tapped with a spoon. It becomes an instrument, tuned to each string.</p>
+        <button class="ghost wide-btn" id="btnYours">Record your sound</button><p class="fine" id="yoursInfo"></p></div>
+      <div class="scard"><h3>Tilt to steer</h3><p class="fine">On a phone, tilt it and gravity follows. Lay it flat to let the balls drift.</p>
+        <label class="row check"><span>Tilt steers gravity</span><input type="checkbox" id="chkTilt"></label></div>
+      <div class="scard wide2"><h3>Mixer</h3><p class="fine">The instruments in this machine. Slide to balance them, tap a name to mute it.</p><div id="mixer"></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="sheet" id="sheetInst" aria-label="All instruments" hidden>
   <div class="sheet-card wide">
     <div class="sheet-head"><h2>Instruments</h2><button class="x" data-close aria-label="Close">×</button></div>
@@ -116,9 +138,10 @@
     <div class="sheet-head"><h2>How it works</h2><button class="x" data-close aria-label="Close">×</button></div>
     <ol class="how">
       <li><b>Draw</b> a line to make a string. <em>Shorter strings sing higher</em>, and every pitch snaps to the scale, so nothing sounds wrong.</li>
-      <li>Pick an instrument before you draw. There are twenty-three, from marimba, piano and guitar to sitar, koto, vibes, glass, flute, organ, an 808, a hand drum and a drum kit, where long strings kick and short ones tick. Turn on <b>Mirror</b> to draw two strings at once. Drag a string's end to retune it, or its middle to move it. Tap a string to hear it.</li>
+      <li>Pick an instrument before you draw. There are twenty-four, including your own recorded sound, from marimba, piano and guitar to sitar, koto, vibes, glass, flute, organ, an 808, a hand drum and a drum kit, where long strings kick and short ones tick. Turn on <b>Mirror</b> to draw two strings at once. Drag a string's end to retune it, or its middle to move it. Tap a string to hear it.</li>
       <li><b>Drip</b>: tap to place a drip that drops a ball on the beat. Drag while placing to throw balls in a direction. Tap a drip to change how often it drips.</li>
       <li><b>Erase</b>: swipe across strings and drips.</li>
+      <li><b>Studio</b> (the slider button at the top): let the machine <b>evolve</b> by itself, turn a <b>photo into a machine</b>, record <b>your own sound</b> as an instrument, <b>tilt</b> the phone to steer gravity, and balance instruments in the <b>mixer</b>. Prefer fewer buttons? Turn on <b>Simple controls</b> in Settings.</li>
       <li>Every bounce is a note. Balls fall on the beat and the physics is exact, so a machine plays the same tune each time round, until you change it.</li>
       <li><b>Modes</b> change the whole feel: Meditation is slow and wide, Chaos sprays balls that bump into each other, Berserk is fast, loud and shakes the screen, Lo-fi is dusty, Space floats, Underwater is muffled, Rain scatters, Gamelan and Raga bring their own tunings, Arcade crunches and Groove brings a band. Tap the name at the top left to switch. <b>Minimal</b> hides everything but the lines.</li>
       <li>Share sends a link with your whole machine inside it. Record saves what you hear as an audio file.</li>
@@ -138,8 +161,8 @@
   </div>
 </div>
 
-<script src="engine.js?v=3"></script>
-<script src="audio.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="engine.js?v=4"></script>
+<script src="audio.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

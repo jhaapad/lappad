@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0c10">
+<meta name="description" content="Take a photo of anything and it becomes a tilt maze: the dark parts and edges are walls, and you roll a marble through your own picture to the hole.">
+<title>Marble · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0c10'/%3E%3Crect x='10' y='10' width='44' height='44' rx='8' fill='none' stroke='%23fff' stroke-width='3' opacity='.4'/%3E%3Cpath d='M10 26 H34 M30 38 H54 M22 26 V44' stroke='%23fff' stroke-width='4' opacity='.7'/%3E%3Ccircle cx='18' cy='18' r='5' fill='%23ffd25c'/%3E%3Ccircle cx='46' cy='46' r='5' fill='%23000' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Marble</h1>
+  <button class="pill" id="btnBest">Times</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="cv" aria-label="The maze"></canvas>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sTime">0.0 s</b><small>time</small></div><div><b id="sStars">0/5</b><small>stars</small></div><div><b id="sBest">–</b><small>best</small></div><div><b id="sTilt">–</b><small>control</small></div></div>
+  <div class="ctrls"><button class="go" id="btnPhoto">Take a photo</button><button class="chip" id="btnDemo2">Sample maze</button><button class="chip" id="btnAgain">Restart</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Marble</h2>
+  <p>Every photo hides a maze. Dark shapes and sharp edges become walls; the light gaps are your path.</p>
+  <ul>
+    <li><b>Snap anything:</b> a bookshelf, a tree against the sky, your handwriting, a tiled floor.</li>
+    <li><b>Tilt the phone</b> to roll the marble, collect five stars and drop it in the hole. On a computer, use the arrow keys.</li>
+    <li><b>Make it harder or easier</b> in Settings: thicker walls, a smaller marble, or a faster roll.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Photos stay on this device. High contrast pictures make the best mazes.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="marble.js?v=1"></script>
+</body>
+</html>

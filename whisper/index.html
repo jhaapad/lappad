@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0f14">
+<meta name="description" content="Send a short message from one device to another by sound alone: no internet, no pairing, no app. One plays a little tune of tones, the other listens and reads it.">
+<title>Whisper · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0f14'/%3E%3Cpath d='M14 32 Q20 20 26 32 T38 32 T50 32' stroke='%2378f0c8' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M14 42 Q20 30 26 42 T38 42 T50 42' stroke='%23fff' stroke-width='2' fill='none' opacity='.35'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Whisper</h1>
+  <button class="pill" id="btnGot">Received</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="tabs" id="tabs"><button data-v="send" aria-pressed="true">Send</button><button data-v="listen" aria-pressed="false">Listen</button></div>
+  <div class="pane" id="pSend"><textarea id="msg" maxlength="140" placeholder="A link, a Wi-Fi password, a note: up to 140 characters"></textarea><div class="meta" id="meta"></div></div>
+  <div class="pane" id="pListen" hidden><canvas id="cv" aria-label="Tones heard"></canvas><div class="heard" id="heard"></div></div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sMode">Clear</b><small>sound</small></div><div><b id="sLen">0</b><small>characters</small></div><div><b id="sTime">0 s</b><small>to send</small></div><div><b id="sGot">0</b><small>received</small></div></div>
+  <div class="ctrls"><button class="go" id="btnGo">Play it</button><button class="chip" id="btnMode">Clear tones</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Whisper</h2>
+  <p>Two phones in a room, no signal, no shared app. One plays a short run of tones; the other hears them and writes out the message.</p>
+  <ul>
+    <li><b>Send:</b> type up to 140 characters and press Play. Hold the phones close.</li>
+    <li><b>Listen:</b> open Whisper on the other device and tap Listen. Messages appear as they arrive, checked for errors.</li>
+    <li><b>Clear or quiet:</b> clear tones are the most reliable; high tones are hard for people to hear, but not every phone can play or pick them up.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Anyone nearby with Whisper open could hear it too, so don't send secrets you'd mind overheard.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/dsp/dsp.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="whisper.js?v=1"></script>
+</body>
+</html>

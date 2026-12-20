@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0b12">
+<meta name="description" content="Spin your phone flat on a table. It measures how fast it turns, counts the turns, sings at the speed it spins, and keeps a needle pointing the same way the whole time.">
+<title>Spin · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0b12'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23fff' stroke-width='3' opacity='.3'/%3E%3Cpath d='M32 12 A20 20 0 0 1 52 32' stroke='%23c77dff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M32 32 L32 18' stroke='%23ffd25c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Spin</h1>
+  <button class="pill" id="btnBest">Records</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="cv" aria-label="Spin meter"></canvas>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sRpm">0</b><small>turns a minute</small></div><div><b id="sPeak">0</b><small>top speed</small></div><div><b id="sTurns">0</b><small>turns</small></div><div><b id="sTime">0.0 s</b><small>spin time</small></div></div>
+  <div class="ctrls"><button class="go" id="btnGo">Ready</button><button class="chip" id="btnSound" aria-pressed="true">Sound</button><button class="chip" id="btnDemo2">Demo spin</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Spin</h2>
+  <p>Lay the phone flat on a smooth table, screen up, and give it a flick. Spin reads the gyroscope as it turns.</p>
+  <ul>
+    <li><b>Speed and turns:</b> turns a minute, top speed, total turns and how long it kept going.</li>
+    <li><b>A needle that stays put:</b> while the phone whirls, the needle on screen keeps pointing at the same spot in the room.</li>
+    <li><b>It sings:</b> the faster it turns, the higher the note. Every full turn ticks.</li>
+    <li><b>Records</b> for the fastest, longest and most turns, on this phone.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Use a soft cloth or a smooth, clean table and keep it away from edges. A case with a bump in the middle spins best.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="spin.js?v=1"></script>
+</body>
+</html>

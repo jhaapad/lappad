@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="Record a car, a train or a bike passing by, and work out how fast it was going from how its sound drops in pitch.">
+<title>Doppler · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M8 22 C20 22 26 22 32 32 S44 42 56 42' stroke='%23ff8a5c' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M8 30 C20 30 26 30 32 38 S44 50 56 50' stroke='%23fff' stroke-width='2' fill='none' opacity='.35'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Doppler</h1>
+  <button class="pill" id="btnLog">Log</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="cv" aria-label="Pitch over time of the recording"></canvas>
+  <div class="big"><b id="speed">–</b><small id="speedSub">Record something passing</small></div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sF1">–</b><small>pitch coming</small></div><div><b id="sF2">–</b><small>pitch going</small></div><div><b id="sRatio">–</b><small>drop</small></div><div><b id="sSure">–</b><small>how sure</small></div></div>
+  <div class="ctrls"><button class="go" id="btnRec">Record</button><button class="chip" id="btnFile">Open audio</button><button class="chip" id="btnDemo2">Demo car</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Doppler</h2>
+  <p>A passing car sounds higher as it comes and lower as it goes. How much lower tells you how fast it was moving.</p>
+  <ul>
+    <li><b>Stand by the road</b> and record for a few seconds while one vehicle passes. Horns, engines, tyres and train hums all work.</li>
+    <li><b>Doppler compares</b> the sound before and after it passes, across all its tones at once, and gives the speed.</li>
+    <li><b>Open a video's audio</b> or any recording too. Keep a log of what you measured.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Works best with one vehicle at a time, a steady engine note and a quiet background. It is a physics toy, not a speed gun.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/dsp/dsp.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="doppler.js?v=1"></script>
+</body>
+</html>

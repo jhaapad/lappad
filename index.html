@@ -74,38 +74,46 @@
 <canvas id="dots" aria-hidden="true"></canvas>
 <main>
   <h1 id="title" aria-label="lappad"></h1>
-  <p class="lede">A shelf of 36 experiments by jhaapad, some to play with and some to actually use, in six groups. Each one runs in the browser, on a phone, a tablet or a computer.</p>
+  <p class="lede">A shelf of 51 experiments by jhaapad, some to play with and some to actually use, in eight groups. Each one runs in the browser, on a phone, a tablet or a computer.</p>
   <section class="board" id="board" aria-live="polite">
     <div class="bulbs" id="bulbs" aria-hidden="true"></div>
     <p class="board-label">visitors so far</p>
     <div class="reels" id="reels" aria-hidden="true"></div>
     <p class="board-sub" id="boardSub">counting the crowd…</p>
   </section>
-  <nav class="cats" aria-label="Groups"><a href="#sound">Make sounds <small>8</small></a><a href="#world">Out in the world <small>6</small></a><a href="#light">Camera and light <small>6</small></a><a href="#measure">Measure things <small>7</small></a><a href="#mind">Mind and senses <small>5</small></a><a href="#make">Make things <small>4</small></a></nav>
+  <nav class="cats" aria-label="Groups"><a href="#sound">Make sounds <small>9</small></a><a href="#research">Research tools <small>5</small></a><a href="#world">Out in the world <small>6</small></a><a href="#light">Camera and light <small>6</small></a><a href="#measure">Measure things <small>10</small></a><a href="#mind">Mind and senses <small>6</small></a><a href="#phones">Phone to phone <small>3</small></a><a href="#make">Make things <small>6</small></a></nav>
   <section class="group" id="sound">
     <h3>Make sounds</h3>
-    <p class="gdesc">Instruments you play by drawing, drumming, walking, singing, typing or humming, and the weather as music.</p>
+    <p class="gdesc">Instruments you play by drawing, drumming, walking, singing, typing or humming, the weather as music, and a train to ride.</p>
     <div class="grid">
     <a class="card" href="./rico/">
       <canvas id="ricoThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Rico <em class="new">bigger</em></h2>
-        <p>Ricochet, a music machine you draw. Draw strings, drop balls, and every bounce plays a note. Now with 23 instruments, 12 modes, 19 machines, a backing band and MIDI export.</p>
-        <div class="tags"><span>sound</span><span>physics</span><span>touch</span><span>12 modes</span><span>23 instruments</span><span>a band</span><span>MIDI</span><span class="plays" id="ricoPlays"></span></div>
+        <h2>Rico <em class="new">studio</em></h2>
+        <p>Ricochet, a music machine you draw. Draw strings, drop balls, and every bounce plays a note. Now with a Studio: let it evolve by itself, turn a photo into a machine, play your own recorded sound, tilt to steer, and mix.</p>
+        <div class="tags"><span>sound</span><span>physics</span><span>touch</span><span>12 modes</span><span>24 instruments</span><span>studio</span><span>photo to music</span><span class="plays" id="ricoPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./train/">
+      <canvas id="trainThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Window seat <em class="new">new</em></h2>
+        <p>A train journey to sit back in: the view slides by, wheels clatter over the joints, bridges, tunnels, rain and stations, timed to the trip length you pick.</p>
+        <div class="tags"><span>sound</span><span>ambient</span><span>5 lines</span><span>focus timer</span><span class="plays" id="trainPlays"></span></div>
       </div>
     </a>
     <a class="card" href="./keysong/">
       <canvas id="keysongThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Keysong <em class="new">new</em></h2>
-        <p>Type anything and it becomes a song. The same words always make the same tune, so you can send a message as music.</p>
-        <div class="tags"><span>typing</span><span>sound</span><span>6 sounds</span><span>send a link</span><span class="plays" id="keysongPlays"></span></div>
+        <h2>Keysong</h2>
+        <p>Type anything and it becomes a song. The same words always make the same tune, so you can send a message as music. Now also an Android keyboard where every key plays its note.</p>
+        <div class="tags"><span>typing</span><span>sound</span><span>6 sounds</span><span>send a link</span><span>Android keyboard</span><span class="plays" id="keysongPlays"></span></div>
       </div>
     </a>
     <a class="card" href="./hum/">
       <canvas id="humThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Hum <em class="new">new</em></h2>
+        <h2>Hum</h2>
         <p>Hum or whistle a tune and get it back as written notes, with the key, chords that fit and a MIDI file.</p>
         <div class="tags"><span>mic</span><span>notation</span><span>chords</span><span>MIDI</span><span class="plays" id="humPlays"></span></div>
       </div>
@@ -113,7 +121,7 @@
     <a class="card" href="./sky/">
       <canvas id="skyThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Skysound <em class="new">new</em></h2>
+        <h2>Skysound</h2>
         <p>Hear the weather. The next two days of forecast play as music, or the sky outside becomes a calm sound to work to.</p>
         <div class="tags"><span>forecast</span><span>ambient</span><span>rain alert</span><span class="plays" id="skyPlays"></span></div>
       </div>
@@ -152,6 +160,52 @@
     </a>
     </div>
   </section>
+  <section class="group" id="research">
+    <h3>Research tools</h3>
+    <p class="gdesc">For reading, citing, coding and sampling, on your own device, with nothing uploaded unless it says so.</p>
+    <div class="grid">
+    <a class="card" href="./sift/">
+      <canvas id="siftThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Sift <em class="new">new</em></h2>
+        <p>Search a pile of PDFs at once for words near each other, see the printed page number, and keep quotes with their sources.</p>
+        <div class="tags"><span>PDFs</span><span>near search</span><span>quotes</span><span>grid</span><span class="plays" id="siftPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./refs/">
+      <canvas id="refsThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Refcheck <em class="new">new</em></h2>
+        <p>Paste a reference list and check each one against Crossref and OpenAlex: is it real, are the details right, what is the DOI.</p>
+        <div class="tags"><span>citations</span><span>DOIs</span><span>BibTeX</span><span>RIS</span><span class="plays" id="refsPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./concord/">
+      <canvas id="concordThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Concord <em class="new">new</em></h2>
+        <p>A concordancer for your own texts: every use of a word in context, the words around it, and the words that set two groups apart.</p>
+        <div class="tags"><span>texts</span><span>in context</span><span>keyness</span><span>CSV</span><span class="plays" id="concordPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./mask/">
+      <canvas id="maskThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Mask <em class="new">new</em></h2>
+        <p>Take names, places, numbers and IDs out of transcripts before sharing, with the same stand-in for each person across files.</p>
+        <div class="tags"><span>transcripts</span><span>privacy</span><span>key file</span><span>offline</span><span class="plays" id="maskPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./scatter/">
+      <canvas id="scatterThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Scatter <em class="new">new</em></h2>
+        <p>Draw a study area on a map and get random survey points with spares, a seed anyone can rerun, and field status for each.</p>
+        <div class="tags"><span>sampling</span><span>maps</span><span>seed</span><span>GPX · KML</span><span class="plays" id="scatterPlays"></span></div>
+      </div>
+    </a>
+    </div>
+  </section>
   <section class="group" id="world">
     <h3>Out in the world</h3>
     <p class="gdesc">For walks, rides and windows: things that use where you are and which way you face.</p>
@@ -159,7 +213,7 @@
     <a class="card" href="./wander/">
       <canvas id="wanderThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Wander <em class="new">new</em></h2>
+        <h2>Wander</h2>
         <p>A walking tour made on the spot from the stories around you, read aloud as you reach each stop. Pick how long you have.</p>
         <div class="tags"><span>maps</span><span>Wikipedia</span><span>read aloud</span><span>mystery mode</span><span class="plays" id="wanderPlays"></span></div>
       </div>
@@ -208,12 +262,12 @@
   </section>
   <section class="group" id="light">
     <h3>Camera and light</h3>
-    <p class="gdesc">The camera as a counter, a paintbrush, a radio, a speed gun, a guard and a clock.</p>
+    <p class="gdesc">The camera as a counter, a paintbrush, a speed gun, a guard, a clock and a maze.</p>
     <div class="grid">
     <a class="card" href="./speed/">
       <canvas id="speedThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Speedtrap <em class="new">new</em></h2>
+        <h2>Speedtrap</h2>
         <p>Prop the phone by the road and it times every car between two lines. See each speed, and the figure councils use.</p>
         <div class="tags"><span>camera</span><span>traffic</span><span>both ways</span><span>CSV</span><span class="plays" id="speedPlays"></span></div>
       </div>
@@ -221,7 +275,7 @@
     <a class="card" href="./sentry/">
       <canvas id="sentryThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Sentry <em class="new">new</em></h2>
+        <h2>Sentry</h2>
         <p>Leave the phone watching your desk, door or bag. It snaps photos when something moves and shows you what happened.</p>
         <div class="tags"><span>camera</span><span>motion</span><span>dark screen</span><span>timeline</span><span class="plays" id="sentryPlays"></span></div>
       </div>
@@ -229,9 +283,17 @@
     <a class="card" href="./smear/">
       <canvas id="smearThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Smear <em class="new">new</em></h2>
+        <h2>Smear</h2>
         <p>A camera that photographs time: photo-finish strips for races, freezing sweeps and melting time warps.</p>
         <div class="tags"><span>camera</span><span>slit-scan</span><span>photo finish</span><span>3 modes</span><span class="plays" id="smearPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./marble/">
+      <canvas id="marbleThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Marble <em class="new">new</em></h2>
+        <p>Take a photo of anything and it becomes a tilt maze. Collect the stars and roll the marble into the hole.</p>
+        <div class="tags"><span>camera</span><span>tilt</span><span>game</span><span class="plays" id="marblePlays"></span></div>
       </div>
     </a>
     <a class="card" href="./glow/">
@@ -250,24 +312,40 @@
         <div class="tags"><span>camera</span><span>counting</span><span>both ways</span><span>CSV</span><span class="plays" id="tallyPlays"></span></div>
       </div>
     </a>
-    <a class="card" href="./blink/">
-      <canvas id="blinkThumb" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Blink</h2>
-        <p>Send a short message from one phone to another with nothing but a flashing screen. One flashes, the other reads it through its camera. No network, no pairing.</p>
-        <div class="tags"><span>light</span><span>camera</span><span>offline</span><span>torch mode</span><span class="plays" id="blinkPlays"></span></div>
-      </div>
-    </a>
     </div>
   </section>
   <section class="group" id="measure">
     <h3>Measure things</h3>
     <p class="gdesc">A phone is full of sensors. These turn them into instruments.</p>
     <div class="grid">
+    <a class="card" href="./doppler/">
+      <canvas id="dopplerThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Doppler <em class="new">new</em></h2>
+        <p>Record a car or train going past and it works out the speed from how its sound drops in pitch.</p>
+        <div class="tags"><span>mic</span><span>physics</span><span>speed</span><span class="plays" id="dopplerPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./spin/">
+      <canvas id="spinThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Spin <em class="new">new</em></h2>
+        <p>Spin the phone flat on a table: turns a minute, total turns, a needle that stays pointing the same way, and a note that sings with the speed.</p>
+        <div class="tags"><span>motion</span><span>gyroscope</span><span>records</span><span class="plays" id="spinPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./thunder/">
+      <canvas id="thunderThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Thunder <em class="new">new</em></h2>
+        <p>Tap at the flash and at the boom. It tracks how far each strike is, whether the storm is coming, and when it is safe.</p>
+        <div class="tags"><span>storms</span><span>30/30 rule</span><span>chart</span><span class="plays" id="thunderPlays"></span></div>
+      </div>
+    </a>
     <a class="card" href="./bounce/">
       <canvas id="bounceThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Bounce <em class="new">new</em></h2>
+        <h2>Bounce</h2>
         <p>Drop a ball near the phone. From the sound of the bounces alone it works out the drop height and how bouncy the ball is.</p>
         <div class="tags"><span>mic</span><span>physics</span><span>compare balls</span><span class="plays" id="bouncePlays"></span></div>
       </div>
@@ -275,7 +353,7 @@
     <a class="card" href="./hop/">
       <canvas id="hopThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Hop <em class="new">new</em></h2>
+        <h2>Hop</h2>
         <p>Jump with the phone held to your chest and it measures how high from the time in the air. Or count jump rope skips.</p>
         <div class="tags"><span>motion</span><span>jump height</span><span>jump rope</span><span>scores</span><span class="plays" id="hopPlays"></span></div>
       </div>
@@ -283,7 +361,7 @@
     <a class="card" href="./listen/">
       <canvas id="listenThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Listen for <em class="new">new</em></h2>
+        <h2>Listen for</h2>
         <p>Teach it your doorbell, kettle or washing machine, and it flashes and buzzes when it hears it. Handy with headphones on.</p>
         <div class="tags"><span>mic</span><span>alerts</span><span>teach a sound</span><span>beeping</span><span class="plays" id="listenPlays"></span></div>
       </div>
@@ -324,12 +402,20 @@
   </section>
   <section class="group" id="mind">
     <h3>Mind and senses</h3>
-    <p class="gdesc">Reading, seeing, hearing and timing, tested and tricked.</p>
+    <p class="gdesc">Reading, seeing, hearing, typing and timing, tested and tricked.</p>
     <div class="grid">
+    <a class="card" href="./typeprint/">
+      <canvas id="typeprintThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Typeprint <em class="new">new</em></h2>
+        <p>Your typing rhythm is nearly as personal as a signature. Teach it yours, then see if it can tell someone else apart.</p>
+        <div class="tags"><span>typing</span><span>keystroke rhythm</span><span>test a friend</span><span class="plays" id="typeprintPlays"></span></div>
+      </div>
+    </a>
     <a class="card" href="./blindspot/">
       <canvas id="blindspotThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Blindspot <em class="new">new</em></h2>
+        <h2>Blindspot</h2>
         <p>Find and map the hole in your vision where the optic nerve leaves the eye, then use it to make a coin vanish.</p>
         <div class="tags"><span>eyes</span><span>map it</span><span>4 tricks</span><span class="plays" id="blindspotPlays"></span></div>
       </div>
@@ -337,7 +423,7 @@
     <a class="card" href="./groove/">
       <canvas id="grooveThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Groove <em class="new">new</em></h2>
+        <h2>Groove</h2>
         <p>Tap or clap along to a beat and see how tight your timing is, whether you rush or drag, and how steady your inner clock is.</p>
         <div class="tags"><span>timing</span><span>tap or clap</span><span>inner clock</span><span class="plays" id="groovePlays"></span></div>
       </div>
@@ -368,14 +454,60 @@
     </a>
     </div>
   </section>
+  <section class="group" id="phones">
+    <h3>Phone to phone</h3>
+    <p class="gdesc">Devices talking to each other without the internet: by sound, by light, by the clock.</p>
+    <div class="grid">
+    <a class="card" href="./whisper/">
+      <canvas id="whisperThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Whisper <em class="new">new</em></h2>
+        <p>Send a short message from one device to another by sound alone, with no internet and no pairing.</p>
+        <div class="tags"><span>sound</span><span>offline</span><span>checksummed</span><span class="plays" id="whisperPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./swarm/">
+      <canvas id="swarmThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Swarm <em class="new">new</em></h2>
+        <p>Turn a crowd of phones into one light and sound show. Same link, a seat each, and they play together by the clock.</p>
+        <div class="tags"><span>many phones</span><span>lights</span><span>sound</span><span>QR invite</span><span class="plays" id="swarmPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./blink/">
+      <canvas id="blinkThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Blink</h2>
+        <p>Send a short message from one phone to another with nothing but a flashing screen. One flashes, the other reads it through its camera. No network, no pairing.</p>
+        <div class="tags"><span>light</span><span>camera</span><span>offline</span><span>torch mode</span><span class="plays" id="blinkPlays"></span></div>
+      </div>
+    </a>
+    </div>
+  </section>
   <section class="group" id="make">
     <h3>Make things</h3>
-    <p class="gdesc">Tools that end in something real: a font, a printed card, a craft pattern, a sundial.</p>
+    <p class="gdesc">Tools that end in something real: cloth, a pattern, a font, a printed card, a craft chart, a sundial.</p>
     <div class="grid">
+    <a class="card" href="./weave/">
+      <canvas id="weaveThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Weave <em class="new">new</em></h2>
+        <p>Turn a name into a weaving draft, the old way weavers hid names in cloth. See the fabric and save a WIF file for looms.</p>
+        <div class="tags"><span>names</span><span>weaving</span><span>WIF</span><span>print</span><span class="plays" id="weavePlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./kolam/">
+      <canvas id="kolamThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Kolam <em class="new">new</em></h2>
+        <p>Endless one-line drawings looping round a grid of dots, made by the mirror rule and drawn live. Save as SVG to print or cut.</p>
+        <div class="tags"><span>patterns</span><span>one line</span><span>SVG</span><span class="plays" id="kolamPlays"></span></div>
+      </div>
+    </a>
     <a class="card" href="./glyph/">
       <canvas id="glyphThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Glyph <em class="new">new</em></h2>
+        <h2>Glyph</h2>
         <p>Draw each letter on the screen and download your handwriting as a real font, ready for Word, Canva or your phone.</p>
         <div class="tags"><span>drawing</span><span>font file</span><span>try it live</span><span class="plays" id="glyphPlays"></span></div>
       </div>
@@ -383,7 +515,7 @@
     <a class="card" href="./shards/">
       <canvas id="shardsThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Shards <em class="new">new</em></h2>
+        <h2>Shards</h2>
         <p>Split a password into cards to hand out or hide. Any 3 of 5 bring it back; fewer reveal nothing at all.</p>
         <div class="tags"><span>security</span><span>print</span><span>scan</span><span>offline</span><span class="plays" id="shardsPlays"></span></div>
       </div>
@@ -391,7 +523,7 @@
     <a class="card" href="./mosaic/">
       <canvas id="mosaicThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Mosaic <em class="new">new</em></h2>
+        <h2>Mosaic</h2>
         <p>Turn a photo into a cross-stitch, fuse bead, brick or tile pattern, with a shopping list and a printable chart.</p>
         <div class="tags"><span>photos</span><span>crafts</span><span>shopping list</span><span>print</span><span class="plays" id="mosaicPlays"></span></div>
       </div>
@@ -399,7 +531,7 @@
     <a class="card" href="./dial/">
       <canvas id="dialThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Dial <em class="new">new</em></h2>
+        <h2>Dial</h2>
         <p>Print a working sundial drawn for your exact spot, with the gnomon to cut out and a table to read clock time.</p>
         <div class="tags"><span>sun</span><span>print</span><span>your location</span><span class="plays" id="dialPlays"></span></div>
       </div>
@@ -694,6 +826,22 @@
   NT.shards = (x, w, h, t) => { x.fillStyle = '#0d1117'; x.fillRect(0, 0, w, h); for (let i = 0; i < 5; i++) { const a = (i - 2) * .16 + (reduce ? 0 : Math.sin(t + i) * .04), cx = w * (.2 + i * .15), cy = h * .55; x.save(); x.translate(cx, cy); x.rotate(a); x.fillStyle = i < 3 ? '#f7f7f2' : 'rgba(247,247,242,.35)'; x.fillRect(-w * .07, -h * .28, w * .14, h * .56); x.fillStyle = '#111'; for (let q = 0; q < 16; q++) if ((q * 7 + i * 3) % 3) x.fillRect(-w * .05 + (q % 4) * w * .025, -h * .2 + Math.floor(q / 4) * w * .025, w * .02, w * .02); x.restore(); } x.fillStyle = '#66e3c4'; x.font = `bold ${h * .1}px system-ui`; x.fillText('any 3 of 5', w * .32, h * .14); };
   NT.mosaic = (x, w, h, t) => { const n = 18, cw = w / n, rows = Math.ceil(h / cw); for (let r = 0; r < rows; r++) for (let c = 0; c < n; c++) { const u = c / n, v = r / rows, d = Math.hypot(u - .65, v - .45); let col = v < .55 ? (d < .12 ? '#fff3c4' : `hsl(${25 + v * 30},90%,${60 + v * 10}%)`) : `hsl(195,60%,${30 - (v - .55) * 30}%)`; if (v > .4 && v < .6 && Math.abs(u - .25) < .15 - (v - .4)) col = '#3d2a4f'; x.fillStyle = col; const s = (reduce ? 1 : .8 + .2 * Math.sin(t * 2 + c * .3 + r * .2)) * cw * .86; x.beginPath(); x.arc(c * cw + cw / 2, r * cw + cw / 2, s / 2, 0, 7); x.fill(); } };
   NT.dial = (x, w, h, t) => { x.fillStyle = '#fbf7ec'; x.fillRect(0, 0, w, h); const ox = w / 2, oy = h * .82, R = h * .7; x.strokeStyle = '#2b2218'; x.lineWidth = 1.2; for (let k = -6; k <= 6; k++) { const a = Math.atan(Math.sin(.5) * Math.tan(k * 15 * Math.PI / 180)); x.beginPath(); x.moveTo(ox, oy); x.lineTo(ox + Math.sin(a) * R, oy - Math.cos(a) * R); x.stroke(); } x.beginPath(); x.arc(ox, oy, R, Math.PI * 1.05, Math.PI * 1.95); x.stroke(); const k = reduce ? 1.5 : Math.sin(t * .3) * 5, a = Math.atan(Math.sin(.5) * Math.tan(k * 15 * Math.PI / 180)); x.strokeStyle = 'rgba(60,40,20,.55)'; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.moveTo(ox, oy); x.lineTo(ox + Math.sin(a) * R * .95, oy - Math.cos(a) * R * .95); x.stroke(); x.strokeStyle = '#c0392b'; x.lineWidth = 2; x.beginPath(); x.moveTo(ox, oy); x.lineTo(ox, oy - R * .5); x.stroke(); x.lineCap = 'butt'; };
+  // ---------- thumbnails for the December 21 batch ----------
+  NT.train = (x, w, h, t) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#1f3557'); g.addColorStop(1, '#f2a46a'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#3e5a48'; x.beginPath(); x.moveTo(0, h * .62); for (let i = 0; i <= 20; i++) x.lineTo(i * w / 20, h * (.55 + .06 * Math.sin(i * 1.3 + t * .3))); x.lineTo(w, h); x.lineTo(0, h); x.fill(); x.fillStyle = '#26382c'; for (let i = 0; i < 8; i++) { const px = ((i * 70 - t * 60) % (w + 70) + w + 70) % (w + 70) - 35; x.beginPath(); x.arc(px, h * .66, h * .07, 0, 7); x.fill(); } x.fillStyle = '#2a2a2e'; const pole = ((w - t * 220) % (w * 1.4) + w * 1.4) % (w * 1.4) - w * .2; x.fillRect(pole, h * .1, 4, h * .8); x.strokeStyle = '#2a2a2e'; x.beginPath(); x.moveTo(pole, h * .14); x.quadraticCurveTo(pole + w * .5, h * .24, pole + w * 1.4, h * .14); x.stroke(); x.strokeStyle = '#11131a'; x.lineWidth = h * .09; x.strokeRect(0, 0, w, h); };
+  NT.doppler = (x, w, h, t) => { x.fillStyle = '#0b0e14'; x.fillRect(0, 0, w, h); for (let k = 1; k <= 6; k++) { x.strokeStyle = `hsla(${30 + k * 5},100%,60%,${1 - k * .12})`; x.lineWidth = 3; x.beginPath(); for (let i = 0; i <= 60; i++) { const u = i / 60, s = (u - .5) * 6, f = 1 + .08 * (-s / Math.hypot(s, 1)); const y = h * .95 - k * h * .13 * f; i ? x.lineTo(u * w, y) : x.moveTo(u * w, y); } x.stroke(); } x.fillStyle = '#fff'; x.font = `900 ${h * .16}px system-ui`; x.fillText(Math.round(52 + 6 * Math.sin(t)) + ' km/h', w * .06, h * .2); };
+  NT.spin = (x, w, h, t) => { x.fillStyle = '#0c0b12'; x.fillRect(0, 0, w, h); const cx = w / 2, cy = h / 2, r = h * .36; x.lineWidth = 7; x.strokeStyle = 'rgba(255,255,255,.08)'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); x.strokeStyle = '#c77dff'; x.beginPath(); x.arc(cx, cy, r, -1.57, -1.57 + 4.2); x.stroke(); x.save(); x.translate(cx, cy); x.rotate(reduce ? 0 : t * 9); x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(-r * .35, -r * .7, r * .7, r * 1.4); x.restore(); x.fillStyle = '#ffd25c'; x.beginPath(); x.moveTo(cx, cy - r * .75); x.lineTo(cx + 6, cy); x.lineTo(cx - 6, cy); x.fill(); };
+  NT.thunder = (x, w, h, t) => { const f = (t * .7) % 1 < .05; x.fillStyle = f ? '#3a3f62' : '#0b0d16'; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(255,100,90,.12)'; x.fillRect(0, h * .55, w, h * .45); [[.1, .2], [.25, .32], [.4, .4], [.55, .52], [.7, .6], [.85, .72]].forEach(([a, b], i) => { x.fillStyle = b > .55 ? '#ff8a7a' : '#ffe066'; const px = a * w, py = b * h; x.beginPath(); x.moveTo(px, py - 9); x.lineTo(px - 5, py + 1); x.lineTo(px + 1, py + 1); x.lineTo(px - 2, py + 9); x.lineTo(px + 6, py - 2); x.lineTo(px, py - 2); x.fill(); }); x.strokeStyle = '#7aa2ff'; x.setLineDash([5, 5]); x.beginPath(); x.moveTo(w * .08, h * .18); x.lineTo(w * .92, h * .78); x.stroke(); x.setLineDash([]); };
+  NT.typeprint = (x, w, h, t) => { x.fillStyle = '#0e0f12'; x.fillRect(0, 0, w, h); for (let i = 0; i < 22; i++) { const v = .25 + .6 * Math.abs(Math.sin(i * 1.7)), bw = w / 24; x.fillStyle = 'rgba(112,224,255,.16)'; x.fillRect(w * .04 + i * bw, h * (.85 - v * .75), bw - 3, h * .2); x.fillStyle = Math.floor(t * 6) % 22 === i ? '#ff7ad0' : '#fff'; x.fillRect(w * .04 + i * bw + bw * .3, h * (.9 - v * .7), bw * .4, h * v * .7); } };
+  NT.whisper = (x, w, h, t) => { x.fillStyle = '#0c0f14'; x.fillRect(0, 0, w, h); for (let i = 0; i < 18; i++) { const on = Math.floor(t * 8 + i * 3) % 18 === i || ((i * 7 + Math.floor(t * 8)) % 5 === 0); const hh = on ? h * (.3 + .4 * Math.abs(Math.sin(i + t))) : h * .06; x.fillStyle = i >= 16 ? '#7ab6ff' : '#78f0c8'; x.fillRect(w * .05 + i * w * .05, h * .85 - hh, w * .035, hh); } };
+  NT.swarm = (x, w, h, t) => { x.fillStyle = '#08070c'; x.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { const p = i / 7, front = (t * .5) % 1.6 - .3, d = Math.abs(p - front); x.fillStyle = `hsl(${(p * 300 + t * 40) % 360} 90% ${Math.max(10, 62 - d * 220)}%)`; x.beginPath(); x.roundRect ? x.roundRect(w * .05 + i * w * .115, h * .25, w * .09, h * .5, 6) : x.rect(w * .05 + i * w * .115, h * .25, w * .09, h * .5); x.fill(); } };
+  NT.marble = (x, w, h, t) => { x.fillStyle = '#c8b99a'; x.fillRect(0, 0, w, h); x.fillStyle = '#2b2233'; [[0, .2, .7], [.3, .45, .7], [0, .7, .6], [.45, .2, .06]].forEach(([a, b, c]) => x.fillRect(a * w, b * h, c * w, h * .08)); x.fillRect(w * .6, h * .45, w * .06, h * .4); x.fillStyle = '#000'; x.beginPath(); x.arc(w * .85, h * .85, h * .07, 0, 7); x.fill(); const bx = w * (.15 + .2 * Math.sin(t * .8) + .2), by = h * (.35 + .05 * Math.cos(t)); const g = x.createRadialGradient(bx - 3, by - 3, 1, bx, by, h * .06); g.addColorStop(0, '#fff'); g.addColorStop(1, '#4a5a8a'); x.fillStyle = g; x.beginPath(); x.arc(bx, by, h * .06, 0, 7); x.fill(); x.fillStyle = '#ffd25c'; x.font = `${h * .12}px system-ui`; x.fillText('★', w * .75, h * .38); };
+  NT.weave = (x, w, h, t) => { const c = 6, thr = [0, 1, 2, 3, 2, 1, 0, 3, 2, 1]; const off = Math.floor(t * 2); for (let j = 0; j < h / c; j++) for (let i = 0; i < w / c; i++) { const tr = thr[(j + off) % thr.length], s = thr[i % thr.length]; const up = ((s - tr + 4) % 4) < 2; x.fillStyle = up ? '#22305e' : '#efe6cf'; x.fillRect(i * c, j * c, c, c); } };
+  NT.kolam = (x, w, h, t) => { x.fillStyle = '#2a1712'; x.fillRect(0, 0, w, h); const s = h * .14, cx = w / 2, cy = h / 2; x.fillStyle = '#f6efe2'; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) if (Math.abs(i) + Math.abs(j) <= 2) { x.beginPath(); x.arc(cx + i * s, cy + j * s, 2, 0, 7); x.fill(); } x.strokeStyle = '#f6efe2'; x.lineWidth = 2; const k = reduce ? 1 : Math.min(1, (t % 6) / 4); x.beginPath(); for (let i = 0; i <= 200 * k; i++) { const a = i / 200 * Math.PI * 2, r = s * (2.1 + .55 * Math.cos(a * 4)); const px = cx + r * Math.cos(a), py = cy + r * Math.sin(a); i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); };
+  NT.sift = (x, w, h, t) => { x.fillStyle = '#0f0e0b'; x.fillRect(0, 0, w, h); for (let p = 0; p < 3; p++) { const px = w * (.1 + p * .28), py = h * (.14 + p * .06); x.fillStyle = '#fbf7ee'; x.fillRect(px, py, w * .26, h * .7); x.fillStyle = 'rgba(0,0,0,.18)'; for (let l = 0; l < 9; l++) x.fillRect(px + 6, py + 10 + l * h * .07, w * .26 - 12 - (l % 3) * 8, 3); if ((Math.floor(t) + p) % 3 === 0) { x.fillStyle = 'rgba(255,207,92,.7)'; x.fillRect(px + 8, py + 10 + 4 * h * .07 - 2, w * .12, 7); } } };
+  NT.refs = (x, w, h, t) => { x.fillStyle = '#0d0f14'; x.fillRect(0, 0, w, h); const st = ['#6ee7a0', '#6ee7a0', '#ffc35c', '#6ee7a0', '#ff6b7d']; st.forEach((c, i) => { const y = h * (.14 + i * .17), done = (t * 1.2) % 6 > i; x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(w * .2, y, w * (.6 - (i % 2) * .12), h * .06); x.fillStyle = done ? c : 'rgba(255,255,255,.15)'; x.beginPath(); x.arc(w * .1, y + h * .03, h * .045, 0, 7); x.fill(); }); };
+  NT.concord = (x, w, h, t) => { x.fillStyle = '#0e0d14'; x.fillRect(0, 0, w, h); x.font = `${h * .085}px ui-monospace, monospace`; const rows = ['the old lane was all', 'sell it, the rent is', 'near the metro, the rent', 'the rent keeps going up', 'from the floor, the rent']; rows.forEach((r, i) => { const y = h * (.2 + i * .16); const k = r.indexOf('rent'); x.fillStyle = 'rgba(255,255,255,.4)'; x.textAlign = 'right'; x.fillText(r.slice(0, Math.max(0, k)), w * .55, y); x.textAlign = 'left'; x.fillStyle = k >= 0 ? '#b49bff' : 'rgba(255,255,255,.4)'; x.fillText(k >= 0 ? 'rent' : '', w * .57, y); }); x.textAlign = 'left'; };
+  NT.mask = (x, w, h, t) => { x.fillStyle = '#0d1013'; x.fillRect(0, 0, w, h); const lines = [[.6, 1], [.8, 0], [.5, 2], [.7, 1], [.4, 0]]; lines.forEach(([l, m], i) => { const y = h * (.16 + i * .16); x.fillStyle = 'rgba(255,255,255,.3)'; x.fillRect(w * .08, y, w * l, h * .05); if (m) { const on = (Math.floor(t * 1.5) + i) % 2; x.fillStyle = m === 1 ? (on ? '#68e1c4' : 'rgba(104,225,196,.4)') : '#ffb35c'; x.fillRect(w * (.1 + l * .5), y - 2, w * .18, h * .05 + 4); } }); };
+  NT.scatter = (x, w, h, t) => { x.fillStyle = '#e7e1d1'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(0,0,0,.1)'; x.lineWidth = 5; [[0, .3, 1, .45], [.4, 0, .5, 1]].forEach(([a, b, c, d]) => { x.beginPath(); x.moveTo(a * w, b * h); x.lineTo(c * w, d * h); x.stroke(); }); x.fillStyle = 'rgba(80,227,164,.2)'; x.strokeStyle = '#2bb57a'; x.lineWidth = 2; x.beginPath(); x.moveTo(w * .18, h * .2); x.lineTo(w * .8, h * .12); x.lineTo(w * .88, h * .78); x.lineTo(w * .25, h * .88); x.closePath(); x.fill(); x.stroke(); for (let i = 0; i < 12; i++) { const px = w * (.25 + ((i * 37) % 55) / 100), py = h * (.25 + ((i * 53) % 55) / 100); x.fillStyle = (Math.floor(t) % 12) === i ? '#ffc35c' : '#2bb57a'; x.beginPath(); x.arc(px, py, h * .04, 0, 7); x.fill(); } };
   const NTC = Object.keys(NT).map(k => [document.getElementById(k + 'Thumb'), NT[k]]).filter(p => p[0]);
   // only animate the thumbnails on screen
   const seen = new Set(); const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))) : null;

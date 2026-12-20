@@ -32,7 +32,7 @@
   const KEYS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   const INTERVALS = [0.5, 1, 1.5, 2, 3, 4];
   const INSTRUMENTS = ['Marimba', 'Bell', 'Harp', 'Synth', 'Kalimba', 'Steel pan', 'Music box', 'Pad', 'Bass', 'Woodblock', 'Choir',
-    'Piano', 'Guitar', 'Vibes', 'Glass', 'Flute', 'Organ', 'Koto', 'Sitar', '808', 'Hand drum', 'Drum kit', 'Celesta'];
+    'Piano', 'Guitar', 'Vibes', 'Glass', 'Flute', 'Organ', 'Koto', 'Sitar', '808', 'Hand drum', 'Drum kit', 'Celesta', 'Your sound'];
 
   /* Modes change the feel of whatever machine is on screen: physics, tempo, scale and effects. */
   const MODES = {
@@ -112,6 +112,7 @@
       this.onSpawn = null; // (drip, ball) => void
       this.onBallHit = null; // (event) => void, balls hitting each other
       this.seed = 1;
+      this.tilt = [0, 1]; // direction of gravity; the phone's tilt can steer it
     }
 
     /* ---------- editing ---------- */
@@ -267,7 +268,8 @@
           b.dying += dt;
           if (b.dying > 0.5) { this.balls.splice(i, 1); continue; }
         }
-        b.vy += g * dt;
+        b.vx += g * this.tilt[0] * dt;
+        b.vy += g * this.tilt[1] * dt;
         let sp = Math.hypot(b.vx, b.vy);
         if (sp > MAX_SPEED) { b.vx *= MAX_SPEED / sp; b.vy *= MAX_SPEED / sp; sp = MAX_SPEED; }
         b.x += b.vx * dt;

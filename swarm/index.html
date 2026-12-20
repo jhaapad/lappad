@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08070c">
+<meta name="description" content="Turn a crowd of phones into one light and sound show. Everyone opens the same link, picks a seat, and the phones play together in time, no internet needed once loaded.">
+<title>Swarm · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308070c'/%3E%3Crect x='6' y='18' width='10' height='28' rx='3' fill='%23ff5f9e'/%3E%3Crect x='20' y='18' width='10' height='28' rx='3' fill='%23ffb35c'/%3E%3Crect x='34' y='18' width='10' height='28' rx='3' fill='%2368e1c4'/%3E%3Crect x='48' y='18' width='10' height='28' rx='3' fill='%237a9bff'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Swarm</h1>
+  <button class="pill" id="btnInvite">Invite</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="glow" id="glow"><b id="seatBig">–</b><span id="showName"></span></div>
+</main>
+
+<section class="dock">
+  <div class="row2"><label>Seat <select id="selSeat"></select></label><label>of <select id="selN"></select></label><label>Show <select id="selShow"></select></label></div>
+  <div class="ctrls"><button class="go" id="btnGo">Join the show</button><button class="chip" id="btnSound" aria-pressed="true">Sound</button><button class="chip" id="btnNudge">Timing</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Swarm</h2>
+  <p>A dozen phones on a table, in a row of hands at a concert, around a room in the dark. Each one becomes a pixel and a voice in the same show.</p>
+  <ul>
+    <li><b>Invite:</b> share the link or show its QR code. Everyone sets the same number of phones and picks their own seat, left to right.</li>
+    <li><b>The phones stay in step</b> by their clocks, which are set by the network, so it works even with no signal once the page has loaded.</li>
+    <li><b>Six shows:</b> wave, rainbow, heartbeat, fireworks, a chord that walks along the row, and a round.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>Turn the screen brightness up. Flashing colours: skip the heartbeat and fireworks shows if flashing light bothers anyone.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/qr/qrcode.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="swarm.js?v=1"></script>
+</body>
+</html>

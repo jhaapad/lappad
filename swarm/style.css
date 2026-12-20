@@ -1,0 +1,11 @@
+:root { --bg: #08070c; --panel: #121119; --hot: #ff5f9e; --two: #7a9bff; --gocol: #1a0610; }
+.stage { display: flex; }
+.glow { flex: 1; margin: 8px 12px; border-radius: 26px; background: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: background .04s linear; }
+.glow b { font-size: 96px; font-weight: 900; mix-blend-mode: difference; color: #fff; line-height: 1; }
+.glow span { color: rgba(255,255,255,.7); mix-blend-mode: difference; margin-top: 6px; }
+body.live .top, body.live .dock { display: none; }
+body.live .glow { margin: 0; border-radius: 0; }
+.row2 { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.row2 label { font-size: 14px; color: var(--dim); display: flex; align-items: center; gap: 6px; }
+.row2 select { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); font-size: 15px; }
+.qr { background: #fff; padding: 12px; border-radius: 14px; width: min(260px, 70vw); margin: 10px auto; display: block; image-rendering: pixelated; }

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1013">
+<meta name="description" content="Take names, places, phone numbers and IDs out of interview transcripts before you share them, with the same stand-in for each person across every file.">
+<title>Mask · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1013'/%3E%3Crect x='10' y='18' width='44' height='6' rx='3' fill='%23fff' opacity='.5'/%3E%3Crect x='10' y='30' width='18' height='6' rx='3' fill='%23fff' opacity='.5'/%3E%3Crect x='31' y='29' width='23' height='8' rx='3' fill='%2368e1c4'/%3E%3Crect x='10' y='42' width='28' height='8' rx='3' fill='%23ffb35c'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Mask</h1>
+  <button class="pill" id="btnKey">Key</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="tabs" id="tabs"><button data-v="in" aria-pressed="true">Original</button><button data-v="out" aria-pressed="false">Masked</button><button data-v="found" aria-pressed="false">Found <span id="nFound">0</span></button></div>
+  <div class="views">
+    <div class="view" id="vIn"><div class="files" id="files"></div><textarea id="src" spellcheck="false" placeholder="Paste a transcript here, or open .txt, .docx, .odt, .srt or .vtt files. Nothing leaves this page."></textarea></div>
+    <div class="view" id="vOut"><div class="out" id="out"></div></div>
+    <div class="view" id="vFound"><div class="addrow"><input id="addName" placeholder="Add a name or place to mask"><button class="chip" id="btnAdd">Add</button></div><div id="found"></div></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sPeople">0</b><small>people</small></div><div><b id="sPlaces">0</b><small>places</small></div><div><b id="sOther">0</b><small>numbers and links</small></div><div><b id="sSwaps">0</b><small>swaps made</small></div></div>
+  <div class="ctrls"><button class="go" id="btnOpen">Open files</button><button class="chip" id="btnSave">Save masked</button><button class="chip" id="btnSaveKey">Save key</button><button class="chip" id="btnRestore">Unmask</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Mask</h2>
+  <p>Before a transcript goes to a co-author, a coder or an archive, take out who and where.</p>
+  <ul>
+    <li><b>Finds</b> names, speaker labels, places, phone numbers, emails, links, Aadhaar, PAN and PIN codes, and dates if you want.</li>
+    <li><b>Same stand-in everywhere:</b> Ramesh is Person 3 in every file, even when he is just "Ramesh ji".</li>
+    <li><b>You decide:</b> untick anything that should stay, add names it missed, rename stand-ins.</li>
+    <li><b>A key file</b> maps stand-ins back to real names, kept apart from the masked text, and Unmask puts them back.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample</button></div>
+  <small>Everything runs on your device. Always read the masked text once yourself: no tool catches every clue.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/files/files.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="mask.js?v=1"></script>
+</body>
+</html>

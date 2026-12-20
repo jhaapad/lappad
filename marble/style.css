@@ -1,0 +1,2 @@
+:root { --bg: #0d0c10; --panel: #15141b; --hot: #ffd25c; --two: #ff6fae; --gocol: #1a1404; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }

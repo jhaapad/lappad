@@ -73,9 +73,9 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
 
     @Override public void onText(String s) {
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
+        String ctx = before(400) + s; // only enough to know where the tune is; read before the text goes in
         ic.commitText(s, 1);
         if (!quiet && !sp.getBoolean(Prefs.MUTED, false)) {
-            String ctx = before(400); // only enough to know where the tune is
             Composer.Ev e = composer().lastNote(ctx);
             if (e != null) { double step = 60.0 / sp.getInt(Prefs.BPM, 108) / 4; synth.play(style(), e.m + 12, e.dur * step, e.v); kv.addNote(e.m, e.kind);
                 if (e.stab) { Composer.Song sg = composer().compose(ctx); for (int m : sg.chords[Math.min(sg.chords.length - 1, e.t / 16)]) synth.play(style(), m + 12, e.dur * step, .4); } }

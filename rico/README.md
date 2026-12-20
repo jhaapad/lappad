@@ -51,3 +51,14 @@ D draw · R drip · E erase · M next mode · N minimal · F mirror · Space pla
 - `engine.js`: the physics. Fixed time step, so a machine plays the same way every time. Modes, scales, instruments and the machines live here.
 - `audio.js`: the Web Audio synth: 23 instruments, reverb, a tempo synced echo, drive, an 8-bit crusher, a low-pass filter, vinyl crackle, backing drums and a drone.
 - `app.js`: drawing, gestures, the looks, and the controls.
+
+## Studio (December 2026)
+
+The slider button at the top opens the Studio:
+
+- **Evolve**: every 1, 2, 4 or 8 bars the machine changes one thing by itself (tilts a string, changes an instrument, slides a drip, stretches a string), for endless music that never quite repeats.
+- **Photo into a machine**: the strongest straight edges in a photo become strings (Sobel edges, a Hough transform, and the longest run of edge pixels along each line), with drips above the highest ones.
+- **Your sound**: record a second of anything; it becomes instrument 24, pitched from the note it was recorded at.
+- **Tilt to steer**: on phones, gravity follows the tilt.
+- **Mixer**: a level and mute for each instrument in the machine.
+- **Simple controls** in Settings shows fewer instruments and hides the advanced settings.
