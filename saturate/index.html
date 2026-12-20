@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<meta name="description" content="Paste the codes from each interview and see when new ideas stop coming: the base, run and threshold method, an order check over thousands of reshuffles, and a sentence for your methods section.">
+<title>Saturate · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1116'/%3E%3Crect x='10' y='40' width='7' height='14' rx='2' fill='%2378b7ff'/%3E%3Crect x='20' y='30' width='7' height='24' rx='2' fill='%2378b7ff'/%3E%3Crect x='30' y='44' width='7' height='10' rx='2' fill='%2378b7ff'/%3E%3Crect x='40' y='50' width='7' height='4' rx='2' fill='%23ffb35c'/%3E%3Cpath d='M10 36 Q30 12 54 12' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Saturate</h1>
+  <button class="pill" id="btnData">Data</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="tabs" id="tabs"><button data-v="in" aria-pressed="true">Codes</button><button data-v="out" aria-pressed="false">Saturation</button><button data-v="codes" aria-pressed="false">Code list</button></div>
+  <div class="views">
+    <div class="view" id="vIn"><textarea id="src" spellcheck="false" placeholder="One interview per line, its codes after a colon, split by commas or semicolons:
+P1: cost, distance, trust in staff
+P2: cost; waiting time
+
+Or paste a table with interviews in rows and codes in columns (1 or 0). Nothing leaves this page."></textarea></div>
+    <div class="view" id="vOut"><div class="out" id="out">
+      <div class="verdict" id="verdict"></div>
+      <canvas id="chart" aria-label="New codes per interview"></canvas>
+      <h4>How each run did</h4><div id="runs"></div>
+      <h4>Does the order matter?</h4><p class="dimp" id="orderNote">Reshuffles the interviews many times and asks where saturation would have landed each time.</p><canvas id="hist" aria-label="Where saturation lands across reshuffles"></canvas><div id="orderOut"></div>
+      <h4>Other settings</h4><div id="grid"></div>
+      <h4>For your methods section</h4><p class="cite" id="cite"></p>
+    </div></div>
+    <div class="view" id="vCodes"><div class="out" id="codes"></div></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sInt">0</b><small>interviews</small></div><div><b id="sCodes">0</b><small>codes</small></div><div><b id="sSat">–</b><small>saturation</small></div><div><b id="sOne">0</b><small>said once</small></div></div>
+  <div class="ctrls"><button class="go" id="btnRun">Check saturation</button><button class="chip" id="btnOpen">Open file</button><button class="chip" id="btnCopy">Copy sentence</button><button class="chip" id="btnCsv">Save CSV</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Saturate</h2>
+  <p>"We stopped when no new themes came up" is easy to write and hard to show. This shows it.</p>
+  <ul>
+    <li><b>Base, run and threshold:</b> the method of Guest, Namey and Chen (2020). New codes in each run of interviews are measured against the codes in the first few.</li>
+    <li><b>Order check:</b> reshuffles your interviews thousands of times, because saturation can be an accident of who you met first.</li>
+    <li><b>Every setting at once:</b> base of 4, 5 or 6, runs of 2 or 3, thresholds of 5% or 0%.</li>
+    <li><b>A sentence for your methods section,</b> with the reference, and a list of codes that came up only once.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample</button></div>
+  <small>Runs on your device. It counts codes; whether two codes are the same idea is still your call.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="../lib/files/files.js"></script>
+<script src="saturate.js?v=1"></script>
+</body>
+</html>

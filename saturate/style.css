@@ -1,0 +1,25 @@
+:root { --bg: #0e1116; --panel: #151a22; --hot: #78b7ff; --two: #ffb35c; --gocol: #06101c; }
+.stage { display: flex; flex-direction: column; padding: 0 12px 8px; gap: 8px; }
+.tabs { display: flex; gap: 6px; justify-content: center; }
+.tabs button { padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--chip); font-size: 14px; }
+.tabs button[aria-pressed=true] { border-color: var(--hot); color: var(--hot); }
+.views { flex: 1; min-height: 0; display: flex; gap: 10px; }
+.view { flex: 1; min-width: 0; min-height: 0; display: none; flex-direction: column; }
+.view.on { display: flex; }
+textarea#src { flex: 1; min-height: 0; width: 100%; resize: none; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: #0a0d12; font: 14px/1.6 ui-monospace, Menlo, monospace; }
+.out { flex: 1; overflow: auto; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: #0a0d12; font-size: 14px; }
+.out h4 { margin: 18px 0 6px; font: 800 12px/1 system-ui; letter-spacing: .1em; text-transform: uppercase; color: var(--two); }
+.verdict { font-size: 15px; line-height: 1.5; }
+.verdict b.big { display: block; font-size: 34px; font-weight: 900; color: var(--hot); line-height: 1.1; margin-bottom: 4px; }
+.verdict.no b.big { color: var(--two); }
+canvas#chart, canvas#hist { width: 100%; height: 220px; display: block; margin-top: 12px; }
+canvas#hist { height: 150px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 6px; border-bottom: 1px solid var(--line); }
+th { color: var(--dim); font-weight: 600; }
+tr.hit td { color: var(--hot); font-weight: 700; }
+td.n { text-align: right; }
+.dimp { color: var(--dim); margin: 0; font-size: 13px; }
+.cite { background: var(--chip); padding: 12px; border-radius: 12px; line-height: 1.55; margin: 0; }
+.one { color: var(--two); font-size: 11px; margin-left: 6px; }
+@media (min-width: 900px) { .tabs { display: none; } .view { display: flex; } #vCodes { flex: .7; } }

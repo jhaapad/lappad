@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11100d">
+<meta name="description" content="Paste a draft and see where it claims more than it can show, where a fact needs a source, where it says cause when the design shows a link, and where it hedges so much it says nothing.">
+<title>Hedge · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311100d'/%3E%3Crect x='10' y='16' width='44' height='6' rx='3' fill='%23fff' opacity='.45'/%3E%3Crect x='10' y='28' width='20' height='8' rx='3' fill='%23ff6b6b'/%3E%3Crect x='33' y='29' width='21' height='6' rx='3' fill='%23fff' opacity='.45'/%3E%3Crect x='10' y='42' width='26' height='6' rx='3' fill='%23fff' opacity='.45'/%3E%3Crect x='39' y='40' width='15' height='8' rx='3' fill='%23ffd166'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Hedge</h1>
+  <button class="pill" id="btnKey">Key</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="tabs" id="tabs"><button data-v="in" aria-pressed="true">Draft</button><button data-v="out" aria-pressed="false">Marked</button><button data-v="sum" aria-pressed="false">Summary</button></div>
+  <div class="filters" id="filters"></div>
+  <div class="views">
+    <div class="view" id="vIn"><textarea id="src" spellcheck="false" placeholder="Paste a paragraph, an abstract or a whole chapter, or open a .docx. Nothing leaves this page."></textarea></div>
+    <div class="view" id="vOut"><div class="out" id="out"></div></div>
+    <div class="view" id="vSum"><div class="out" id="sum"></div></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sOver">0</b><small>overclaims</small></div><div><b id="sSrc">0</b><small>need a source</small></div><div><b id="sCause">0</b><small>cause words</small></div><div><b id="sHedge">0</b><small>piled hedges</small></div></div>
+  <div class="ctrls"><button class="go" id="btnRun">Check</button><button class="chip" id="btnOpen">Open file</button><button class="chip" id="btnCopy">Copy text</button><button class="chip" id="btnReport">Save report</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Hedge</h2>
+  <p>Reviewers circle the same things: claims stronger than the evidence, facts with no source, and causes that are really links. Hedge circles them first.</p>
+  <ul>
+    <li><b>Overclaims:</b> "proves", "clearly", "always", "it is well known", with gentler words to swap in.</li>
+    <li><b>Needs a source:</b> sentences with figures or "studies show" and no citation nearby.</li>
+    <li><b>Cause words:</b> "leads to", "drives", "the effect of", worth a second look if the design was a survey or a correlation.</li>
+    <li><b>Piled hedges:</b> "may possibly suggest" says less than you mean.</li>
+    <li><b>A heat strip</b> of how sure each paragraph sounds, so you can see where the tone swings.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample</button></div>
+  <small>Runs on your device. It reads words, not meaning, so treat every mark as a question, not a verdict.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/files/files.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="hedge.js?v=1"></script>
+</body>
+</html>
