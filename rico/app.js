@@ -724,8 +724,12 @@
       mb.setAttribute('aria-label', 'Mirror drawing');
       mb.onclick = () => setMirror(!state.mirror);
       p.appendChild(mb);
+      const all = document.createElement('button');
+      all.className = 'swatch all'; all.innerHTML = '<span>All instruments</span>';
+      all.setAttribute('aria-label', 'See all instruments'); all.onclick = openInstruments;
+      p.insertBefore(all, p.firstChild);
       const on = p.querySelector('.swatch.on');
-      if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (on) { const r = on.offsetLeft - p.offsetLeft, w = on.offsetWidth; if (r < p.scrollLeft || r + w > p.scrollLeft + p.clientWidth) p.scrollLeft = r - p.clientWidth / 2 + w / 2; }
     } else if (state.tool === 'drip') {
       const lab = document.createElement('span');
       lab.className = 'swatch'; lab.style.pointerEvents = 'none'; lab.textContent = 'Every';
@@ -745,6 +749,40 @@
     }
   }
   document.querySelectorAll('.tool').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+
+  // the instrument strip scrolls sideways: wheel, trackpad, mouse drag and arrow buttons all move it
+  const pal = $('palette'), palL = $('palL'), palR = $('palR');
+  function palArrows() {
+    const max = pal.scrollWidth - pal.clientWidth;
+    palL.hidden = !(max > 4 && pal.scrollLeft > 4);
+    palR.hidden = !(max > 4 && pal.scrollLeft < max - 4);
+  }
+  pal.addEventListener('scroll', palArrows, { passive: true });
+  addEventListener('resize', palArrows);
+  pal.addEventListener('wheel', e => {
+    if (pal.scrollWidth <= pal.clientWidth) return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    pal.scrollLeft += d * (e.deltaMode === 1 ? 32 : 1); e.preventDefault();
+  }, { passive: false });
+  const palBy = dir => pal.scrollBy({ left: dir * Math.max(160, pal.clientWidth * .7), behavior: 'smooth' });
+  palL.onclick = () => palBy(-1); palR.onclick = () => palBy(1);
+  let pdrag = null;
+  pal.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) pdrag = { x: e.clientX, s: pal.scrollLeft, moved: false }; });
+  addEventListener('pointermove', e => { if (!pdrag) return; const dx = e.clientX - pdrag.x; if (Math.abs(dx) > 5) pdrag.moved = true; if (pdrag.moved) pal.scrollLeft = pdrag.s - dx; });
+  let pdragEnd = 0;
+  addEventListener('pointerup', () => { if (pdrag && pdrag.moved) pdragEnd = performance.now(); pdrag = null; });
+  pal.addEventListener('click', ev => { if (performance.now() - pdragEnd < 80) { ev.stopPropagation(); ev.preventDefault(); } }, { capture: true });
+  new MutationObserver(() => requestAnimationFrame(palArrows)).observe(pal, { childList: true });
+  setTimeout(palArrows, 300);
+
+  const INST_GROUPS = [['Melodic', ['Marimba', 'Bell', 'Harp', 'Kalimba', 'Steel pan', 'Music box', 'Piano', 'Guitar', 'Vibes', 'Glass', 'Celesta', 'Koto', 'Sitar']], ['Long notes', ['Synth', 'Pad', 'Choir', 'Flute', 'Organ', 'Bass']], ['Drums', ['Woodblock', '808', 'Hand drum', 'Drum kit']]];
+  function openInstruments() {
+    const g = $('instGrid'); g.innerHTML = ''; const used = new Set();
+    const add = i => { const b = document.createElement('button'); b.className = state.inst === i ? 'on' : ''; b.innerHTML = `<i style="background:${INST_COLORS[i]}"></i><span>${R.INSTRUMENTS[i]}</span>`; b.onclick = () => { state.inst = i; if (state.tool !== 'draw') setTool('draw'); else buildPalette(); closeSheets(); if (sound.running) sound.tick(62 + world.settings.key, i); }; g.appendChild(b); used.add(i); };
+    INST_GROUPS.forEach(([name, list]) => { const h = document.createElement('h3'); h.textContent = name; g.appendChild(h); list.forEach(n => { const i = R.INSTRUMENTS.indexOf(n); if (i >= 0) add(i); }); });
+    const rest = R.INSTRUMENTS.map((_, i) => i).filter(i => !used.has(i)); if (rest.length) { const h = document.createElement('h3'); h.textContent = 'More'; g.appendChild(h); rest.forEach(add); }
+    openSheet('sheetInst');
+  }
 
   function setPaused(p) {
     state.paused = p;

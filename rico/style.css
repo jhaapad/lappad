@@ -68,6 +68,18 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
           mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 14px), transparent);
 }
 .palette::-webkit-scrollbar { display: none; }
+.palwrap { position: relative; display: flex; align-items: center; min-width: 0; flex: 0 1 auto; max-width: 660px; }
+.palwrap .palette { flex: 1 1 auto; max-width: none; }
+.palnav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 30px; height: 44px; border-radius: 12px; font-size: 22px; line-height: 1; color: var(--ink); background: rgba(20,22,34,.92); border: 1px solid var(--line); }
+.palnav { left: 2px; } .palnav.r { left: auto; right: 2px; }
+.palnav[hidden] { display: none; }
+.palnav:hover { background: rgba(60,64,90,.95); }
+.swatch.all { color: var(--hot); border: 1px dashed rgba(255,179,71,.45); }
+.instgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+.instgrid button { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); color: var(--ink); font-size: 14px; text-align: left; }
+.instgrid button.on { border-color: var(--hot); background: rgba(255,179,71,.12); }
+.instgrid button i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.instgrid h3 { grid-column: 1 / -1; margin: 10px 0 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
 .swatch { flex: none; white-space: nowrap; }
 .swatch.mirror { border: 1px dashed rgba(255,255,255,.18); }
 .swatch.mirror.on { border-style: solid; border-color: var(--mint); color: var(--mint); }
@@ -85,7 +97,8 @@ body.paused .icon.play { background: rgba(255, 179, 71, 0.25); border-color: rgb
 /* phones: stack the palette above the tools */
 @media (max-width: 720px) {
   .dock { flex-wrap: wrap; justify-content: center; width: calc(100vw - 16px); gap: 6px; padding: 6px; }
-  .palette { order: -1; width: 100%; max-width: none; justify-content: flex-start; border: 0; border-bottom: 1px solid var(--line); padding: 0 4px 6px; }
+  .palwrap { order: -1; width: 100%; max-width: none; }
+  .palette { width: 100%; max-width: none; justify-content: flex-start; border: 0; border-bottom: 1px solid var(--line); padding: 0 4px 6px; }
   .swatch { justify-content: center; padding: 0 8px; }
   .tool { min-width: 48px; }
   .icon { width: 42px; height: 42px; }
