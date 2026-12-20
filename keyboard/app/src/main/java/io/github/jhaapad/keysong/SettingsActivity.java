@@ -7,6 +7,9 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.media.AudioManager;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.Gravity;
@@ -27,6 +30,7 @@ public final class SettingsActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Synth.init(this);
         sp = getSharedPreferences(Prefs.FILE, MODE_PRIVATE); dp = getResources().getDisplayMetrics().density;
         ScrollView sv = new ScrollView(this); sv.setBackgroundColor(0xff0c0d12); sv.setFitsSystemWindows(true);
         box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL); int p = (int) (20 * dp); box.setPadding(p, p, p, p * 2);
@@ -44,6 +48,9 @@ public final class SettingsActivity extends Activity {
         EditText try1 = new EditText(this); try1.setHint("3. Try it here"); try1.setTextColor(Color.WHITE); try1.setHintTextColor(0xff6c7183); box.addView(try1);
 
         head("Sound");
+        soundStatus = text("", 14, 0xffb7bccb);
+        box.addView(button("Test the sound", v -> testSound()));
+        box.addView(soundStatus);
         choice("Instrument", Synth.STYLE_NAMES, Prefs.STYLE, 0);
         choice("Mood", Composer.SCALE_NAMES, Prefs.SCALE, 0);
         choice("Key", Composer.KEYS, Prefs.KEY, 0);
@@ -60,7 +67,26 @@ public final class SettingsActivity extends Activity {
         head("On the keyboard");
         box.addView(text("Play: hear the whole message as a song before you send it.\nSend as song: adds a link to the message. Whoever opens it hears your words as music on lappad.\nThe style button cycles instruments. Mute keeps the tune quiet.\n\nConsonants step up or down from the note before. Vowels land on the chord. A full stop comes home, a question mark hangs in the air, and an exclamation mark hits a chord.", 14, 0xffb7bccb));
     }
-    @Override protected void onResume() { super.onResume(); refresh(); }
+    @Override protected void onResume() { super.onResume(); refresh(); synth.open(); }
+    @Override protected void onPause() { synth.close(); super.onPause(); }
+    TextView soundStatus; final Handler hd = new Handler(Looper.getMainLooper());
+
+    /** Plays a short run of notes and says plainly whether the phone let them out. */
+    void testSound() {
+        synth.volume = sp.getInt(Prefs.VOLUME, 70) / 100f; synth.error = null;
+        Composer cm = new Composer(sp.getInt(Prefs.SCALE, 0), sp.getInt(Prefs.KEY, 0)); int st = sp.getInt(Prefs.STYLE, 0);
+        for (int k = 0; k < 5; k++) { final int d = cm.n + k * 2; hd.postDelayed(() -> synth.play(st, cm.midi(d) + 12, .3, .8), k * 180L); }
+        soundStatus.setText("Playing five notes...");
+        hd.postDelayed(() -> {
+            AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+            int vol = am.getStreamVolume(AudioManager.STREAM_MUSIC), max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+            String s;
+            if (synth.error != null) s = "The phone did not let the sound out: " + synth.error + ". Share this line so it can be fixed.";
+            else if (vol == 0) s = "The notes played, but your media volume is at zero. Press volume up while a note plays.";
+            else s = "Sound is working. Notes play on your media volume, now at " + Math.round(100f * vol / Math.max(1, max)) + "%. If you heard nothing, raise the media volume.";
+            soundStatus.setText(s);
+        }, 1200);
+    }
     @Override protected void onDestroy() { synth.release(); super.onDestroy(); }
 
     void refresh() {
