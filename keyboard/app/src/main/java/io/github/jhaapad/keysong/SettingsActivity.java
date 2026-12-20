@@ -1,0 +1,104 @@
+package io.github.jhaapad.keysong;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.provider.Settings;
+import android.view.Gravity;
+import android.view.View;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.SeekBar;
+import android.widget.TextView;
+
+/** Setup and settings, built in code so the app needs no libraries. */
+public final class SettingsActivity extends Activity {
+    SharedPreferences sp; LinearLayout box; float dp; TextView status; final Synth synth = new Synth();
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        sp = getSharedPreferences(Prefs.FILE, MODE_PRIVATE); dp = getResources().getDisplayMetrics().density;
+        ScrollView sv = new ScrollView(this); sv.setBackgroundColor(0xff0c0d12); sv.setFitsSystemWindows(true);
+        box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL); int p = (int) (20 * dp); box.setPadding(p, p, p, p * 2);
+        sv.addView(box); setContentView(sv);
+
+        TextView title = text("Keysong", 30, Color.WHITE); title.setTypeface(Typeface.DEFAULT_BOLD); box.addView(title);
+        box.addView(text("A phone keyboard where every key plays a note. Your words turn into a tune as you type, by the same rules as Keysong on lappad.", 15, 0xffb7bccb));
+
+        head("Set it up");
+        status = text("", 14, 0xffffb35c); box.addView(status);
+        box.addView(button("1. Turn on Keysong", v -> startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))));
+        box.addView(text("Android warns that any keyboard can read what you type. Keysong has no internet permission, so nothing can leave your phone, it keeps nothing you type, and it stays silent in password fields.", 13, 0xff8d93a5));
+        box.addView(button("2. Switch to Keysong", v -> { InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE); if (im != null) im.showInputMethodPicker(); }));
+        box.addView(text("Later, the globe key on Keysong switches back to your usual keyboard.", 13, 0xff8d93a5));
+        EditText try1 = new EditText(this); try1.setHint("3. Try it here"); try1.setTextColor(Color.WHITE); try1.setHintTextColor(0xff6c7183); box.addView(try1);
+
+        head("Sound");
+        choice("Instrument", Synth.STYLE_NAMES, Prefs.STYLE, 0);
+        choice("Mood", Composer.SCALE_NAMES, Prefs.SCALE, 0);
+        choice("Key", Composer.KEYS, Prefs.KEY, 0);
+        slider("Volume", Prefs.VOLUME, 70, 5, 100, "%");
+        slider("Song speed (for Play)", Prefs.BPM, 108, 60, 180, " beats a minute");
+        check("Drums and bass when you press Play", Prefs.BAND, true);
+        check("Mute notes (keep typing silently)", Prefs.MUTED, false);
+
+        head("Keyboard");
+        check("Vibrate on each key", Prefs.HAPTICS, true);
+        check("Dark keys", Prefs.DARK, true);
+        slider("Key height", Prefs.HEIGHT, 100, 80, 130, "%");
+
+        head("On the keyboard");
+        box.addView(text("Play: hear the whole message as a song before you send it.\nSend as song: adds a link to the message. Whoever opens it hears your words as music on lappad.\nThe style button cycles instruments. Mute keeps the tune quiet.\n\nConsonants step up or down from the note before. Vowels land on the chord. A full stop comes home, a question mark hangs in the air, and an exclamation mark hits a chord.", 14, 0xffb7bccb));
+    }
+    @Override protected void onResume() { super.onResume(); refresh(); }
+    @Override protected void onDestroy() { synth.release(); super.onDestroy(); }
+
+    void refresh() {
+        InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE); boolean on = false;
+        if (im != null) for (InputMethodInfo i : im.getEnabledInputMethodList()) if (i.getPackageName().equals(getPackageName())) on = true;
+        String cur = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
+        boolean active = cur != null && cur.startsWith(getPackageName());
+        status.setText(active ? "Keysong is your keyboard now." : on ? "Keysong is turned on. Now switch to it." : "Keysong is not turned on yet.");
+    }
+
+    TextView text(String s, int sp, int c) { TextView t = new TextView(this); t.setText(s); t.setTextSize(sp); t.setTextColor(c); t.setPadding(0, (int) (6 * dp), 0, (int) (6 * dp)); t.setLineSpacing(0, 1.15f); return t; }
+    void head(String s) { TextView t = text(s.toUpperCase(), 12, 0xffffb35c); t.setTypeface(Typeface.DEFAULT_BOLD); t.setLetterSpacing(.12f); t.setPadding(0, (int) (26 * dp), 0, (int) (4 * dp)); box.addView(t); }
+    Button button(String s, View.OnClickListener l) { Button b = new Button(this); b.setText(s); b.setAllCaps(false); b.setTextColor(0xff101218); GradientDrawable g = new GradientDrawable(); g.setColor(0xffffb35c); g.setCornerRadius(24 * dp); b.setBackground(g); LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, (int) (48 * dp)); lp.topMargin = (int) (8 * dp); b.setLayoutParams(lp); b.setOnClickListener(l); return b; }
+    void check(String s, String key, boolean def) { CheckBox c = new CheckBox(this); c.setText(s); c.setTextColor(Color.WHITE); c.setChecked(sp.getBoolean(key, def)); c.setOnCheckedChangeListener((v, on) -> sp.edit().putBoolean(key, on).apply()); box.addView(c); }
+    void slider(String s, String key, int def, int min, int max, String unit) {
+        TextView t = text(s + ": " + sp.getInt(key, def) + unit, 14, Color.WHITE); box.addView(t);
+        SeekBar sb = new SeekBar(this); sb.setMax(max - min); sb.setProgress(sp.getInt(key, def) - min);
+        sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar b, int v, boolean u) { sp.edit().putInt(key, v + min).apply(); t.setText(s + ": " + (v + min) + unit); }
+            public void onStartTrackingTouch(SeekBar b) { } public void onStopTrackingTouch(SeekBar b) { }
+        }); box.addView(sb);
+    }
+    void choice(String s, String[] names, String key, int def) {
+        box.addView(text(s, 14, 0xff8d93a5));
+        LinearLayout wrap = new LinearLayout(this); wrap.setOrientation(LinearLayout.VERTICAL); box.addView(wrap);
+        LinearLayout row = null;
+        for (int i = 0; i < names.length; i++) {
+            if (i % 3 == 0) { row = new LinearLayout(this); wrap.addView(row); }
+            final int idx = i; TextView c = text(names[i], 14, Color.WHITE); c.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, (int) (40 * dp), 1); lp.setMargins((int) (3 * dp), (int) (3 * dp), (int) (3 * dp), (int) (3 * dp)); c.setLayoutParams(lp);
+            c.setOnClickListener(v -> { sp.edit().putInt(key, idx).apply(); paint(wrap, idx); synth.volume = sp.getInt(Prefs.VOLUME, 70) / 100f; Composer cm = new Composer(sp.getInt(Prefs.SCALE, 0), sp.getInt(Prefs.KEY, 0)); int st = sp.getInt(Prefs.STYLE, 0); for (int k = 0; k < 3; k++) synth.play(st, cm.midi(cm.n + 2 * k) + 12, .25, .7); });
+            row.addView(c);
+        }
+        while (row.getChildCount() < 3) { View sp0 = new View(this); sp0.setLayoutParams(new LinearLayout.LayoutParams(0, 1, 1)); row.addView(sp0); }
+        paint(wrap, sp.getInt(key, def));
+    }
+    void paint(LinearLayout wrap, int sel) {
+        int i = 0;
+        for (int r = 0; r < wrap.getChildCount(); r++) { LinearLayout row = (LinearLayout) wrap.getChildAt(r); for (int k = 0; k < row.getChildCount(); k++) { View v = row.getChildAt(k); if (!(v instanceof TextView)) continue; GradientDrawable g = new GradientDrawable(); g.setCornerRadius(20 * dp); g.setColor(i == sel ? 0xffffb35c : 0xff1f2230); v.setBackground(g); ((TextView) v).setTextColor(i == sel ? 0xff101218 : Color.WHITE); i++; } }
+    }
+}
