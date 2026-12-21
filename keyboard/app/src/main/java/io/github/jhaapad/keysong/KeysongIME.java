@@ -35,7 +35,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     KeyboardView kv; final Synth synth = new Synth(); SharedPreferences sp; boolean quiet, noSuggest, noAutocorrect; AudioManager am;
     final Handler h = new Handler(Looper.getMainLooper()); int checks;
     // word lists load once, in the background
-    static final Lexicon lex = new Lexicon(); static final Glide glide = new Glide(); static volatile boolean lexReady; static boolean lexLoading;
+    static final Lexicon lex = new Lexicon(); static final Glide glide = new Glide(), glideHi = new Glide(); static volatile boolean lexReady; static boolean lexLoading;
     final ExecutorService worker = Executors.newSingleThreadExecutor(); volatile int sugSeq;
     // Hindi: the English letters typed for the word in progress, shown as Devanagari while you type
     final StringBuilder roman = new StringBuilder(); List<String> hiCands = Collections.emptyList(); String romanTail = "";
@@ -49,14 +49,14 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     void loadWords() {
         synchronized (KeysongIME.class) { if (lexReady || lexLoading) return; lexLoading = true; }
         new Thread(() -> {
-            try { lex.loadEnglish(getAssets().open("en.tsv")); lex.loadHindi(getAssets().open("hi.tsv")); glide.setWords(lex.enByFreq); lexReady = true; }
+            try { lex.loadEnglish(getAssets().open("en.tsv")); lex.loadHindi(getAssets().open("hi.tsv")); glide.setWords(lex.enByFreq); glideHi.setWords(lex.hiRomanByFreq, 40000); lexReady = true; }
             catch (Throwable ignored) { }
             finally { lexLoading = false; }
         }, "keysong-words").start();
     }
     @Override public void onDestroy() { synth.release(); worker.shutdownNow(); super.onDestroy(); }
 
-    @Override public View onCreateInputView() { kv = new KeyboardView(this, this); kv.glide = glide; applyPrefs(); return kv; }
+    @Override public View onCreateInputView() { kv = new KeyboardView(this, this); kv.glide = glide; kv.glideHi = glideHi; applyPrefs(); return kv; }
 
     void applyPrefs() {
         if (kv == null) return;
@@ -322,8 +322,12 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     @Override public void onGlideStart() {
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
-        ic.deleteSurroundingText(1, 0); // the letter that went in when the finger landed
-        glidePre = before(400);
+        if (hindi() && roman.length() > 0) {
+            // the letter that went in when the finger landed is in the Hindi word in progress
+            roman.setLength(roman.length() - 1); if (romanTail.length() > 0) romanTail = romanTail.substring(0, romanTail.length() - 1);
+            if (roman.length() > 0) commitRoman(true); else { ic.setComposingText("", 1); ic.finishComposingText(); resetWord(); }
+        } else ic.deleteSurroundingText(1, 0); // the letter that went in when the finger landed
+        glidePre = tuneContext();
     }
     @Override public void onGlideKey(char c) {
         if (!notes() || !sp.getBoolean(Prefs.GLIDE_NOTES, true)) return;
@@ -333,15 +337,18 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     @Override public void onGlideEnd(float[] xs, float[] ys, int n, boolean caps) {
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
-        List<String> m = lexReady ? glide.match(xs, ys, n, 4) : Collections.<String>emptyList();
+        boolean hi = hindi();
+        List<String> m = lexReady ? (hi ? glideHi.match(xs, ys, n, 8) : glide.match(xs, ys, n, 4)) : Collections.<String>emptyList();
         if (m.isEmpty()) { if (!lexReady) toast("Word list still loading"); return; }
         List<String> out = new ArrayList<>();
-        for (String w : m) { String t = Lexicon.caseLike(caps ? "X" : "x", w); if (caps && !t.isEmpty()) t = Character.toUpperCase(t.charAt(0)) + t.substring(1); out.add(t); }
+        if (hi) { for (String r : m) { String d = lex.hiRomanToDev.get(r); if (d != null && !out.contains(d)) out.add(d); if (out.size() >= 3) break; } tailAdd(m.get(0) + " "); }
+        else for (String w : m) { String t = Lexicon.caseLike(caps ? "X" : "x", w); if (caps && !t.isEmpty()) t = Character.toUpperCase(t.charAt(0)) + t.substring(1); out.add(t); }
+        if (out.isEmpty()) return;
         String b = before(1); String pre = (!b.isEmpty() && !Character.isWhitespace(b.charAt(0)) && "([{\"'".indexOf(b.charAt(0)) < 0) ? " " : "";
         String t = pre + out.get(0) + " "; ic.commitText(t, 1); lastAutoLen = out.get(0).length() + 1;
         glideAlts = out; barWords = out; kv.setSuggestions(out, 0); autoSpace = true;
         if (pre.length() > 0) lastAutoLen = out.get(0).length() + 1; // only the word and its space are swapped later
-        chord(before(400));
+        chord(tuneContext());
         autoShift();
     }
 

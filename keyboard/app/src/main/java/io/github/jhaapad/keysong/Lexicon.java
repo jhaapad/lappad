@@ -135,12 +135,18 @@ public final class Lexicon {
     final Map<String, List<Hw>> hiByLooser = new HashMap<>();
     int hiCount;
 
+    /** English-letter spellings of the Hindi words, most common first, and the word each stands for. */
+    public String[] hiRomanByFreq = new String[0]; public final Map<String, String> hiRomanToDev = new HashMap<>();
     public void loadHindi(InputStream in) throws IOException {
+        List<String> roman = new ArrayList<>();
         for (String[] r : read(in)) {
+            List<String> sp = roman.size() < 40000 ? Translit.spellingsOf(r[0]) : Collections.singletonList(Translit.typicalOf(r[0]));
+            for (String typ : sp) if (typ.length() >= 1 && typ.matches("[a-z]+") && !hiRomanToDev.containsKey(typ)) { hiRomanToDev.put(typ, r[0]); roman.add(typ); }
             Hw h = new Hw(r[0], Integer.parseInt(r[1]));
             hiByLooser.computeIfAbsent(Translit.looser(h.loose), k -> new ArrayList<>()).add(h);
             hiCount++;
         }
+        hiRomanByFreq = roman.toArray(new String[0]);
     }
     /** Devanagari words for what was typed in English letters, best first, with the by-sound spelling among them. */
     public List<String> hindi(String typed, int n) {

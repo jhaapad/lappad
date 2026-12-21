@@ -81,6 +81,48 @@ public final class Translit {
         }
         return b.toString().replace("ii", "i").replace("uu", "u");
     }
+    /** How most people would spell a Devanagari word in English letters: a dropped where Hindi drops it, long vowels short. */
+    public static String typicalOf(String dev) {
+        // split into units of consonant and vowel; vowel "a" is the inherent one, "" means no vowel
+        List<String[]> u = new ArrayList<>();
+        int n = dev.length();
+        for (int i = 0; i < n; i++) {
+            char c = dev.charAt(i); String base = consRoman(c);
+            if (base != null) {
+                int j = i + 1;
+                if (j < n && dev.charAt(j) == '\u093C') { j++; if (c == 'ड') base = "d"; else if (c == 'ढ') base = "dh"; else if (c == 'फ') base = "f"; else if (c == 'ज') base = "z"; }
+                String v = "a"; char nx = j < n ? dev.charAt(j) : 0;
+                if (nx == '\u094D') { v = ""; j++; } else { String vs = vowelSign(nx); if (vs != null) { v = vs; j++; } }
+                String nas = ""; if (j < n && (dev.charAt(j) == '\u0902' || dev.charAt(j) == '\u0901')) { nas = "n"; j++; }
+                u.add(new String[]{base, v, nas}); i = j - 1; continue;
+            }
+            String iv = indepVowel(c);
+            if (iv != null) { String nas = ""; if (i + 1 < n && (dev.charAt(i + 1) == '\u0902' || dev.charAt(i + 1) == '\u0901')) { nas = "n"; i++; } u.add(new String[]{"", iv, nas}); continue; }
+        }
+        if (u.isEmpty()) return "";
+        // the last consonant's inherent a is silent
+        String[] last = u.get(u.size() - 1); if (!last[0].isEmpty() && last[1].equals("a") && last[2].isEmpty() && u.size() > 1) last[1] = "";
+        // and an inherent a between a vowel and a consonant with a vowel, from the right (vowel C _ C vowel)
+        for (int i = u.size() - 2; i >= 1; i--) {
+            String[] p = u.get(i - 1), x = u.get(i), q = u.get(i + 1);
+            if (!x[0].isEmpty() && x[1].equals("a") && x[2].isEmpty() && !p[1].isEmpty() && !q[0].isEmpty() && !q[1].isEmpty()) x[1] = "";
+        }
+        StringBuilder b = new StringBuilder(); for (String[] x : u) b.append(x[0]).append(x[1]).append(x[2]);
+        return b.toString().replace("aa", "a").replace("ii", "i").replace("uu", "u").replace("chh", "ch").replace("w", "v");
+    }
+    /** Other common ways to write the same word in English letters. */
+    public static List<String> spellingsOf(String dev) {
+        String t = typicalOf(dev); List<String> out = new ArrayList<>(); out.add(t);
+        String strict = strictOf(dev);
+        // long vowels written long: "yaar", "theek", "khoob"
+        String lng = t; String sv = strict.replace("chh", "ch");
+        if (sv.contains("aa")) lng = lng.replaceFirst("a(?=[^a]*$)", "aa");
+        String ee = dev.contains("\u0940") || dev.contains("\u0908") ? t.replaceFirst("i(?=[^i]*$)", "ee") : null;
+        String oo = dev.contains("\u0942") || dev.contains("\u090A") ? t.replaceFirst("u(?=[^u]*$)", "oo") : null;
+        for (String v : new String[]{ lng, ee, oo, t.replace("chch", "cch"), t.replace("chch", "ch"), t.endsWith("n") && t.length() > 2 ? t.substring(0, t.length() - 1) : null, t.replace("ai", "e"), t.replace("v", "w") })
+            if (v != null && !out.contains(v) && v.matches("[a-z]+")) out.add(v);
+        return out;
+    }
     static boolean isMark(char c) { return c == '\u0902' || c == '\u0901' || c == '\u0903'; }
     static String consRoman(char c) {
         switch (c) {

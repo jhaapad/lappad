@@ -12,9 +12,10 @@ public final class Glide {
     public void setKey(char c, float x, float y) { if (c >= 'a' && c <= 'z') { kx[c - 'a'] = x; ky[c - 'a'] = y; } }
     public void setKeyWidth(float w) { keyW = w; ready = true; }
     /** Words most common first. */
-    public void setWords(String[] byFreq) {
+    public void setWords(String[] byFreq) { setWords(byFreq, 25000); }
+    public void setWords(String[] byFreq, int max) {
         List<String> ok = new ArrayList<>();
-        for (String w : byFreq) { if (w.length() < 2 && !w.equals("a") && !w.equals("i")) continue; if (w.matches("[a-z]+")) ok.add(w); if (ok.size() >= 25000) break; }
+        for (String w : byFreq) { if (w.length() < 2 && !w.equals("a") && !w.equals("i")) continue; if (w.matches("[a-z]+")) ok.add(w); if (ok.size() >= max) break; }
         words = ok.toArray(new String[0]); logf = new double[words.length];
         for (int i = 0; i < words.length; i++) logf[i] = Math.log(words.length + 1.0) - Math.log(i + 1.0); // rank-based prior
     }

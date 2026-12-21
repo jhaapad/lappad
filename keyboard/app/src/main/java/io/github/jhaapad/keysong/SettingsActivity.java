@@ -61,7 +61,7 @@ public final class SettingsActivity extends Activity {
 
         head("Typing");
         check("Word suggestions above the keys", Prefs.SUGG, true);
-        check("Glide typing: slide across the letters to write a word", Prefs.GLIDE, true);
+        check("Glide typing: slide across the letters to write a word, in English or in Hindi", Prefs.GLIDE, true);
         check("Notes while gliding", Prefs.GLIDE_NOTES, true);
         check("Fix typos when you press space", Prefs.AUTOCORR, false);
         check("Show a bubble over the key you press", Prefs.POPUP, true);

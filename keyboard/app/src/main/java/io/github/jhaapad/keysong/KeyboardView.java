@@ -42,7 +42,7 @@ public final class KeyboardView extends View {
     float keyH, barH, insetB, insetL, insetR, layoutW = -1; final SparseArray<Key> down = new SparseArray<>();
     final int[] recentM = new int[48]; final char[] recentK = new char[48]; int recentN = 0; long flashAt = 0;
     public boolean haptics = true, popups = true, glideOn = true; public int heightPct = 100; public boolean dark = true;
-    public Glide glide;
+    public Glide glide, glideHi;
 
     public KeyboardView(Context c, Listener l) {
         super(c); ls = l; dp = c.getResources().getDisplayMetrics().density;
@@ -143,8 +143,9 @@ public final class KeyboardView extends View {
         }
         // tell glide where the letters are, once per size
         if (glide != null && page == 0 && layoutW != getWidth()) {
-            for (List<Key> row : rows) for (Key k : row) if (k.code >= 'a' && k.code <= 'z') glide.setKey((char) k.code, k.r.centerX(), k.r.centerY());
-            glide.setKeyWidth(rows.get(0).get(0).r.width() + 2 * gx);
+            for (Glide gl : new Glide[]{glide, glideHi}) { if (gl == null) continue;
+                for (List<Key> row : rows) for (Key k : row) if (k.code >= 'a' && k.code <= 'z') gl.setKey((char) k.code, k.r.centerX(), k.r.centerY());
+                gl.setKeyWidth(rows.get(0).get(0).r.width() + 2 * gx); }
             layoutW = getWidth();
         }
     }
@@ -328,7 +329,7 @@ public final class KeyboardView extends View {
     // ---------- glide ----------
     boolean gliding, glideCaps; int glideId = -1; float gsx, gsy; Key glideStartKey; char glideLast;
     float[] gx = new float[600], gy = new float[600]; int gn;
-    boolean canGlide(Key k) { return glideOn && glide != null && !hindi && page == 0 && !quiet && k.code >= 'a' && k.code <= 'z' && down.size() == 1; }
+    boolean canGlide(Key k) { return glideOn && glide != null && page == 0 && !quiet && k.code >= 'a' && k.code <= 'z' && down.size() == 1; }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
         int a = e.getActionMasked(), idx = e.getActionIndex(), id = e.getPointerId(idx);

@@ -8,7 +8,7 @@ as it does on the web page.
 - Sound goes out on the media volume, so silent or vibrate mode does not mute it. Settings has a Test the sound button.
 - **Hindi:** tap हि and type how a word sounds in English letters ("kya haal hai"). It shows Devanagari as you type and offers words from a Hindi list; space takes the best one.
 - **Word suggestions** from an English word list, with typo fixes and "dont" to "don't". Fixing on space is off unless you turn it on.
-- **Glide typing:** slide across the letters to write an English word. The word plays as a tune, and the other likely words wait on the bar.
+- **Glide typing:** slide across the letters to write a word. In English it finds English words; in Hindi, slide the word's sound in English letters ("kya", "accha") and it writes क्या, अच्छा. The word plays as a tune, and the other likely words wait on the bar.
 - A bubble shows the key under your finger, and holding delete keeps deleting, then goes word by word.
 - **Play** on the keyboard plays the whole message as a song before you send it.
 - **Send as song** adds a link that plays your message as music on lappad.
