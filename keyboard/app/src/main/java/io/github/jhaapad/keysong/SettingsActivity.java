@@ -59,12 +59,22 @@ public final class SettingsActivity extends Activity {
         check("Drums and bass when you press Play", Prefs.BAND, true);
         check("Mute notes (keep typing silently)", Prefs.MUTED, false);
 
+        head("Typing");
+        check("Word suggestions above the keys", Prefs.SUGG, true);
+        check("Glide typing: slide across the letters to write a word", Prefs.GLIDE, true);
+        check("Notes while gliding", Prefs.GLIDE_NOTES, true);
+        check("Fix typos when you press space", Prefs.AUTOCORR, false);
+        check("Show a bubble over the key you press", Prefs.POPUP, true);
+        check("In Hindi, the full stop key types \u0964", Prefs.DANDA, true);
+        box.addView(text("Hindi: tap \u0939\u093f on the keyboard, then type how the word sounds in English letters, like \"kya haal hai\". The bar shows Devanagari words to pick, and space takes the one in the middle. Tap EN to go back.\n\nHold delete to keep deleting; after a moment it takes a word at a time.", 13, 0xff8d93a5));
+
         head("Keyboard");
         check("Vibrate on each key", Prefs.HAPTICS, true);
         check("Dark keys", Prefs.DARK, true);
         slider("Key height", Prefs.HEIGHT, 100, 80, 130, "%");
 
         head("On the keyboard");
+        box.addView(text("Word lists: English and Hindi word frequencies from the FrequencyWords project by Hermit Dave, built from OpenSubtitles, shared under CC BY-SA 4.0.", 12, 0xff6c7183));
         box.addView(text("Play: hear the whole message as a song before you send it.\nSend as song: adds a link to the message. Whoever opens it hears your words as music on lappad.\nThe style button cycles instruments. Mute keeps the tune quiet.\n\nConsonants step up or down from the note before. Vowels land on the chord. A full stop comes home, a question mark hangs in the air, and an exclamation mark hits a chord.", 14, 0xffb7bccb));
     }
     @Override protected void onResume() { super.onResume(); refresh(); synth.open(); }

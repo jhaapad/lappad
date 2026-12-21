@@ -5,9 +5,9 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.inputmethodservice.InputMethodService;
 import android.media.AudioManager;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.Build;
 import android.text.InputType;
 import android.util.Base64;
 import android.view.KeyEvent;
@@ -22,25 +22,52 @@ import android.widget.Toast;
 import org.json.JSONObject;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-/** The keyboard service. It reads only the text before the cursor in the box you are typing in,
- *  to know which note comes next, and keeps none of it. It has no internet permission. */
+/** The keyboard service. It reads only the text near the cursor in the box you are typing in, to know which
+ *  note comes next and which word you are typing, and keeps none of it. It has no internet permission. */
 public final class KeysongIME extends InputMethodService implements KeyboardView.Listener {
     static final String SONG_URL = "https://jhaapad.github.io/lappad/keysong/#k=";
-    KeyboardView kv; final Synth synth = new Synth(); SharedPreferences sp; boolean quiet; AudioManager am; final Handler h = new Handler(Looper.getMainLooper()); int checks;
+    KeyboardView kv; final Synth synth = new Synth(); SharedPreferences sp; boolean quiet, noSuggest, noAutocorrect; AudioManager am;
+    final Handler h = new Handler(Looper.getMainLooper()); int checks;
+    // word lists load once, in the background
+    static final Lexicon lex = new Lexicon(); static final Glide glide = new Glide(); static volatile boolean lexReady; static boolean lexLoading;
+    final ExecutorService worker = Executors.newSingleThreadExecutor(); volatile int sugSeq;
+    // Hindi: the English letters typed for the word in progress, shown as Devanagari while you type
+    final StringBuilder roman = new StringBuilder(); List<String> hiCands = Collections.emptyList(); String romanTail = "";
+    // what the bar's words would replace
+    String engWord = ""; List<String> barWords = Collections.emptyList(); int lastAutoLen = 0; List<String> glideAlts = null; boolean autoSpace;
 
-    @Override public void onCreate() { super.onCreate(); Synth.init(this); sp = getSharedPreferences(Prefs.FILE, MODE_PRIVATE); am = (AudioManager) getSystemService(Context.AUDIO_SERVICE); }
-    @Override public void onDestroy() { synth.release(); super.onDestroy(); }
+    @Override public void onCreate() {
+        super.onCreate(); Synth.init(this); sp = getSharedPreferences(Prefs.FILE, MODE_PRIVATE); am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+        loadWords();
+    }
+    void loadWords() {
+        synchronized (KeysongIME.class) { if (lexReady || lexLoading) return; lexLoading = true; }
+        new Thread(() -> {
+            try { lex.loadEnglish(getAssets().open("en.tsv")); lex.loadHindi(getAssets().open("hi.tsv")); glide.setWords(lex.enByFreq); lexReady = true; }
+            catch (Throwable ignored) { }
+            finally { lexLoading = false; }
+        }, "keysong-words").start();
+    }
+    @Override public void onDestroy() { synth.release(); worker.shutdownNow(); super.onDestroy(); }
 
-    @Override public View onCreateInputView() { kv = new KeyboardView(this, this); applyPrefs(); return kv; }
+    @Override public View onCreateInputView() { kv = new KeyboardView(this, this); kv.glide = glide; applyPrefs(); return kv; }
 
     void applyPrefs() {
         if (kv == null) return;
         kv.haptics = sp.getBoolean(Prefs.HAPTICS, true); kv.heightPct = sp.getInt(Prefs.HEIGHT, 100); kv.dark = sp.getBoolean(Prefs.DARK, true);
-        kv.setMuted(sp.getBoolean(Prefs.MUTED, false)); kv.setStyleName(Synth.STYLE_NAMES[style()]);
+        kv.popups = sp.getBoolean(Prefs.POPUP, true); kv.glideOn = sp.getBoolean(Prefs.GLIDE, true);
+        kv.setMuted(sp.getBoolean(Prefs.MUTED, false)); kv.setStyleName(Synth.STYLE_NAMES[style()]); kv.setHindi(hindi());
         synth.volume = sp.getInt(Prefs.VOLUME, 70) / 100f; kv.requestLayout(); kv.invalidate();
     }
     int style() { return Math.max(0, Math.min(5, sp.getInt(Prefs.STYLE, 0))); }
+    boolean hindi() { return sp.getBoolean(Prefs.HINDI, false); }
+    boolean notes() { return !quiet && !sp.getBoolean(Prefs.MUTED, false); }
 
     @Override public void onStartInputView(EditorInfo ei, boolean restarting) {
         super.onStartInputView(ei, restarting);
@@ -48,18 +75,34 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         int cls = ei.inputType & InputType.TYPE_MASK_CLASS, var = ei.inputType & InputType.TYPE_MASK_VARIATION;
         quiet = (cls == InputType.TYPE_CLASS_TEXT && (var == InputType.TYPE_TEXT_VARIATION_PASSWORD || var == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD || var == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD))
             || (cls == InputType.TYPE_CLASS_NUMBER && var == InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        boolean addr = cls == InputType.TYPE_CLASS_TEXT && (var == InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS || var == InputType.TYPE_TEXT_VARIATION_URI || var == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS);
+        noSuggest = quiet || addr || cls != InputType.TYPE_CLASS_TEXT || (ei.inputType & InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS) != 0 && !hindi();
+        noAutocorrect = noSuggest || (ei.inputType & InputType.TYPE_TEXT_FLAG_AUTO_CORRECT) == 0 && (ei.inputType & InputType.TYPE_TEXT_FLAG_AUTO_COMPLETE) == 0 && var != InputType.TYPE_TEXT_VARIATION_NORMAL;
         kv.setQuiet(quiet); kv.clearNotes();
-        kv.setPage(cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_PHONE ? 1 : 0);
+        kv.setPage(cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_PHONE || cls == InputType.TYPE_CLASS_DATETIME ? 1 : 0);
         boolean globe = true;
         if (Build.VERSION.SDK_INT >= 28) globe = shouldOfferSwitchingToNextInputMethod();
         kv.setShowGlobe(globe);
         setEnter(ei);
-        if (!quiet && !sp.getBoolean(Prefs.MUTED, false)) { synth.open(); synth.warm(style(), composer(), step()); }
+        resetWord(); autoSpace = false;
+        if (notes()) { synth.open(); synth.warm(style(), composer(), step()); }
         checkSound();
-        autoShift();
+        autoShift(); refreshSuggestions();
+        loadWords();
     }
-    @Override public void onFinishInputView(boolean finishing) { super.onFinishInputView(finishing); synth.stopSong(); synth.close(); if (kv != null) kv.setPlaying(false); }
+    @Override public void onFinishInputView(boolean finishing) { commitRoman(false); super.onFinishInputView(finishing); synth.stopSong(); synth.close(); if (kv != null) kv.setPlaying(false); }
     @Override public void onWindowHidden() { super.onWindowHidden(); synth.stopSong(); synth.close(); }
+
+    /** The cursor moved by itself (a tap in the text, or the app changed it): drop the word in progress. */
+    @Override public void onUpdateSelection(int oldSelStart, int oldSelEnd, int newSelStart, int newSelEnd, int candStart, int candEnd) {
+        super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candStart, candEnd);
+        if (roman.length() > 0 && (candEnd < 0 || newSelStart != candEnd || newSelEnd != candEnd)) {
+            InputConnection ic = getCurrentInputConnection(); if (ic != null) ic.finishComposingText(); resetWord();
+        }
+        // our own edits move the cursor too; only a move the person made clears the bar
+        if (roman.length() == 0 && System.currentTimeMillis() - ownEdit > 400) { glideAlts = null; autoSpace = false; refreshSuggestions(); }
+    }
+    long ownEdit;
 
     double step() { return 60.0 / sp.getInt(Prefs.BPM, 108) / 4; }
     void setEnter(EditorInfo ei) {
@@ -79,8 +122,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         if (hint == null && synth.error != null) hint = "No sound. Open settings";
         kv.setHint(sp.getBoolean(Prefs.MUTED, false) || quiet ? null : hint);
     }
-    /** Plays a note now, unless the notes are off. */
-    void note(double midi, double len, double vel) { if (quiet || sp.getBoolean(Prefs.MUTED, false)) return; synth.play(style(), midi, len, vel); if (++checks % 6 == 1) checkSound(); }
+    void note(double midi, double len, double vel) { if (!notes()) return; synth.play(style(), midi, len, vel); if (++checks % 6 == 1) checkSound(); }
     final Runnable poll = new Runnable() { public void run() {
         boolean on = synth.songPlaying(); if (kv != null) kv.setPlaying(on);
         if (on) h.postDelayed(this, 150); else checkSound();
@@ -89,6 +131,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     void autoShift() {
         InputConnection ic = getCurrentInputConnection(); EditorInfo ei = getCurrentInputEditorInfo();
         if (ic == null || ei == null || kv == null || kv.shift == 2 || kv.page != 0) return;
+        if (hindi()) { kv.setShift(0); return; }
         int caps = ei.inputType != InputType.TYPE_NULL ? ic.getCursorCapsMode(ei.inputType) : 0;
         kv.setShift(caps != 0 ? 1 : 0);
     }
@@ -103,46 +146,207 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     }
     Composer composer() { return new Composer(sp.getInt(Prefs.SCALE, 0), sp.getInt(Prefs.KEY, 0)); }
 
-    @Override public void onText(String s) {
-        InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
-        String ctx = before(400) + s; // only enough to know where the tune is; read before the text goes in
-        ic.commitText(s, 1);
-        if (!quiet && !sp.getBoolean(Prefs.MUTED, false)) {
-            Composer cm = composer(); Composer.Ev e = cm.lastNote(ctx); double step = step();
-            if (e != null) {
-                note(e.m + 12, e.dur * step, e.v); kv.addNote(e.m, e.kind);
-                if (e.stab) { Composer.Song sg = cm.compose(ctx); for (int m : sg.chords[Math.min(sg.chords.length - 1, e.t / 16)]) note(m + 12, e.dur * step, .4); }
-            } else {
-                // keys that make no melody note still make a sound: space and enter play the chord's root
-                Composer.Song sg = cm.compose(ctx); int[] ch = sg.chords[Math.min(sg.chords.length - 1, Math.max(0, sg.length - 1) / 16)];
-                if (s.equals("\n")) { for (int m : ch) note(m, 3 * step, .45); kv.addNote(ch[0], 's'); }
-                else if (s.equals(" ")) { note(ch[0], 2 * step, .42); kv.addNote(ch[0], 's'); }
-                else if (!s.trim().isEmpty()) { note(ch[2] + 12, step, .35); kv.addNote(ch[2], 'x'); }
-            }
+    // ---------- the tune ----------
+    /** Plays the note that this character makes after the text before it. */
+    void playFor(String ctx, String s) {
+        if (!notes() || kv == null) return;
+        Composer cm = composer(); Composer.Ev e = cm.lastNote(ctx + s); double step = step();
+        if (e != null) {
+            note(e.m + 12, e.dur * step, e.v); kv.addNote(e.m, e.kind);
+            if (e.stab) { Composer.Song sg = cm.compose(ctx + s); for (int m : sg.chords[Math.min(sg.chords.length - 1, e.t / 16)]) note(m + 12, e.dur * step, .4); }
+        } else {
+            // keys that make no melody note still make a sound: space and enter play the chord's root
+            Composer.Song sg = cm.compose(ctx + s); int[] ch = sg.chords[Math.min(sg.chords.length - 1, Math.max(0, sg.length - 1) / 16)];
+            if (s.equals("\n")) { for (int m : ch) note(m, 3 * step, .45); kv.addNote(ch[0], 's'); }
+            else if (s.equals(" ")) { note(ch[0], 2 * step, .42); kv.addNote(ch[0], 's'); }
+            else if (!s.trim().isEmpty()) { note(ch[2] + 12, step, .35); kv.addNote(ch[2], 'x'); }
         }
-        autoShift();
     }
-    @Override public void onDelete() {
+    /** The tune's context: the text itself in English, the letters you typed in Hindi. */
+    String tuneContext() { return hindi() ? romanTail : before(400); }
+    void tailAdd(String s) { romanTail = (romanTail + s); if (romanTail.length() > 400) romanTail = romanTail.substring(romanTail.length() - 400); }
+
+    // ---------- typing ----------
+    @Override public void onText(String s) {
+        ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
-        if (!quiet && !sp.getBoolean(Prefs.MUTED, false)) {
-            // deleting plays the note being taken away, softly and an octave down
-            Composer.Ev e = composer().lastNote(before(400)); if (e != null) { note(e.m, step(), .38); kv.addNote(e.m - 12, 'x'); }
+        String ctx = tuneContext(); // read before the text goes in
+        boolean letter = s.length() == 1 && Character.isLetter(s.charAt(0)) && s.charAt(0) < 128;
+        if (hindi() && !quiet) {
+            if (letter) {
+                roman.append(Character.toLowerCase(s.charAt(0))); tailAdd(s.toLowerCase());
+                showRoman(ic); playFor(ctx, s); glideAlts = null; autoSpace = false; return;
+            }
+            commitRoman(true);
+            String out = s.equals(".") && sp.getBoolean(Prefs.DANDA, true) ? "\u0964" : s;
+            if (autoSpace && ".,?!;:\u0964".contains(out)) { ic.deleteSurroundingText(1, 0); out = out + " "; }
+            else autoSpace = false;
+            ic.commitText(out, 1); tailAdd(s); playFor(ctx, s); refreshSuggestions(); return;
         }
+        // English
+        if (s.equals(" ") && !noAutocorrect && sp.getBoolean(Prefs.AUTOCORR, false) && lexReady && glideAlts == null) {
+            String w = currentWord(); String fix = w.isEmpty() ? null : lex.autocorrect(w);
+            if (fix != null) { ic.deleteSurroundingText(w.length(), 0); ic.commitText(fix, 1); }
+        }
+        if (autoSpace && s.length() == 1 && ".,?!;:".contains(s)) { ic.deleteSurroundingText(1, 0); ic.commitText(s + " ", 1); }
+        else { if (autoSpace && letter) { /* a letter after a picked word starts a new word after the space */ } ic.commitText(s, 1); autoSpace = false; }
+        glideAlts = null;
+        playFor(ctx, s);
+        autoShift(); refreshSuggestions();
+    }
+    /** Shows the Hindi word in progress in the text, underlined, and the choices in the bar. */
+    void showRoman(InputConnection ic) {
+        String r = roman.toString();
+        hiCands = lexReady ? lex.hindi(r, 4) : Collections.singletonList(Translit.toDev(r));
+        String best = hiCands.isEmpty() ? Translit.toDev(r) : hiCands.get(0);
+        ic.setComposingText(best, 1);
+        List<String> bar = new ArrayList<>();
+        bar.add(best);                                     // middle: what space picks
+        bar.add(r);                                        // left: keep the English letters
+        if (hiCands.size() > 1) bar.add(hiCands.get(1));   // right: the next best
+        barWords = bar; if (kv != null) kv.setSuggestions(bar, 0);
+    }
+    /** Puts the Hindi word in progress into the text for good. */
+    void commitRoman(boolean pick) {
+        if (roman.length() == 0) return;
+        InputConnection ic = getCurrentInputConnection();
+        if (ic != null) { if (pick) { String best = hiCands.isEmpty() ? Translit.toDev(roman.toString()) : hiCands.get(0); ic.commitText(best, 1); } else ic.finishComposingText(); }
+        resetWord();
+    }
+    void resetWord() { roman.setLength(0); hiCands = Collections.emptyList(); engWord = ""; barWords = Collections.emptyList(); if (kv != null) kv.setSuggestions(barWords, 0); }
+
+    String currentWord() {
+        String b = before(48); int i = b.length();
+        while (i > 0 && (Character.isLetter(b.charAt(i - 1)) || b.charAt(i - 1) == '\'')) i--;
+        return b.substring(i);
+    }
+    /** Works out English words for the bar off the main thread, so typing never waits on it. */
+    void refreshSuggestions() {
+        if (kv == null) return;
+        if (roman.length() > 0) return;
+        if (glideAlts != null) return;
+        if (noSuggest || hindi() || !sp.getBoolean(Prefs.SUGG, true) || !lexReady) { barWords = Collections.emptyList(); kv.setSuggestions(barWords, 0); return; }
+        final String w = currentWord(); engWord = w;
+        if (w.isEmpty()) { barWords = Collections.emptyList(); kv.setSuggestions(barWords, 0); return; }
+        final int seq = ++sugSeq;
+        worker.execute(() -> {
+            List<String> s = lex.english(w, 3);
+            h.post(() -> {
+                if (seq != sugSeq || kv == null || roman.length() > 0) return;
+                List<String> bar = new ArrayList<>(s);
+                // keep what was typed on the bar when it is not a word, so it can be kept as it is
+                if (!lex.isWord(w) && !bar.contains(w)) { if (bar.size() >= 3) bar.remove(2); bar.add(Math.min(1, bar.size()), w); }
+                barWords = bar; kv.setSuggestions(bar, 0);
+            });
+        });
+    }
+
+    @Override public void onSuggestion(int i) {
+        ownEdit = System.currentTimeMillis();
+        InputConnection ic = getCurrentInputConnection(); if (ic == null || i >= barWords.size()) return;
+        String pick = barWords.get(i); String ctx = tuneContext();
+        if (roman.length() > 0) {
+            ic.commitText(pick + " ", 1); tailAdd(" "); resetWord();
+        } else if (glideAlts != null) {
+            ic.deleteSurroundingText(lastAutoLen, 0); String t = pick + " "; ic.commitText(t, 1); lastAutoLen = t.length();
+            List<String> rest = new ArrayList<>(glideAlts); rest.remove(pick); rest.add(0, pick); glideAlts = rest; barWords = rest; kv.setSuggestions(rest, 0);
+        } else {
+            String w = engWord; if (!w.isEmpty()) ic.deleteSurroundingText(w.length(), 0);
+            String t = pick + " "; ic.commitText(t, 1); lastAutoLen = t.length();
+            barWords = Collections.emptyList(); kv.setSuggestions(barWords, 0);
+        }
+        autoSpace = true; chord(ctx);
+        autoShift(); if (glideAlts == null) refreshSuggestions();
+    }
+    /** A soft chord to mark a whole word going in. */
+    void chord(String ctx) {
+        if (!notes()) return; Composer cm = composer(); Composer.Song sg = cm.compose(ctx + " ");
+        int[] ch = sg.chords[Math.min(sg.chords.length - 1, Math.max(0, sg.length - 1) / 16)]; for (int m : ch) note(m + 12, 2 * step(), .3); if (kv != null) kv.addNote(ch[0], 's');
+    }
+
+    @Override public void onDelete() {
+        ownEdit = System.currentTimeMillis();
+        InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
+        if (roman.length() > 0) {
+            roman.setLength(roman.length() - 1); if (romanTail.length() > 0) romanTail = romanTail.substring(0, romanTail.length() - 1);
+            if (roman.length() == 0) { ic.setComposingText("", 1); ic.finishComposingText(); resetWord(); }
+            else showRoman(ic);
+            if (notes()) { Composer.Ev e = composer().lastNote(romanTail); if (e != null) { note(e.m, step(), .3); kv.addNote(e.m - 12, 'x'); } }
+            return;
+        }
+        if (notes()) {
+            // deleting plays the note being taken away, softly and an octave down
+            Composer.Ev e = composer().lastNote(hindi() ? romanTail : before(400)); if (e != null) { note(e.m, step(), .38); kv.addNote(e.m - 12, 'x'); }
+        }
+        if (hindi() && romanTail.length() > 0) romanTail = romanTail.substring(0, romanTail.length() - 1);
         CharSequence sel = ic.getSelectedText(0);
         if (sel != null && sel.length() > 0) ic.commitText("", 1); else sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
-        autoShift();
+        glideAlts = null; autoSpace = false;
+        autoShift(); refreshSuggestions();
+    }
+    /** Held delete: a whole word at a time. */
+    @Override public void onDeleteWord() {
+        ownEdit = System.currentTimeMillis();
+        InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
+        if (roman.length() > 0) { ic.setComposingText("", 1); ic.finishComposingText(); resetWord(); return; }
+        String b = before(64); int i = b.length();
+        while (i > 0 && Character.isWhitespace(b.charAt(i - 1))) i--;
+        while (i > 0 && !Character.isWhitespace(b.charAt(i - 1))) i--;
+        int n = b.length() - i; if (n == 0) return;
+        ic.deleteSurroundingText(n, 0);
+        if (notes()) { Composer.Ev e = composer().lastNote(before(400)); if (e != null) note(e.m - 12, step(), .3); }
+        glideAlts = null; autoSpace = false; autoShift(); refreshSuggestions();
     }
     @Override public void onEnter() {
+        ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); EditorInfo ei = getCurrentInputEditorInfo(); if (ic == null || ei == null) return;
+        commitRoman(true);
         int action = ei.imeOptions & EditorInfo.IME_MASK_ACTION;
         boolean multi = (ei.inputType & InputType.TYPE_TEXT_FLAG_MULTI_LINE) != 0;
         if ((ei.imeOptions & EditorInfo.IME_FLAG_NO_ENTER_ACTION) == 0 && action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED && !multi) {
-            if (!quiet && !sp.getBoolean(Prefs.MUTED, false)) { Composer cm = composer(); Composer.Song sg = cm.compose(before(400)); int[] ch = sg.chords[Math.min(sg.chords.length - 1, Math.max(0, sg.length - 1) / 16)]; for (int m : ch) note(m + 12, 3 * step(), .5); kv.addNote(ch[0], 's'); }
+            if (notes()) chord(tuneContext());
             ic.performEditorAction(action);
         }
         else onText("\n");
     }
+    @Override public void onLanguage() {
+        ownEdit = System.currentTimeMillis();
+        commitRoman(true);
+        boolean on = !hindi(); sp.edit().putBoolean(Prefs.HINDI, on).apply(); kv.setHindi(on); romanTail = "";
+        toast(on ? "\u0939\u093f\u0928\u094d\u0926\u0940: type the sound in English letters" : "English");
+        autoShift(); refreshSuggestions();
+    }
+
+    // ---------- glide ----------
+    String glidePre = "";
+    @Override public void onGlideStart() {
+        ownEdit = System.currentTimeMillis();
+        InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
+        ic.deleteSurroundingText(1, 0); // the letter that went in when the finger landed
+        glidePre = before(400);
+    }
+    @Override public void onGlideKey(char c) {
+        if (!notes() || !sp.getBoolean(Prefs.GLIDE_NOTES, true)) return;
+        Composer.Ev e = composer().lastNote(glidePre + c); glidePre = glidePre + c;
+        if (e != null) { note(e.m + 12, step() * .8, e.v * .6); kv.addNote(e.m, e.kind); }
+    }
+    @Override public void onGlideEnd(float[] xs, float[] ys, int n, boolean caps) {
+        ownEdit = System.currentTimeMillis();
+        InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
+        List<String> m = lexReady ? glide.match(xs, ys, n, 4) : Collections.<String>emptyList();
+        if (m.isEmpty()) { if (!lexReady) toast("Word list still loading"); return; }
+        List<String> out = new ArrayList<>();
+        for (String w : m) { String t = Lexicon.caseLike(caps ? "X" : "x", w); if (caps && !t.isEmpty()) t = Character.toUpperCase(t.charAt(0)) + t.substring(1); out.add(t); }
+        String b = before(1); String pre = (!b.isEmpty() && !Character.isWhitespace(b.charAt(0)) && "([{\"'".indexOf(b.charAt(0)) < 0) ? " " : "";
+        String t = pre + out.get(0) + " "; ic.commitText(t, 1); lastAutoLen = out.get(0).length() + 1;
+        glideAlts = out; barWords = out; kv.setSuggestions(out, 0); autoSpace = true;
+        if (pre.length() > 0) lastAutoLen = out.get(0).length() + 1; // only the word and its space are swapped later
+        chord(before(400));
+        autoShift();
+    }
+
     @Override public void onSwitch() {
+        commitRoman(true);
         if (Build.VERSION.SDK_INT >= 28) { if (!switchToNextInputMethod(false)) picker(); } else picker();
     }
     void picker() { InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE); if (im != null) im.showInputMethodPicker(); }
@@ -151,13 +355,17 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     @Override public void onPlayMessage() {
         if (synth.songPlaying()) { synth.stopSong(); kv.setPlaying(false); return; }
         if (quiet) { toast("Not in password fields"); return; }
+        commitRoman(true);
         String t = whole().trim(); if (t.isEmpty()) { toast("Type a message first"); return; }
         if (sp.getBoolean(Prefs.MUTED, false)) { toast("Notes are off. Tap the speaker to turn them on."); return; }
-        synth.playSong(composer().compose(t), style(), sp.getInt(Prefs.BPM, 108), sp.getBoolean(Prefs.BAND, true));
+        // a Hindi message plays from the letters as typed when we have them, else from its sounds
+        String tune = hindi() && !romanTail.trim().isEmpty() ? romanTail : t;
+        synth.playSong(composer().compose(tune), style(), sp.getInt(Prefs.BPM, 108), sp.getBoolean(Prefs.BAND, true));
         kv.setPlaying(true); h.removeCallbacks(poll); h.postDelayed(poll, 150); checkSound();
     }
     @Override public void onSendSong() {
         if (quiet) { toast("Not in password fields"); return; }
+        commitRoman(true);
         String t = whole().trim(); if (t.isEmpty()) { toast("Type a message first"); return; }
         try {
             JSONObject j = new JSONObject();
