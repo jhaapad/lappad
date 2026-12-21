@@ -6,7 +6,7 @@ Live at **https://jhaapad.github.io/lappad/** once GitHub Pages is switched on (
 
 ## Experiments
 
-54 experiments in 8 groups. Each folder has its own README with what it does and its limits.
+57 experiments in 8 groups. Each folder has its own README with what it does and its limits.
 
 ### Make sounds
 
@@ -16,7 +16,7 @@ Instruments you play by drawing, drumming, walking, singing, typing or humming, 
 | --- | --- |
 | [`rico/`](rico/) | **Rico**. Ricochet, a music machine you draw. Draw strings, drop balls, and every bounce plays a note. Now with a Studio: let it evolve by itself, turn a photo into a machine, play your own recorded sound, tilt to steer, and mix. |
 | [`train/`](train/) | **Window seat**. A train journey to sit back in: the view slides by, wheels clatter over the joints, bridges, tunnels, rain and stations, timed to the trip length you pick. |
-| [`keysong/`](keysong/) | **Keysong**. Type anything and it becomes a song. The same words always make the same tune, so you can send a message as music. Now also an Android keyboard where every key plays its note. |
+| [`keysong/`](keysong/) | **Keysong**. Type anything and it becomes a song. The same words always make the same tune, so you can send a message as music. Also an Android keyboard where every key plays its note, with Hindi typing, word suggestions and glide typing. |
 | [`hum/`](hum/) | **Hum**. Hum or whistle a tune and get it back as written notes, with the key, chords that fit and a MIDI file. |
 | [`sky/`](sky/) | **Skysound**. Hear the weather. The next two days of forecast play as music, or the sky outside becomes a calm sound to work to. |
 | [`knock/`](knock/) | **Knock**. Drum on your desk and the mic turns each tap into a real drum. Layer loops, teach it your own sounds, add a groove or a bass line, and save it as a WAV. |
@@ -30,6 +30,8 @@ For reading, writing, citing, interviewing, coding and sampling, on your own dev
 
 | Folder | What it is |
 | --- | --- |
+| [`probe/`](probe/) | **Probe**. Paste an interview transcript and see how the interviewing went: who did the talking, open and closed questions, leading and stacked ones, and answers cut short. |
+| [`sahaj/`](sahaj/) | **Sahaj**. Check how easy a Hindi questionnaire or consent form is to follow: bookish words with everyday swaps, rare words, long sentences, a score for each. |
 | [`saturate/`](saturate/) | **Saturate**. Paste the codes from each interview and see when new ideas stopped coming, by the base, run and threshold method, with an order check and a sentence for your methods section. |
 | [`hedge/`](hedge/) | **Hedge**. Paste a draft and see where it claims more than it can show, where a figure needs a source, where it says cause for a link, and where it hedges itself into nothing. |
 | [`cue/`](cue/) | **Cue**. An interview guide you tap through while you record: time on each topic, what is left, starred moments, and timestamps that match the recording. |
@@ -107,10 +109,11 @@ Devices talking to each other without the internet: by sound, by light, by the c
 
 ### Make things
 
-Tools that end in something real: cloth, a pattern, a font, a printed card, a craft chart, a sundial.
+Tools that end in something real: a postcard, cloth, a pattern, a font, a printed card, a craft chart, a sundial.
 
 | Folder | What it is |
 | --- | --- |
+| [`postcard/`](postcard/) | **Postcard**. Record a few seconds of wherever you are and the sound is painted as a landscape: rumble as mountains, birds as birds, hiss as rain. Save it as a postcard. |
 | [`weave/`](weave/) | **Weave**. Turn a name into a weaving draft, the old way weavers hid names in cloth. See the fabric and save a WIF file for looms. |
 | [`kolam/`](kolam/) | **Kolam**. Endless one-line drawings looping round a grid of dots, made by the mirror rule and drawn live. Save as SVG to print or cut. |
 | [`glyph/`](glyph/) | **Glyph**. Draw each letter on the screen and download your handwriting as a real font, ready for Word, Canva or your phone. |

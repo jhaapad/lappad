@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0e14">
+<meta name="description" content="Paste an interview transcript and see how the interviewing went: who did the talking, open and closed questions, leading questions, stacked questions, and answers that were cut short.">
+<title>Probe · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0e14'/%3E%3Crect x='10' y='14' width='30' height='10' rx='5' fill='%23b49bff'/%3E%3Crect x='24' y='28' width='30' height='10' rx='5' fill='%23fff' opacity='.5'/%3E%3Crect x='10' y='42' width='18' height='10' rx='5' fill='%23ff8a5c'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Probe</h1>
+  <button class="pill" id="btnWho">Speakers</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="tabs" id="tabs"><button data-v="in" aria-pressed="true">Transcript</button><button data-v="out" aria-pressed="false">How it went</button><button data-v="qs" aria-pressed="false">Questions</button></div>
+  <div class="views">
+    <div class="view" id="vIn"><textarea id="src" spellcheck="false" placeholder="Paste a transcript with a speaker label at the start of each turn:
+I: How did you come to the city?
+R: My uncle was already here...
+
+Or open .txt, .docx, .odt, .srt or .vtt files. Nothing leaves this page."></textarea></div>
+    <div class="view" id="vOut"><div class="out" id="out"></div></div>
+    <div class="view" id="vQs"><div class="out" id="qs"></div></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sShare">–</b><small>interviewer talk</small></div><div><b id="sOpen">–</b><small>open questions</small></div><div><b id="sLead">0</b><small>leading</small></div><div><b id="sTurns">0</b><small>turns</small></div></div>
+  <div class="ctrls"><button class="go" id="btnRun">Check</button><button class="chip" id="btnOpen">Open file</button><button class="chip" id="btnReport">Save report</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Probe</h2>
+  <p>A second pair of ears for your interviewing, from the transcript.</p>
+  <ul>
+    <li><b>Who talked:</b> your share of the words, turn lengths, and the longest stretch the other person spoke without you.</li>
+    <li><b>Your questions,</b> sorted into open, closed, leading and stacked, with gentler ways to ask the ones that may have steered the answer.</li>
+    <li><b>Answers after each kind of question:</b> do your open questions really get longer answers?</li>
+    <li><b>Cut short:</b> places where an answer stops mid-way and you come in.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample</button></div>
+  <small>Runs on your device. Reads English and some Hindi question words. It sees words, not tone, so read each flag with the recording in mind.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/files/files.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="probe.js?v=1"></script>
+</body>
+</html>

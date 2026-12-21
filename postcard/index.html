@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d14">
+<meta name="description" content="Record a few seconds of wherever you are and it paints the sound as a landscape: the rumble becomes mountains, birdsong becomes birds, a noisy street becomes rain. Save it as a postcard.">
+<title>Postcard · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d14'/%3E%3Ccircle cx='44' cy='22' r='7' fill='%23ffd166'/%3E%3Cpath d='M6 50 L22 30 L32 40 L44 26 L58 50 Z' fill='%2378b7ff'/%3E%3Cpath d='M6 54 L18 42 L30 50 L42 40 L58 54 Z' fill='%2368e1a0'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Postcard</h1>
+  <button class="pill" id="btnPlay">Play</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="cardwrap"><canvas id="cv" aria-label="The postcard"></canvas></div>
+  <input id="place" class="place" placeholder="Where are you? (for the caption)" maxlength="40">
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sLen">–</b><small>seconds</small></div><div><b id="sLoud">–</b><small>loudness</small></div><div><b id="sBright">–</b><small>brightness</small></div><div><b id="sEvents">–</b><small>sound events</small></div></div>
+  <div class="ctrls"><button class="go" id="btnRec">Listen 8 s</button><button class="chip" id="btnFile">Open audio</button><button class="chip" id="btnShuffle">Repaint</button><button class="chip" id="btnSave">Save card</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Postcard</h2>
+  <p>A photo shows what a place looks like. This shows what it sounds like.</p>
+  <ul>
+    <li><b>Low sounds</b> like traffic, engines and fans build the near mountains. <b>High sounds</b> like birds and voices shape the far peaks.</li>
+    <li><b>A bright, busy sound</b> makes a daytime sky; <b>a low, still one</b> makes dusk or night.</li>
+    <li><b>Each sudden sound</b> becomes a bird, or a star at night. <b>Hiss and noise</b> becomes rain or mist. The loudest moment is where the sun sits.</li>
+    <li><b>Save it</b> with the place and date written on it.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample sound</button></div>
+  <small>The sound stays on your device and is gone when you close the page. Only the picture is saved, and only if you save it.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/dsp/dsp.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="postcard.js?v=1"></script>
+</body>
+</html>

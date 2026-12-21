@@ -108,7 +108,7 @@
 <canvas id="dots" aria-hidden="true"></canvas>
 <main>
   <h1 id="title" aria-label="lappad"></h1>
-  <p class="lede">A shelf of 54 experiments by jhaapad, some to play with and some to actually use, in eight groups. Each one runs in the browser, on a phone, a tablet or a computer.</p>
+  <p class="lede">A shelf of 57 experiments by jhaapad, some to play with and some to actually use, in eight groups. Each one runs in the browser, on a phone, a tablet or a computer.</p>
   <section class="board" id="board" aria-live="polite">
     <div class="bulbs" id="bulbs" aria-hidden="true"></div>
     <p class="board-label">visitors so far</p>
@@ -125,7 +125,7 @@
     <div class="pick" id="pick" hidden></div>
     <div class="recent" id="recent" hidden></div>
   </section>
-  <nav class="cats" aria-label="Groups"><a href="#sound">Make sounds <small>9</small></a><a href="#research">Research tools <small>9</small></a><a href="#world">Out in the world <small>6</small></a><a href="#light">Camera and light <small>6</small></a><a href="#measure">Measure things <small>10</small></a><a href="#mind">Mind and senses <small>5</small></a><a href="#phones">Phone to phone <small>3</small></a><a href="#make">Make things <small>6</small></a></nav>
+  <nav class="cats" aria-label="Groups"><a href="#sound">Make sounds <small>9</small></a><a href="#research">Research tools <small>11</small></a><a href="#world">Out in the world <small>6</small></a><a href="#light">Camera and light <small>6</small></a><a href="#measure">Measure things <small>10</small></a><a href="#mind">Mind and senses <small>5</small></a><a href="#phones">Phone to phone <small>3</small></a><a href="#make">Make things <small>7</small></a></nav>
   <section class="group" id="sound">
     <h3>Make sounds</h3>
     <p class="gdesc">Instruments you play by drawing, drumming, walking, singing, typing or humming, the weather as music, and a train to ride.</p>
@@ -149,8 +149,8 @@
     <a class="card" href="./keysong/">
       <canvas id="keysongThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Keysong</h2>
-        <p>Type anything and it becomes a song. The same words always make the same tune, so you can send a message as music. Now also an Android keyboard where every key plays its note.</p>
+        <h2>Keysong <em class="new">keyboard</em></h2>
+        <p>Type anything and it becomes a song. The same words always make the same tune, so you can send a message as music. Also an Android keyboard where every key plays its note, with Hindi typing, word suggestions and glide typing.</p>
         <div class="tags"><span>typing</span><span>sound</span><span>6 sounds</span><span>send a link</span><span>Android keyboard</span><span class="plays" id="keysongPlays"></span></div>
       </div>
     </a>
@@ -208,10 +208,26 @@
     <h3>Research tools</h3>
     <p class="gdesc">For reading, writing, citing, interviewing, coding and sampling, on your own device, with nothing uploaded unless it says so.</p>
     <div class="grid">
+    <a class="card" href="./probe/">
+      <canvas id="probeThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Probe <em class="new">new</em></h2>
+        <p>Paste an interview transcript and see how the interviewing went: who did the talking, open and closed questions, leading and stacked ones, and answers cut short.</p>
+        <div class="tags"><span>interviews</span><span>transcripts</span><span>questions</span><span>Hindi too</span><span class="plays" id="probePlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./sahaj/">
+      <canvas id="sahajThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Sahaj <em class="new">new</em></h2>
+        <p>Check how easy a Hindi questionnaire or consent form is to follow: bookish words with everyday swaps, rare words, long sentences, a score for each.</p>
+        <div class="tags"><span>Hindi</span><span>surveys</span><span>plain language</span><span>swap all</span><span class="plays" id="sahajPlays"></span></div>
+      </div>
+    </a>
     <a class="card" href="./saturate/">
       <canvas id="saturateThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Saturate <em class="new">new</em></h2>
+        <h2>Saturate</h2>
         <p>Paste the codes from each interview and see when new ideas stopped coming, by the base, run and threshold method, with an order check and a sentence for your methods section.</p>
         <div class="tags"><span>qualitative</span><span>saturation</span><span>order check</span><span>CSV</span><span class="plays" id="saturatePlays"></span></div>
       </div>
@@ -219,7 +235,7 @@
     <a class="card" href="./hedge/">
       <canvas id="hedgeThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Hedge <em class="new">new</em></h2>
+        <h2>Hedge</h2>
         <p>Paste a draft and see where it claims more than it can show, where a figure needs a source, where it says cause for a link, and where it hedges itself into nothing.</p>
         <div class="tags"><span>writing</span><span>claims</span><span>citations</span><span>tone</span><span class="plays" id="hedgePlays"></span></div>
       </div>
@@ -227,7 +243,7 @@
     <a class="card" href="./cue/">
       <canvas id="cueThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Cue <em class="new">new</em></h2>
+        <h2>Cue</h2>
         <p>An interview guide you tap through while you record: time on each topic, what is left, starred moments, and timestamps that match the recording.</p>
         <div class="tags"><span>interviews</span><span>fieldwork</span><span>timestamps</span><span>offline</span><span class="plays" id="cuePlays"></span></div>
       </div>
@@ -554,8 +570,16 @@
   </section>
   <section class="group" id="make">
     <h3>Make things</h3>
-    <p class="gdesc">Tools that end in something real: cloth, a pattern, a font, a printed card, a craft chart, a sundial.</p>
+    <p class="gdesc">Tools that end in something real: a postcard, cloth, a pattern, a font, a printed card, a craft chart, a sundial.</p>
     <div class="grid">
+    <a class="card" href="./postcard/">
+      <canvas id="postcardThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Postcard <em class="new">new</em></h2>
+        <p>Record a few seconds of wherever you are and the sound is painted as a landscape: rumble as mountains, birds as birds, hiss as rain. Save it as a postcard.</p>
+        <div class="tags"><span>mic</span><span>sound to picture</span><span>save PNG</span><span class="plays" id="postcardPlays"></span></div>
+      </div>
+    </a>
     <a class="card" href="./weave/">
       <canvas id="weaveThumb" aria-hidden="true"></canvas>
       <div class="body">
@@ -915,6 +939,10 @@
   NT.saturate = (x, w, h, t) => { x.fillStyle = '#0e1116'; x.fillRect(0, 0, w, h); const n = [9, 5, 4, 3, 2, 1, 1, 0, 1, 0, 0, 0], k = Math.min(n.length, Math.floor(t * 2) % 16), bw = w / 13; let c = 0; x.strokeStyle = '#ffb35c'; x.lineWidth = 2; x.beginPath(); for (let i = 0; i < k && i < n.length; i++) { x.fillStyle = i < 4 ? '#78b7ff' : '#4d6f99'; const bh = h * .7 * n[i] / 9; x.fillRect(bw * (i + .6), h * .88 - bh, bw * .7, bh); c += n[i]; const y = h * .88 - h * .78 * c / 27; i ? x.lineTo(bw * (i + .95), y) : x.moveTo(bw * (i + .95), y); } x.stroke(); if (k > 8) { x.fillStyle = '#fff'; x.font = `900 ${h * .2}px system-ui`; x.fillText('6+2', w * .62, h * .3); } };
   NT.hedge = (x, w, h, t) => { x.fillStyle = '#11100d'; x.fillRect(0, 0, w, h); const cols = ['#ff6b6b', '#78b7ff', '#ffb35c', '#be96ff', '#ffd166']; for (let r = 0; r < 6; r++) { let px = w * .08; const y = h * (.16 + r * .13); for (let k = 0; k < 6; k++) { const ww = w * (.05 + ((r * 7 + k * 3) % 5) * .025); const on = (r * 3 + k) % 5 === 0 && Math.sin(t * 1.6 + r + k) > -.3; x.fillStyle = on ? cols[(r + k) % 5] : 'rgba(255,255,255,.22)'; x.fillRect(px, y, ww, h * .06); px += ww + w * .025; if (px > w * .9) break; } } };
   NT.cue = (x, w, h, t) => { x.fillStyle = '#0c1210'; x.fillRect(0, 0, w, h); const cols = ['#68e1a0', '#78b7ff', '#ffb35c', '#ff7aa8', '#be96ff']; const p = (t * .08) % 1; let a = 0; [.18, .26, .2, .22, .14].forEach((s, i) => { const b = a + s; if (a < p) { x.fillStyle = cols[i]; x.fillRect(w * .08 + w * .84 * a, h * .7, w * .84 * (Math.min(b, p) - a), h * .1); } a = b; }); x.fillStyle = '#fff'; x.font = `800 ${h * .22}px ui-monospace, monospace`; x.textAlign = 'center'; const s = Math.floor(p * 2700); x.fillText(String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'), w / 2, h * .45); x.fillStyle = '#ffd166'; x.font = `${h * .14}px system-ui`; [.3, .62].forEach(q => q < p && x.fillText('★', w * .08 + w * .84 * q, h * .66)); x.textAlign = 'left'; };
+  // ---------- thumbnails for the December 22 batch ----------
+  NT.probe = (x, w, h, t) => { x.fillStyle = '#0f0e14'; x.fillRect(0, 0, w, h); const turns = [[0, .3], [1, .8], [0, .2], [1, .1], [0, .35], [1, .9], [0, .15], [1, .6]]; let y = h * .1; turns.forEach(([who, l], i) => { const on = (Math.floor(t * 1.2) % turns.length) === i; x.fillStyle = who ? (on ? '#ffb08f' : '#ff8a5c') : (on ? '#d2c2ff' : '#b49bff'); const bw = w * (.15 + .6 * l), bx = who ? w * .92 - bw : w * .08; x.beginPath(); x.roundRect(bx, y, bw, h * .075, h * .04); x.fill(); y += h * .105; }); };
+  NT.sahaj = (x, w, h, t) => { x.fillStyle = '#120f0b'; x.fillRect(0, 0, w, h); const sc = ['#68e1a0', '#ff6b6b', '#ffd166', '#68e1a0', '#ff6b6b']; x.font = `${h * .13}px "Noto Sans Devanagari", system-ui`; const words = ['आपकी', 'मासिक', 'आय', 'कितनी', 'है', '?']; sc.forEach((c, i) => { x.fillStyle = c; x.fillRect(w * .08, h * (.12 + i * .17), w * .02, h * .1); x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(w * .14, h * (.15 + i * .17), w * (.4 + ((i * 37) % 30) / 100), h * .05); }); const p = (Math.sin(t) + 1) / 2; x.fillStyle = `rgba(255,179,92,${.3 + .4 * p})`; x.fillRect(w * .3, h * .3, w * .22, h * .09); x.fillStyle = '#fff'; x.fillText(p > .5 ? 'कमाई' : 'आय', w * .32, h * .38); };
+  NT.postcard = (x, w, h, t) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#3d6fb0'); g.addColorStop(1, '#f3b48a'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#ffe9b0'; x.beginPath(); x.arc(w * (.2 + .6 * ((t * .05) % 1)), h * .3, h * .1, 0, 7); x.fill(); ['#7aa0b8', '#5b8a86', '#3e6e5a', '#2a4f3e'].forEach((c, li) => { x.fillStyle = c; x.beginPath(); x.moveTo(0, h); for (let i = 0; i <= 40; i++) { const u = i / 40; x.lineTo(u * w, h * (.55 + li * .1) - h * .12 * Math.abs(Math.sin(u * (6 + li * 3) + li + t * .3 * (li % 2 ? 1 : -1)))); } x.lineTo(w, h); x.fill(); }); };
   const NTC = Object.keys(NT).map(k => [document.getElementById(k + 'Thumb'), NT[k]]).filter(p => p[0]);
   // only animate the thumbnails on screen
   const seen = new Set(); const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))) : null;
