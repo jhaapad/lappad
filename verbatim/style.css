@@ -6,7 +6,7 @@
 .views { flex: 1; min-height: 0; display: flex; gap: 10px; }
 .view { flex: 1; min-width: 0; min-height: 0; display: none; flex-direction: column; }
 .view.on { display: flex; }
-textarea#src { flex: 1; min-height: 0; width: 100%; resize: none; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: #0a0910; font: 15px/1.65 system-ui, "Noto Sans Devanagari", sans-serif; }
+textarea#src, textarea#ms { flex: 1; min-height: 0; width: 100%; resize: none; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: #0a0910; font: 15px/1.65 system-ui, "Noto Sans Devanagari", sans-serif; }
 .out { flex: 1; overflow: auto; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: #0a0910; font-size: 14px; line-height: 1.55; }
 .out h4 { margin: 18px 0 6px; font: 800 12px/1 system-ui; letter-spacing: .1em; text-transform: uppercase; color: var(--two); }
 .out h4:first-child { margin-top: 0; }
@@ -40,3 +40,4 @@ del { background: rgba(255,106,92,.25); border-radius: 3px; padding: 0 2px; }
 .filter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
 .filter button { padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--chip); font-size: 12px; }
 .filter button[aria-pressed=true] { border-color: var(--hot); color: var(--hot); }
+@media (min-width: 900px) { .tabs { display: flex; } .view { display: none; } .view.on { display: flex; } .views { max-width: 980px; margin: 0 auto; width: 100%; } }
