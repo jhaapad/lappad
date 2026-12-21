@@ -108,7 +108,7 @@
 <canvas id="dots" aria-hidden="true"></canvas>
 <main>
   <h1 id="title" aria-label="lappad"></h1>
-  <p class="lede">A shelf of 57 experiments by jhaapad, some to play with and some to actually use, in eight groups. Each one runs in the browser, on a phone, a tablet or a computer.</p>
+  <p class="lede">A shelf of 59 experiments by jhaapad, some to play with and some to actually use, in nine groups. Each one runs in the browser, on a phone, a tablet or a computer.</p>
   <section class="board" id="board" aria-live="polite">
     <div class="bulbs" id="bulbs" aria-hidden="true"></div>
     <p class="board-label">visitors so far</p>
@@ -125,7 +125,29 @@
     <div class="pick" id="pick" hidden></div>
     <div class="recent" id="recent" hidden></div>
   </section>
-  <nav class="cats" aria-label="Groups"><a href="#sound">Make sounds <small>9</small></a><a href="#research">Research tools <small>11</small></a><a href="#world">Out in the world <small>6</small></a><a href="#light">Camera and light <small>6</small></a><a href="#measure">Measure things <small>10</small></a><a href="#mind">Mind and senses <small>5</small></a><a href="#phones">Phone to phone <small>3</small></a><a href="#make">Make things <small>7</small></a></nav>
+  <nav class="cats" aria-label="Groups"><a href="#apps">Phone apps <small>2</small></a><a href="#sound">Make sounds <small>8</small></a><a href="#research">Research tools <small>12</small></a><a href="#world">Out in the world <small>6</small></a><a href="#light">Camera and light <small>6</small></a><a href="#measure">Measure things <small>10</small></a><a href="#mind">Mind and senses <small>5</small></a><a href="#phones">Phone to phone <small>3</small></a><a href="#make">Make things <small>7</small></a></nav>
+  <section class="group" id="apps">
+    <h3>Phone apps</h3>
+    <p class="gdesc">Android apps to install, each also usable in the browser: a keyboard where every key plays a note, and a checker for scam messages and fake forwards.</p>
+    <div class="grid">
+    <a class="card" href="./ruko/">
+      <canvas id="rukoThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Ruko <em class="new">new</em></h2>
+        <p>Paste a message you got and see the signs of a scam or a misleading forward, in Hindi or English, with what to do. Also an Android app in the share menu.</p>
+        <div class="tags"><span>scams</span><span>fake forwards</span><span>Hindi too</span><span>Android app</span><span class="plays" id="rukoPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./keysong/">
+      <canvas id="keysongThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Keysong <em class="new">keyboard</em></h2>
+        <p>Type anything and it becomes a song. The same words always make the same tune, so you can send a message as music. Also an Android keyboard where every key plays its note, with Hindi typing, word suggestions and glide typing.</p>
+        <div class="tags"><span>typing</span><span>sound</span><span>6 sounds</span><span>send a link</span><span>Android keyboard</span><span class="plays" id="keysongPlays"></span></div>
+      </div>
+    </a>
+    </div>
+  </section>
   <section class="group" id="sound">
     <h3>Make sounds</h3>
     <p class="gdesc">Instruments you play by drawing, drumming, walking, singing, typing or humming, the weather as music, and a train to ride.</p>
@@ -144,14 +166,6 @@
         <h2>Window seat</h2>
         <p>A train journey to sit back in: the view slides by, wheels clatter over the joints, bridges, tunnels, rain and stations, timed to the trip length you pick.</p>
         <div class="tags"><span>sound</span><span>ambient</span><span>5 lines</span><span>focus timer</span><span class="plays" id="trainPlays"></span></div>
-      </div>
-    </a>
-    <a class="card" href="./keysong/">
-      <canvas id="keysongThumb" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Keysong <em class="new">keyboard</em></h2>
-        <p>Type anything and it becomes a song. The same words always make the same tune, so you can send a message as music. Also an Android keyboard where every key plays its note, with Hindi typing, word suggestions and glide typing.</p>
-        <div class="tags"><span>typing</span><span>sound</span><span>6 sounds</span><span>send a link</span><span>Android keyboard</span><span class="plays" id="keysongPlays"></span></div>
       </div>
     </a>
     <a class="card" href="./hum/">
@@ -222,6 +236,14 @@
         <h2>Sahaj <em class="new">new</em></h2>
         <p>Check how easy a Hindi questionnaire or consent form is to follow: bookish words with everyday swaps, rare words, long sentences, a score for each.</p>
         <div class="tags"><span>Hindi</span><span>surveys</span><span>plain language</span><span>swap all</span><span class="plays" id="sahajPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./consent/">
+      <canvas id="consentThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Consent <em class="new">new</em></h2>
+        <p>Paste a participant information sheet or consent form and see which of the twenty usual items are there, which are missing, and plain sentences to add.</p>
+        <div class="tags"><span>ethics</span><span>consent forms</span><span>Hindi too</span><span class="plays" id="consentPlays"></span></div>
       </div>
     </a>
     <a class="card" href="./saturate/">
@@ -943,6 +965,9 @@
   NT.probe = (x, w, h, t) => { x.fillStyle = '#0f0e14'; x.fillRect(0, 0, w, h); const turns = [[0, .3], [1, .8], [0, .2], [1, .1], [0, .35], [1, .9], [0, .15], [1, .6]]; let y = h * .1; turns.forEach(([who, l], i) => { const on = (Math.floor(t * 1.2) % turns.length) === i; x.fillStyle = who ? (on ? '#ffb08f' : '#ff8a5c') : (on ? '#d2c2ff' : '#b49bff'); const bw = w * (.15 + .6 * l), bx = who ? w * .92 - bw : w * .08; x.beginPath(); x.roundRect(bx, y, bw, h * .075, h * .04); x.fill(); y += h * .105; }); };
   NT.sahaj = (x, w, h, t) => { x.fillStyle = '#120f0b'; x.fillRect(0, 0, w, h); const sc = ['#68e1a0', '#ff6b6b', '#ffd166', '#68e1a0', '#ff6b6b']; x.font = `${h * .13}px "Noto Sans Devanagari", system-ui`; const words = ['आपकी', 'मासिक', 'आय', 'कितनी', 'है', '?']; sc.forEach((c, i) => { x.fillStyle = c; x.fillRect(w * .08, h * (.12 + i * .17), w * .02, h * .1); x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(w * .14, h * (.15 + i * .17), w * (.4 + ((i * 37) % 30) / 100), h * .05); }); const p = (Math.sin(t) + 1) / 2; x.fillStyle = `rgba(255,179,92,${.3 + .4 * p})`; x.fillRect(w * .3, h * .3, w * .22, h * .09); x.fillStyle = '#fff'; x.fillText(p > .5 ? 'कमाई' : 'आय', w * .32, h * .38); };
   NT.postcard = (x, w, h, t) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#3d6fb0'); g.addColorStop(1, '#f3b48a'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#ffe9b0'; x.beginPath(); x.arc(w * (.2 + .6 * ((t * .05) % 1)), h * .3, h * .1, 0, 7); x.fill(); ['#7aa0b8', '#5b8a86', '#3e6e5a', '#2a4f3e'].forEach((c, li) => { x.fillStyle = c; x.beginPath(); x.moveTo(0, h); for (let i = 0; i <= 40; i++) { const u = i / 40; x.lineTo(u * w, h * (.55 + li * .1) - h * .12 * Math.abs(Math.sin(u * (6 + li * 3) + li + t * .3 * (li % 2 ? 1 : -1)))); } x.lineTo(w, h); x.fill(); }); };
+  // ---------- thumbnails: Ruko and Consent ----------
+  NT.ruko = (x, w, h, t) => { x.fillStyle = '#140c0c'; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.roundRect(w * .1, h * .14, w * .62, h * .5, h * .06); x.fill(); x.fillStyle = 'rgba(255,255,255,.28)'; for (let i = 0; i < 4; i++) x.fillRect(w * .15, h * (.22 + i * .1), w * (.5 - (i % 2) * .15), h * .035); const p = (Math.sin(t * 1.4) + 1) / 2; x.fillStyle = `rgba(255,106,92,${.35 + .4 * p})`; x.fillRect(w * .15, h * .315, w * .3, h * .06); const cx = w * .76, cy = h * .62, r = h * .2; x.fillStyle = '#ff7a5c'; x.beginPath(); x.moveTo(cx, cy - r); x.lineTo(cx + r * .9, cy - r * .55); x.lineTo(cx + r * .9, cy + r * .1); x.quadraticCurveTo(cx + r * .8, cy + r * .8, cx, cy + r); x.quadraticCurveTo(cx - r * .8, cy + r * .8, cx - r * .9, cy + r * .1); x.lineTo(cx - r * .9, cy - r * .55); x.closePath(); x.fill(); x.strokeStyle = '#140c0c'; x.lineWidth = h * .05; x.lineCap = 'round'; x.beginPath(); x.moveTo(cx - r * .4, cy); x.lineTo(cx + r * .4, cy); x.stroke(); };
+  NT.consent = (x, w, h, t) => { x.fillStyle = '#0d1210'; x.fillRect(0, 0, w, h); const n = 6, k = Math.floor(t * 1.5) % (n + 3); for (let i = 0; i < n; i++) { const y = h * (.14 + i * .13), ok = [1, 1, 0, 1, 0, 1][i], shown = i < k; x.fillStyle = 'rgba(255,255,255,.16)'; x.fillRect(w * .24, y, w * (.45 + ((i * 29) % 25) / 100), h * .05); if (!shown) continue; x.strokeStyle = ok ? '#68e1a0' : '#ff7a7a'; x.lineWidth = h * .025; x.lineCap = 'round'; x.beginPath(); if (ok) { x.moveTo(w * .1, y + h * .025); x.lineTo(w * .13, y + h * .055); x.lineTo(w * .18, y - h * .01); } else { x.moveTo(w * .1, y - h * .01); x.lineTo(w * .17, y + h * .06); x.moveTo(w * .17, y - h * .01); x.lineTo(w * .1, y + h * .06); } x.stroke(); } };
   const NTC = Object.keys(NT).map(k => [document.getElementById(k + 'Thumb'), NT[k]]).filter(p => p[0]);
   // only animate the thumbnails on screen
   const seen = new Set(); const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))) : null;

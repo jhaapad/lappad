@@ -11,7 +11,7 @@ public final class Checker {
     public static final int SCAM = 0, FORWARD = 1, LINK = 2;
     public static final class Rule {
         final int kind, weight; final Pattern p; public final String en, hi;
-        Rule(int kind, int weight, String regex, String en, String hi) { this.kind = kind; this.weight = weight; this.p = Pattern.compile(regex, Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE); this.en = en; this.hi = hi; }
+        Rule(int kind, int weight, String regex, String en, String hi) { this.kind = kind; this.weight = weight; this.p = Pattern.compile(regex, Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.UNICODE_CHARACTER_CLASS); this.en = en; this.hi = hi; }
     }
     public static final class Flag { public final Rule rule; public final int start, end; public final String text; Flag(Rule r, int s, int e, String t) { rule = r; start = s; end = e; text = t; } }
     public static final class LinkInfo { public final String url, host; public final List<String> en = new ArrayList<>(), hi = new ArrayList<>(); LinkInfo(String u, String h) { url = u; host = h; } }
@@ -59,7 +59,7 @@ public final class Checker {
         new Rule(SCAM, 2, "\\b(?:refund|cashback|reward points?|redeem)\\b[^.\\n]{0,30}\\b(?:click|link|claim|expire\\w*)",
             "Offers a refund or reward through a link.", "लिंक के ज़रिए रिफ़ंड या रिवॉर्ड देने की बात है।"),
         // ---------- forwards ----------
-        new Rule(FORWARD, 3, "\\b(?:forward|share|send) (?:this|it)?\\s*(?:to|with)\\s*(?:all|everyone|every|maximum|max|10|20|your)\\b|\\bshare (?:it )?(?:as )?(?:much|maximum|widely)\\b|\\bforward(?:ed)? as received\\b|आगे\\s*(?:भेजें|भेजो|फ़?ॉरवर्ड)|सभी\\s*को\\s*(?:भेजें|भेजो|शेयर)|ज़?्यादा\\s*से\\s*ज़?्यादा\\s*(?:शेयर|भेजें)",
+        new Rule(FORWARD, 3, "\\b(?:forward|share|send) (?:this|it)?\\s*(?:to|with)\\s*(?:all|everyone|every|maximum|max|10|20|your)\\b|\\bshare (?:it )?(?:as )?(?:much|maximum|widely)\\b|\\bforward(?:ed)? as received\\b|आगे\\s*(?:भेजें|भेजो|फ़?ॉरवर्ड)|(?:सभी|सब|हर)\\s*(?:ग्रुप|ग्रुपों|लोगों|दोस्तों|परिवार)?\\s*(?:में|को)\\s*(?:ज़?रूर\\s*)?(?:भेजें|भेजो|भेजिए|शेयर|फ़?ॉरवर्ड)|कम\\s*से\\s*कम\\s*\\d+\\s*(?:लोगों|ग्रुप)|ज़?्यादा\\s*से\\s*ज़?्यादा\\s*(?:शेयर|भेजें)",
             "Asks you to forward it to everyone. True news rarely needs to beg to be shared.", "सबको आगे भेजने को कहता है। सच्ची ख़बर को फैलाने की गुहार नहीं लगानी पड़ती।"),
         new Rule(FORWARD, 3, "\\b(?:NASA|WHO|UNESCO|UNICEF|ISRO|RBI|Supreme Court|Prime Minister|PMO|Google|Microsoft)\\b[^.\\n]{0,30}\\b(?:says|said|confirmed|announced|declared|warns?|report)",
             "Names a famous organisation as its source but gives no link to it. That is easy to make up.", "किसी बड़ी संस्था का नाम लेता है पर कोई लिंक नहीं देता। ऐसा गढ़ना आसान है।"),
@@ -67,7 +67,7 @@ public final class Checker {
             "Promises a miracle cure. Real treatments come with doctors and evidence, not forwards.", "चमत्कारी इलाज का दावा है। असली इलाज डॉक्टर और सबूत से आता है, फ़ॉरवर्ड से नहीं।"),
         new Rule(FORWARD, 2, "\\b(?:breaking|urgent news|very important|must read|share before (?:it'?s )?deleted|before it gets deleted|media won'?t show)\\b|ब्रेकिंग|ज़?रूरी\\s*सूचना|मीडिया\\s*नहीं\\s*दिखाएगा",
             "Uses alarm words like BREAKING or \"before it is deleted\".", "BREAKING या \"डिलीट होने से पहले\" जैसे डराने वाले शब्द हैं।"),
-        new Rule(FORWARD, 2, "\\b(?:government|govt|sarkar|modi|pm)\\b[^.\\n]{0,40}\\b(?:giving|will give|is giving|free)\\b[^.\\n]{0,30}(?:₹|rs\\.?|rupees|laptop|phone|recharge|scooty)|सरकार[^।\\n]{0,30}(?:दे\\s*रही|मुफ़?्त)[^।\\n]{0,20}(?:₹|लैपटॉप|फ़?ोन|रिचार्ज)",
+        new Rule(FORWARD, 2, "\\b(?:government|govt|sarkar|modi|pm)\\b[^.\\n]{0,40}\\b(?:giving|will give|is giving|free)\\b[^.\\n]{0,30}(?:₹|rs\\.?|rupees|laptop|phone|recharge|scooty)|सरकार[^।\\n]{0,40}(?:दे\\s*रही|देगी|मुफ़?्त)[^।\\n]{0,30}(?:₹|रुपये|रुपए|लैपटॉप|फ़?ोन|रिचार्ज|स्कूटी|\\d)|सरकार[^।\\n]{0,40}(?:₹|रुपये|रुपए|लैपटॉप|फ़?ोन|रिचार्ज|स्कूटी)[^।\\n]{0,20}(?:दे\\s*रही|देगी|मुफ़?्त|बाँट|बांट)",
             "Says the government is giving everyone money or a free phone. Real schemes are announced on official sites, not through forwards with links.", "कहता है कि सरकार सबको पैसे या मुफ़्त फ़ोन दे रही है। असली योजनाएँ सरकारी वेबसाइट पर आती हैं, फ़ॉरवर्ड के लिंक से नहीं।"),
         new Rule(FORWARD, 1, "\\b(?:from tomorrow|from today|new rule|from \\d{1,2}(?:st|nd|rd|th)?\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))\\b|कल\\s*से|नया\\s*नियम",
             "Announces a new rule from tomorrow. Check it on an official site before believing it.", "कल से नया नियम बताता है। मानने से पहले किसी सरकारी साइट पर जाँच लें।"),

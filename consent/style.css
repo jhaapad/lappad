@@ -1,0 +1,24 @@
+:root { --bg: #0d1210; --panel: #141b18; --hot: #68e1a0; --two: #ffb35c; --gocol: #04140b; }
+.stage { display: flex; flex-direction: column; padding: 0 12px 8px; gap: 8px; }
+.tabs { display: flex; gap: 6px; justify-content: center; }
+.tabs button { padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--chip); font-size: 14px; }
+.tabs button[aria-pressed=true] { border-color: var(--hot); color: var(--hot); }
+.views { flex: 1; min-height: 0; display: flex; gap: 10px; }
+.view { flex: 1; min-width: 0; min-height: 0; display: none; flex-direction: column; }
+.view.on { display: flex; }
+textarea#src { flex: 1; min-height: 0; width: 100%; resize: none; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: #090d0b; font: 15px/1.65 system-ui, "Noto Sans Devanagari", sans-serif; }
+.out { flex: 1; overflow: auto; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: #090d0b; font-size: 14px; line-height: 1.55; }
+.out h4 { margin: 18px 0 6px; font: 800 12px/1 system-ui; letter-spacing: .1em; text-transform: uppercase; color: var(--two); }
+.out h4:first-child { margin-top: 0; }
+.it { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.it .m { font-size: 18px; line-height: 1.2; }
+.it.ok .m { color: var(--hot); } .it.no .m { color: #ff7a7a; }
+.it b { display: block; }
+.it .core { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--two); margin-left: 6px; }
+.it q { display: block; color: var(--dim); font-size: 13px; margin-top: 2px; }
+.it .add { margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: var(--chip); font-size: 13px; }
+.it .add button { margin-top: 6px; }
+.lang { display: flex; gap: 6px; margin-bottom: 8px; }
+.lang button { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--chip); font-size: 13px; }
+.lang button[aria-pressed=true] { border-color: var(--hot); color: var(--hot); }
+@media (min-width: 900px) { .tabs { display: none; } .view { display: flex; } #vIn { flex: .85; } }

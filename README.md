@@ -6,7 +6,16 @@ Live at **https://jhaapad.github.io/lappad/** once GitHub Pages is switched on (
 
 ## Experiments
 
-57 experiments in 8 groups. Each folder has its own README with what it does and its limits.
+59 experiments in 9 groups. Each folder has its own README with what it does and its limits.
+
+### Phone apps
+
+Android apps to install, each also usable in the browser: a keyboard where every key plays a note, and a checker for scam messages and fake forwards.
+
+| Folder | What it is |
+| --- | --- |
+| [`ruko/`](ruko/) | **Ruko**. Paste a message you got and see the signs of a scam or a misleading forward, in Hindi or English, with what to do. Also an Android app in the share menu. |
+| [`keysong/`](keysong/) | **Keysong**. Type anything and it becomes a song. The same words always make the same tune, so you can send a message as music. Also an Android keyboard where every key plays its note, with Hindi typing, word suggestions and glide typing. |
 
 ### Make sounds
 
@@ -16,7 +25,6 @@ Instruments you play by drawing, drumming, walking, singing, typing or humming, 
 | --- | --- |
 | [`rico/`](rico/) | **Rico**. Ricochet, a music machine you draw. Draw strings, drop balls, and every bounce plays a note. Now with a Studio: let it evolve by itself, turn a photo into a machine, play your own recorded sound, tilt to steer, and mix. |
 | [`train/`](train/) | **Window seat**. A train journey to sit back in: the view slides by, wheels clatter over the joints, bridges, tunnels, rain and stations, timed to the trip length you pick. |
-| [`keysong/`](keysong/) | **Keysong**. Type anything and it becomes a song. The same words always make the same tune, so you can send a message as music. Also an Android keyboard where every key plays its note, with Hindi typing, word suggestions and glide typing. |
 | [`hum/`](hum/) | **Hum**. Hum or whistle a tune and get it back as written notes, with the key, chords that fit and a MIDI file. |
 | [`sky/`](sky/) | **Skysound**. Hear the weather. The next two days of forecast play as music, or the sky outside becomes a calm sound to work to. |
 | [`knock/`](knock/) | **Knock**. Drum on your desk and the mic turns each tap into a real drum. Layer loops, teach it your own sounds, add a groove or a bass line, and save it as a WAV. |
@@ -32,6 +40,7 @@ For reading, writing, citing, interviewing, coding and sampling, on your own dev
 | --- | --- |
 | [`probe/`](probe/) | **Probe**. Paste an interview transcript and see how the interviewing went: who did the talking, open and closed questions, leading and stacked ones, and answers cut short. |
 | [`sahaj/`](sahaj/) | **Sahaj**. Check how easy a Hindi questionnaire or consent form is to follow: bookish words with everyday swaps, rare words, long sentences, a score for each. |
+| [`consent/`](consent/) | **Consent**. Paste a participant information sheet or consent form and see which of the twenty usual items are there, which are missing, and plain sentences to add. |
 | [`saturate/`](saturate/) | **Saturate**. Paste the codes from each interview and see when new ideas stopped coming, by the base, run and threshold method, with an order check and a sentence for your methods section. |
 | [`hedge/`](hedge/) | **Hedge**. Paste a draft and see where it claims more than it can show, where a figure needs a source, where it says cause for a link, and where it hedges itself into nothing. |
 | [`cue/`](cue/) | **Cue**. An interview guide you tap through while you record: time on each topic, what is left, starred moments, and timestamps that match the recording. |

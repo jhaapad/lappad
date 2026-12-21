@@ -10,3 +10,5 @@
 Also appears when you select text in any app ("Check with Ruko"). No internet permission: what you check never leaves the phone. It reads words against common patterns and cannot tell whether a story is true.
 
 Built by GitHub Actions (`.github/workflows/ruko.yml`) and published as `ruko.apk` on the `ruko` release of this repository.
+
+The same rules also run in the browser at https://jhaapad.github.io/lappad/ruko/ (folder [ruko/](../../ruko/)). When you change a rule in Checker.java, regenerate the rules in ruko/ruko.js so the two stay the same.
