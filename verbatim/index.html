@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0d14">
+<meta name="description" content="Check that every quote in your paper or thesis matches the interview transcripts word for word: which are exact, which were cut properly, which were changed, joined from two places, or given to the wrong participant.">
+<title>Verbatim · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0d14'/%3E%3Ctext x='12' y='40' font-size='34' font-family='Georgia,serif' fill='%23c9a7ff'%3E%E2%80%9C%3C/text%3E%3Ctext x='34' y='54' font-size='34' font-family='Georgia,serif' fill='%23c9a7ff'%3E%E2%80%9D%3C/text%3E%3Cpath d='M24 46l6 6 14-16' stroke='%2368e1a0' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Verbatim</h1>
+  <button class="pill" id="btnHow">How</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="tabs" id="tabs"><button data-v="ms" aria-pressed="true">Paper</button><button data-v="tr" aria-pressed="false">Transcripts <small id="nTr">0</small></button><button data-v="out" aria-pressed="false">Quotes</button></div>
+  <div class="views">
+    <div class="view" id="vMs"><textarea id="ms" spellcheck="false" placeholder="Paste your paper, chapter or report here, or open a .docx. Quotes are read from inside quotation marks."></textarea></div>
+    <div class="view" id="vTr"><div class="trs" id="trs"></div><textarea id="trPaste" spellcheck="false" placeholder="Or paste transcripts here. Start each one with a line like === P3 === so a quote can be traced to a participant."></textarea></div>
+    <div class="view" id="vOut"><div class="out" id="out"></div></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sQ">–</b><small>quotes</small></div><div><b id="sOk">–</b><small>exact</small></div><div><b id="sCh">–</b><small>changed</small></div><div><b id="sNo">–</b><small>not found</small></div></div>
+  <div class="ctrls"><button class="go" id="btnRun">Check quotes</button><button class="chip" id="btnOpenMs">Open paper</button><button class="chip" id="btnOpenTr">Add transcripts</button><button class="chip" id="btnReport">Save report</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Verbatim</h2>
+  <p>A quote in a paper is a promise that the participant said exactly that. Verbatim checks every one against your transcripts.</p>
+  <ul>
+    <li><b>Exact</b> quotes, with the transcript and line they come from.</li>
+    <li><b>Cut properly</b> with an ellipsis, and words added in [square brackets].</li>
+    <li><b>Changed</b> quotes, with the words added, dropped or swapped shown side by side.</li>
+    <li><b>Joined</b> from two places without an ellipsis, <b>given to the wrong participant</b>, or <b>not found</b> at all.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample</button></div>
+  <small>Runs on your device; nothing is uploaded. Opens .txt, .md and .docx. Works for English and Hindi.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/files/files.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="verbatim.js?v=1"></script>
+</body>
+</html>

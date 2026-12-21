@@ -6,7 +6,7 @@ Live at **https://jhaapad.github.io/lappad/** once GitHub Pages is switched on (
 
 ## Experiments
 
-60 experiments in 9 groups. Each folder has its own README with what it does and its limits.
+61 experiments in 9 groups. Each folder has its own README with what it does and its limits.
 
 ### Phone apps
 
@@ -39,6 +39,7 @@ For reading, writing, citing, interviewing, coding and sampling, on your own dev
 | Folder | What it is |
 | --- | --- |
 | [`probe/`](probe/) | **Probe**. Paste an interview transcript and see how the interviewing went: who did the talking, open and closed questions, leading and stacked ones, and answers cut short. |
+| [`verbatim/`](verbatim/) | **Verbatim**. Check every quote in your paper against the interview transcripts: exact, cut properly, changed, joined from two places, or the wrong speaker. |
 | [`items/`](items/) | **Items**. Paste a survey questionnaire and see broken answer options, such as number ranges that overlap or leave gaps and lopsided scales, plus leading and double-barrelled questions. |
 | [`sahaj/`](sahaj/) | **Sahaj**. Check how easy a Hindi questionnaire or consent form is to follow: bookish words with everyday swaps, rare words, long sentences, a score for each. |
 | [`consent/`](consent/) | **Consent**. Paste a participant information sheet or consent form and see which of the twenty usual items are there, which are missing, and plain sentences to add. |
