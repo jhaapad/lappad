@@ -6,7 +6,7 @@ Live at **https://jhaapad.github.io/lappad/** once GitHub Pages is switched on (
 
 ## Experiments
 
-61 experiments in 9 groups. Each folder has its own README with what it does and its limits.
+62 experiments in 9 groups. Each folder has its own README with what it does and its limits.
 
 ### Phone apps
 
@@ -19,11 +19,12 @@ Android apps to install, each also usable in the browser: a keyboard where every
 
 ### Make sounds
 
-Instruments you play by drawing, drumming, walking, singing, typing or humming, the weather as music, and a train to ride.
+Instruments you play by drawing, drumming, walking, singing, humming or filling bottles with water, the weather as music, and a train to ride.
 
 | Folder | What it is |
 | --- | --- |
 | [`rico/`](rico/) | **Rico**. Ricochet, a music machine you draw. Draw strings, drop balls, and every bounce plays a note. Now with a Studio: let it evolve by itself, turn a photo into a machine, play your own recorded sound, tilt to steer, and mix. |
+| [`bottles/`](bottles/) | **Bottles**. Tune a row of glass bottles with water by ear: tap or blow, and it says add water or pour some out until each rings a note of the scale. Then play songs on them while it listens. |
 | [`train/`](train/) | **Window seat**. A train journey to sit back in: the view slides by, wheels clatter over the joints, bridges, tunnels, rain and stations, timed to the trip length you pick. |
 | [`hum/`](hum/) | **Hum**. Hum or whistle a tune and get it back as written notes, with the key, chords that fit and a MIDI file. |
 | [`sky/`](sky/) | **Skysound**. Hear the weather. The next two days of forecast play as music, or the sky outside becomes a calm sound to work to. |

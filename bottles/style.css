@@ -1,0 +1,5 @@
+:root { --bg: #0a1214; --panel: #121c1f; --hot: #88d8ff; --two: #ffd27a; --gocol: #03141c; }
+.stage { display: flex; padding: 0 8px 4px; }
+#cv { flex: 1; width: 100%; min-height: 0; display: block; touch-action: manipulation; }
+.msg { text-align: center; font-weight: 700; font-size: 16px; min-height: 1.4em; margin: 2px auto 8px; max-width: 640px; }
+.ctrls + .ctrls { margin-top: 6px; }
