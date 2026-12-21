@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'io.github.jhaapad.ruko'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'io.github.jhaapad.ruko'
+        minSdk 24
+        targetSdk 35
+        versionCode = Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+        versionName = "1.0." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KS_FILE') ?: 'missing.jks')
+            storePassword System.getenv('KS_PASS') ?: ''
+            keyAlias 'keysong'
+            keyPassword System.getenv('KS_PASS') ?: ''
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17; encoding 'UTF-8' }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
