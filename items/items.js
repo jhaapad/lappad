@@ -133,12 +133,21 @@ b) No`;
     it.flags = f; return it;
   }
   const fmt = n => n === Infinity ? 'the top' : n === -Infinity ? 'the bottom' : (Math.round(n * 100) / 100).toLocaleString('en-IN');
+  // rough interview length: the question and options read aloud, plus time to answer
+  function minutes(items) {
+    let sec = 0;
+    for (const it of items) {
+      const hi = /[\u0900-\u097F]/.test(it.q), words = (it.q + ' ' + it.opts.join(' ')).split(/\s+/).filter(Boolean).length;
+      sec += words / (hi ? 110 : 140) * 60 + (it.opts.length ? 4 + it.opts.length * 0.8 : /^(?:why|how|what|describe|tell|explain|क्यों|कैसे|बताइए|बताएं)/i.test(it.q) ? 45 : 10);
+    }
+    const m = sec / 60; return m < 1 ? '<1 min' : Math.round(m) + ' min';
+  }
   let last = [];
   function render() {
     const items = last = parse($('#src').value).map(check);
     if (!items.length) { $('#out').innerHTML = '<p style="color:var(--dim)">Paste a questionnaire to check it.</p>'; ['sQ', 'sOk'].forEach(i => $('#' + i).textContent = '–'); $('#sW').textContent = $('#sO').textContent = 0; return; }
     const w = items.reduce((a, i) => a + i.flags.filter(f => f.kind === 'w').length, 0), o = items.reduce((a, i) => a + i.flags.filter(f => f.kind === 'o').length, 0);
-    $('#sQ').textContent = items.length; $('#sW').textContent = w; $('#sO').textContent = o; $('#sOk').textContent = items.filter(i => !i.flags.length).length;
+    $('#sQ').textContent = items.length; $('#sW').textContent = w; $('#sO').textContent = o; $('#sOk').textContent = minutes(items);
     $('#out').innerHTML = items.map((it, n) => `<div class="q"><b>${n + 1}. ${esc(it.q)}</b>${it.opts.length ? `<div class="opts">${it.opts.map((x, i) => `<span class="${it.bad && it.bad.has(i) ? 'bad' : ''}">${esc(x)}</span>`).join('')}</div>` : ''}${it.flags.length ? it.flags.map(f => `<div class="fl ${f.kind}">${esc(f.msg)}${f.hit ? ` <q>${esc(f.hit)}</q>` : ''}<i>${esc(f.fix)}</i></div>`).join('') : '<div class="okq">No problems found.</div>'}</div>`).join('');
   }
   function setView(v) { document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); $('#vIn').classList.toggle('on', v === 'in'); $('#vOut').classList.toggle('on', v === 'out'); }
