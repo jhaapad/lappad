@@ -1,0 +1,48 @@
+name: Ginti APK
+on:
+  push:
+    branches: [main]
+    paths: ['apps/ginti/**', '.github/workflows/ginti.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: ginti, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      # The signing key lives only in this repository's private Actions cache, never in the code,
+      # so every build is signed the same way and updates install over the old app.
+      - name: Restore signing key
+        id: key
+        uses: actions/cache/restore@v4
+        with: { path: ~/.keysong-key, key: keysong-signing-key-v1 }
+      - name: Make a signing key the first time
+        if: steps.key.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.keysong-key
+          openssl rand -hex 24 > ~/.keysong-key/pass
+          keytool -genkeypair -keystore ~/.keysong-key/keysong.jks -alias keysong -keyalg RSA -keysize 3072 -validity 20000 \
+            -storepass "$(cat ~/.keysong-key/pass)" -keypass "$(cat ~/.keysong-key/pass)" -dname "CN=Keysong, O=jhaapad"
+      - name: Save signing key
+        if: steps.key.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: ~/.keysong-key, key: keysong-signing-key-v1 }
+      - name: Build
+        working-directory: apps/ginti
+        run: |
+          export KS_FILE=~/.keysong-key/keysong.jks KS_PASS="$(cat ~/.keysong-key/pass)"
+          gradle --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../../ginti.apk
+          sha256sum ../../ginti.apk
+      - name: Publish to the release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view ginti >/dev/null 2>&1 || gh release create ginti --title "Ginti" --notes "Count traffic, people or anything else with big buttons, alone or on several phones at once, and export the counts. Download ginti.apk below." --latest=false
+          gh release upload ginti ginti.apk --clobber
+          gh release edit ginti --notes "Count traffic, people or anything else with big buttons, alone or on several phones at once, and export the counts. Build ${{ github.run_number }} from ${GITHUB_SHA::7}. Download ginti.apk below."
