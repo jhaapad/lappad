@@ -1,0 +1,27 @@
+.stage { display: flex; flex-direction: column; padding: 0 12px 8px; gap: 8px; overflow: auto; }
+.box { max-width: 760px; width: 100%; margin: 0 auto; }
+.out { padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.25); font-size: 15px; line-height: 1.55; }
+.out h4 { margin: 14px 0 6px; font: 800 12px/1 system-ui; letter-spacing: .1em; text-transform: uppercase; color: var(--two); }
+.out h4:first-child { margin-top: 0; }
+textarea.src { width: 100%; min-height: 34vh; resize: vertical; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.3); font: 15px/1.6 system-ui, "Noto Sans Devanagari", sans-serif; }
+input.f, select.f { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.3); font: inherit; min-width: 0; }
+.rowf { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+.rowf label { color: var(--dim); font-size: 13px; }
+table.t { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.t td, table.t th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+table.t th { color: var(--dim); font-weight: 600; font-size: 12px; }
+.bad { color: #ff7a6a; } .ok { color: #68e1a0; } .warn { color: #ffb35c; }
+.big { font-size: 28px; font-weight: 800; }
+:root { --bg: #160f12; --panel: #1f161a; --hot: #ff6f91; --two: #ffd36f; --gocol: #22050d; }
+.tw { font: 600 clamp(22px, 6vw, 34px)/1.35 system-ui, "Noto Sans Devanagari", sans-serif; padding: 18px 6px; text-align: center; min-height: 120px; }
+.tw .w { display: inline-block; margin: 0 .12em; border-bottom: 3px solid transparent; transition: .2s; }
+.tw .w.ok { color: #68e1a0; } .tw .w.miss { color: #ff7a6a; border-bottom-color: #ff7a6a; }
+.tw small { display: block; font: 500 14px system-ui; color: var(--dim); margin-top: 8px; }
+.mic { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 8px 0 12px; }
+.big2 { font-size: 18px; padding: 18px 28px; border-radius: 99px; user-select: none; -webkit-user-select: none; touch-action: none; }
+.big2.rec { background: #ff3b5c !important; color: #fff; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 12px rgba(255,59,92,.2); } }
+.clock { font: 800 28px ui-monospace, monospace; min-width: 90px; }
+.party { margin-top: 14px; }
+.heard { color: var(--dim); font-size: 14px; margin-top: 6px; }
+.out:empty { display: none; }

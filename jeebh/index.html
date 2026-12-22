@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160f12">
+<meta name="description" content="Hindi and English tongue twisters, said out loud three times fast. The phone listens, marks every word you fumbled, and times you. Pass the phone round for a party round.">
+<title>Jeebh · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23160f12'/%3E%3Cpath d='M14 26c0-10 8-16 18-16s18 6 18 16v6H14z' fill='%23ff6f91'/%3E%3Cpath d='M20 32h24v6c0 10-5 16-12 16s-12-6-12-16z' fill='%23ff9fb4'/%3E%3Cpath d='M32 36v12' stroke='%23e0476b' stroke-width='3'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Jeebh</h1>
+  
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box">
+    <div class="rowf"><select class="f" id="lang"><option value="hi">हिंदी</option><option value="en">English</option><option value="own">My own</option></select><select class="f" id="times"><option value="1">once</option><option value="3" selected>three times</option><option value="5">five times</option></select><button class="chip" id="btnNext">Another</button></div>
+    <div class="tw" id="tw"></div>
+    <textarea class="src" id="own" hidden placeholder="Type your own tongue twister"></textarea>
+    <div class="mic"><button class="go big2" id="btnMic">Hold to say it</button><div class="clock" id="clock">0.0s</div></div>
+    <div class="out" id="out"></div>
+    <div class="party"><div class="rowf"><label>Players</label><input class="f" id="players" placeholder="Asha, Ravi, Meena" style="flex:1"><button class="chip" id="btnParty">Party round</button></div><div id="board"></div></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="chip" id="btnHear">Hear it</button><button class="chip" id="btnBest">Best times</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Jeebh</h2>
+  <p>Say the twister as many times as it asks, as fast as you can. Jeebh listens with your phone's speech recogniser and shows which words came out right.</p>
+  <ul>
+    <li><b>Twenty twisters</b> in Hindi and English, or type your own.</li>
+    <li><b>Hold the button</b> while you speak. Your time counts only if nine words in ten were caught.</li>
+    <li><b>Party round:</b> type names, pass the phone, see who is fastest and cleanest.</li>
+  </ul>
+  <p style="color:var(--dim);font-size:13px">Speech recognition works in Chrome and Edge, and sends audio to the browser's speech service. Without it, Jeebh times you and you judge yourselves.</p>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="jeebh.js?v=1"></script>
+</body>
+</html>
