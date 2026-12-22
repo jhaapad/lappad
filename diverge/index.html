@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1014">
+<meta name="description" content="Turn agree-disagree survey answers into a clear diverging bar chart: paste the spreadsheet, it finds the scale, and you save a picture for your paper or slides.">
+<title>Diverge · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1014'/%3E%3Crect x='8' y='14' width='20' height='9' fill='%23ff7a6a'/%3E%3Crect x='28' y='14' width='28' height='9' fill='%236fb8ff'/%3E%3Crect x='14' y='29' width='14' height='9' fill='%23ff7a6a'/%3E%3Crect x='28' y='29' width='20' height='9' fill='%236fb8ff'/%3E%3Crect x='4' y='44' width='24' height='9' fill='%23ff7a6a'/%3E%3Crect x='28' y='44' width='12' height='9' fill='%236fb8ff'/%3E%3Cpath d='M28 8v50' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Diverge</h1>
+  
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box">
+    <textarea class="src" id="src" spellcheck="false" placeholder="Paste survey answers from a spreadsheet: one row per person, one column per question, with a header row. Words (Agree, Disagree…) or numbers 1 to 5 both work."></textarea>
+    <div class="rowf"><label>Sort</label><select class="f" id="sort"><option value="as">as in the sheet</option><option value="pos">most agreement first</option><option value="neg">most disagreement first</option></select><label>Middle answer</label><select class="f" id="mid"><option value="split">split across the centre</option><option value="side">shown apart, on the right</option></select><label>Colours</label><select class="f" id="pal"><option value="rb">red to blue</option><option value="og">orange to green</option><option value="grey">greys, for print</option></select></div>
+    <canvas id="cv"></canvas>
+    <div class="out" id="out"></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="go" id="btnPng">Save picture</button><button class="chip" id="btnOpen">Open CSV</button><button class="chip" id="btnTable">Copy % table</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Diverge</h2>
+  <p>The standard chart for Likert questions, without fighting a spreadsheet.</p>
+  <ul>
+    <li><b>Paste the answers</b> as they come from Google Forms, KoBo or Excel. It finds which columns are agree-disagree style, satisfied-dissatisfied, never-always, or 1 to 5.</li>
+    <li><b>Bars centred on neutral,</b> with percentages, sorted as you like, in colour or greys for print.</li>
+    <li><b>Save a picture</b> and copy the percentage table.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample</button></div>
+  <small>Runs on your device. English and Hindi answer words are recognised.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/files/files.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="diverge.js?v=1"></script>
+</body>
+</html>
