@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1012">
+<meta name="description" content="Tell the time the Hindi way: sawa teen, sadhe chaar, paune paanch, dedh and dhai. A clock that says the time in words, and a quiz to learn it.">
+<title>Samay · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1012'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23ffd166' stroke-width='4'/%3E%3Cpath d='M32 32V16M32 32l10 6' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Samay</h1>
+  <button class="pill" id="btnMode">Quiz</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="cv"></canvas>
+  <div class="say" id="say"></div>
+  <div class="opts" id="opts"></div>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="chip" id="btnM">− 15 min</button><button class="go" id="btnNow">Now</button><button class="chip" id="btnP">+ 15 min</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Samay</h2>
+  <p>In Hindi, 3:15 is "sawa teen", 4:30 is "saadhe chaar", 4:45 is "paune paanch", and 1:30 and 2:30 have names of their own.</p>
+  <ul>
+    <li><b>A clock</b> that says the time in Hindi words, with the Roman spelling and morning, afternoon, evening or night.</li>
+    <li><b>Drag the hands</b> or step by 15 minutes to hear any time.</li>
+    <li><b>A quiz</b> that shows a clock and asks which words fit.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="samay.js?v=1"></script>
+</body>
+</html>

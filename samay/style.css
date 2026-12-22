@@ -1,0 +1,8 @@
+:root { --bg: #0e1012; --panel: #171a1e; --hot: #ffd166; --two: #6fb8ff; --gocol: #1a1200; }
+.stage { display: flex; flex-direction: column; align-items: center; padding: 0 12px 8px; }
+#cv { width: min(78vw, 46vh); height: min(78vw, 46vh); display: block; touch-action: none; }
+.say { text-align: center; margin: 10px 0; font: 700 clamp(28px, 7vw, 44px)/1.2 system-ui, "Noto Sans Devanagari", sans-serif; }
+.say small { display: block; font: 500 16px/1.5 system-ui; color: var(--dim); }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(560px, 100%); }
+.opts button { padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--chip); font: 600 20px system-ui, "Noto Sans Devanagari", sans-serif; }
+.opts button.right { border-color: #68e1a0; color: #68e1a0; } .opts button.wrong { border-color: #ff7a6a; color: #ff7a6a; }
