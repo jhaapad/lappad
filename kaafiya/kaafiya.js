@@ -49,7 +49,7 @@
   async function load() {
     if (HI) return;
     const t = await (await fetch('../sahaj/hi.tsv')).text();
-    HI = t.split('\n').map(l => l.split('\t')[0]).filter(w => /^[\u0900-\u097F]{2,}$/.test(w) && /[\u0915-\u0939]/.test(w));
+    HI = t.split('\n').map(l => l.split('\t')[0]).filter(w => !/\u094D$/.test(w) && /^[\u0900-\u097F]{2,}$/.test(w) && /[\u0915-\u0939]/.test(w));
     KEYS = HI.map(w => roman(w));
   }
   function keys(r) {
@@ -83,7 +83,7 @@
     const f = pick(res.full), c = pick(res.close);
     $('#out').innerHTML = `<p>Rhymes for <b style="font-size:20px">${esc(word)}</b>${radif ? ` with the radif <b>${esc(radif)}</b>` : ''} <span style="color:var(--dim)">· ${mat(word)} matras</span></p>` +
       `<h4>Full rhymes · ${res.full.length}</h4>${f.length ? `<div class="words">${f.map(chip).join('')}</div>` : '<p style="color:var(--dim)">None in the word list' + (m ? ' with that many matras' : '') + '.</p>'}` +
-      (res.k.close !== res.k.full ? `<h4>Close rhymes · ${res.close.length}</h4>${c.length ? `<div class="words">${c.map(chip).join('')}</div>` : '<p style="color:var(--dim)">None.</p>'}` : '') +
+      (res.k.close !== res.k.full && res.close.length ? `<h4>Close rhymes · ${res.close.length}</h4>${c.length ? `<div class="words">${c.map(chip).join('')}</div>` : '<p style="color:var(--dim)">None.</p>'}` : '') +
       `<p style="color:var(--dim);font-size:13px">Tap a word to copy it. Most common words first.</p>`;
     window.__last = { f: res.full, c: res.close };
   }
