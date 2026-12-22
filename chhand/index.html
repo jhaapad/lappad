@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#130f0a">
+<meta name="description" content="Write a doha, chaupai, sortha or rola and see the matras counted under every syllable, laghu and guru, line by line, with where a line is long or short.">
+<title>Chhand · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23130f0a'/%3E%3Ctext x='32' y='36' font-size='24' text-anchor='middle' font-family='sans-serif' fill='%23ffcf70'%3E%E0%A4%9B%E0%A4%82%3C/text%3E%3Ctext x='32' y='56' font-size='12' text-anchor='middle' font-family='system-ui' font-weight='700' fill='%23c9a98f'%3E%E0%A5%A4 %E0%A4%BD %E0%A5%A4 %E0%A4%BD%3C/text%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Chhand</h1>
+  <button class="pill" id="btnForm">Doha</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box">
+    <textarea class="src" id="src" spellcheck="false" lang="hi" placeholder="यहाँ दोहा या चौपाई लिखें। हर पंक्ति नई लाइन में।"></textarea>
+    <div class="out" id="out" lang="hi"></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="go" id="btnRun">Count</button><button class="chip" id="btnSample">A sample</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Chhand</h2>
+  <p>A doha has 13 and 11 matras in each half line; a chaupai 16 in each part. Counting by hand is slow. Chhand counts as you write.</p>
+  <ul>
+    <li><b>Every syllable marked</b> laghu (।, one matra) or guru (ऽ, two).</li>
+    <li><b>Doha, sortha, chaupai, rola,</b> or just counting, with each part checked against its count.</li>
+    <li><b>The usual rules:</b> long vowels, anusvara and visarga make a guru, and a short syllable before a joined consonant becomes guru.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a doha</button></div>
+  <small>Poets bend these rules on purpose, especially at the end of a line and with ह and र. Treat the count as a guide.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="chhand.js?v=1"></script>
+</body>
+</html>
