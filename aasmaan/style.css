@@ -1,0 +1,12 @@
+:root { --bg: #0b0f16; --panel: #141a24; --hot: #87b8e8; --two: #f4b183; --gocol: #04101c; }
+.stage { display: flex; flex-direction: column; padding: 0 12px 8px; }
+.cam { position: relative; flex: 1; min-height: 0; border-radius: 18px; overflow: hidden; background: #000; }
+.cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ring { position: absolute; left: 50%; top: 50%; width: 34vmin; height: 34vmin; transform: translate(-50%, -50%); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 9999px rgba(0,0,0,.25); }
+.now { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-weight: 800; font-size: 18px; text-shadow: 0 1px 6px #000; }
+.diary { flex: 1; overflow: auto; }
+.day { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.day small { width: 62px; color: var(--dim); font-size: 12px; flex: none; }
+.sw { width: 34px; height: 34px; border-radius: 8px; flex: none; position: relative; }
+.sw:hover::after { content: attr(data-t); position: absolute; bottom: 110%; left: 0; background: #000; color: #fff; font-size: 11px; padding: 3px 6px; border-radius: 6px; white-space: nowrap; }
+.sum { margin: 10px 0; color: var(--dim); font-size: 14px; }

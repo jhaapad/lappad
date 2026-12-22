@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f16">
+<meta name="description" content="Point the camera at the sky and keep its colour, day after day, as a diary of swatches. Over weeks it becomes a picture of your sky: blue mornings, hazy winters, monsoon greys.">
+<title>Aasmaan · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f16'/%3E%3Crect x='8' y='10' width='14' height='14' rx='3' fill='%2387b8e8'/%3E%3Crect x='25' y='10' width='14' height='14' rx='3' fill='%23c9d6df'/%3E%3Crect x='42' y='10' width='14' height='14' rx='3' fill='%23f4b183'/%3E%3Crect x='8' y='27' width='14' height='14' rx='3' fill='%23a9b4bd'/%3E%3Crect x='25' y='27' width='14' height='14' rx='3' fill='%236c8fb5'/%3E%3Crect x='42' y='27' width='14' height='14' rx='3' fill='%23d9c9a3'/%3E%3Crect x='8' y='44' width='14' height='14' rx='3' fill='%23394b6b'/%3E%3Crect x='25' y='44' width='14' height='14' rx='3' fill='%2395aec4'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Aasmaan</h1>
+  <button class="pill" id="btnDiary">Diary</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="cam"><video id="vid" playsinline muted></video><div class="ring" id="ring"></div><div class="now" id="now"></div></div>
+  <div class="diary" id="diary" hidden></div>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="go" id="btnCatch">Keep this sky</button><button class="chip" id="btnPhoto">From a photo</button><button class="chip" id="btnPoster">Save poster</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Aasmaan</h2>
+  <p>A diary of the colour of your sky.</p>
+  <ul>
+    <li><b>Point the camera up</b> at open sky, away from the sun, and keep the colour in the circle.</li>
+    <li><b>Each one is named,</b> like Clear blue, Winter haze or Monsoon grey, and kept with its date and time.</li>
+    <li><b>Over the weeks</b> the diary shows how your sky changes by hour and season. Save it as a poster.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Open the camera</button><button class="ghost" id="btnDemo">See a sample diary</button></div>
+  <small>Colours stay on this phone. Phone cameras adjust colour by themselves, so take it as a picture of the sky, not a measurement of the air.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="aasmaan.js?v=1"></script>
+</body>
+</html>
