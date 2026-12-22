@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1213">
+<meta name="description" content="Paste a questionnaire and check its skip logic: every go-to that points nowhere, jumps backwards, questions nobody can reach, and numbers used twice. Then walk through it as a respondent would.">
+<title>Skip · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1213'/%3E%3Crect x='10' y='8' width='22' height='9' rx='2' fill='%2368e1a0'/%3E%3Crect x='10' y='27' width='22' height='9' rx='2' fill='%2368e1a0'/%3E%3Crect x='10' y='46' width='22' height='9' rx='2' fill='%2368e1a0'/%3E%3Cpath d='M34 12c22 0 22 38 0 38' stroke='%23ffb35c' stroke-width='3' fill='none'/%3E%3Cpath d='M38 46l-5 4 6 2' stroke='%23ffb35c' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Skip</h1>
+  
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box">
+    <textarea class="src" id="src" spellcheck="false" placeholder="Paste the questionnaire, with its routing written in, like: If No, go to Q12. Or open a .docx."></textarea>
+    <div class="rowf"><button class="chip on" data-v="check">Problems</button><button class="chip" data-v="map">Map</button><button class="chip" data-v="walk">Walk through</button><button class="chip" data-v="list">All routes</button></div>
+    <div class="out" id="out"></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="go" id="btnRun">Check</button><button class="chip" id="btnOpen">Open file</button><button class="chip" id="btnSave">Save report</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Skip</h2>
+  <p>A survey whose routing sends people to a question that was renumbered, or back in a loop, only shows its fault in the field. Skip reads the instructions as written.</p>
+  <ul>
+    <li><b>Finds questions</b> numbered Q1, 1., B3 or 2a, and routing like "If No, go to Q12", "skip to 7", "→ Q5", "end interview", or प्रश्न 12 पर जाएँ.</li>
+    <li><b>Flags</b> targets that don't exist, backward jumps, jumps to the next question anyway, numbers used twice or skipped, and questions that no path reaches.</li>
+    <li><b>Map and walk:</b> see every jump as an arc, or answer your way through it to try a path.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample</button></div>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/files/files.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="skip.js?v=1"></script>
+</body>
+</html>

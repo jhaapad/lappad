@@ -1,0 +1,26 @@
+.stage { display: flex; flex-direction: column; padding: 0 12px 8px; gap: 8px; overflow: auto; }
+.box { max-width: 760px; width: 100%; margin: 0 auto; }
+.out { padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.25); font-size: 15px; line-height: 1.55; }
+.out h4 { margin: 14px 0 6px; font: 800 12px/1 system-ui; letter-spacing: .1em; text-transform: uppercase; color: var(--two); }
+.out h4:first-child { margin-top: 0; }
+textarea.src { width: 100%; min-height: 34vh; resize: vertical; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.3); font: 15px/1.6 system-ui, "Noto Sans Devanagari", sans-serif; }
+input.f, select.f { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.3); font: inherit; min-width: 0; }
+.rowf { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+.rowf label { color: var(--dim); font-size: 13px; }
+table.t { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.t td, table.t th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+table.t th { color: var(--dim); font-weight: 600; font-size: 12px; }
+.bad { color: #ff7a6a; } .ok { color: #68e1a0; } .warn { color: #ffb35c; }
+.big { font-size: 28px; font-weight: 800; }
+:root { --bg: #0f1213; --panel: #171b1c; --hot: #68e1a0; --two: #ffb35c; --gocol: #04140c; }
+textarea.src { min-height: 26vh; }
+.prob { padding: 8px 10px; border-radius: 10px; background: rgba(255,122,106,.08); border: 1px solid rgba(255,122,106,.25); margin: 6px 0; font-size: 14px; }
+.prob.w { background: rgba(255,179,92,.08); border-color: rgba(255,179,92,.25); }
+.prob b { font-family: ui-monospace, monospace; }
+.qid { font: 700 13px ui-monospace, monospace; color: var(--hot); }
+.walkq { padding: 12px; border-radius: 12px; border: 1px solid var(--line); margin: 8px 0; }
+.walkq .txt { margin: 4px 0 10px; }
+.walkq .chip { margin: 3px 4px 3px 0; }
+.trail { font: 13px ui-monospace, monospace; color: var(--dim); margin-bottom: 8px; word-break: break-word; }
+svg.map text { font: 14px system-ui; fill: var(--ink, #ddd); }
+svg.map .id { font: 700 14px ui-monospace, monospace; fill: #68e1a0; }
