@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1112">
+<meta name="description" content="Turn an interview guide into pocket cards: four to a sheet, cut along the lines, one section to a card, questions numbered and probes indented, in large type you can read while listening.">
+<title>Pocket · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1112'/%3E%3Crect x='10' y='12' width='20' height='26' rx='3' fill='%23f3efe6'/%3E%3Crect x='34' y='12' width='20' height='26' rx='3' fill='%23f3efe6'/%3E%3Crect x='10' y='40' width='20' height='14' rx='3' fill='%23f3efe6' opacity='.7'/%3E%3Cpath d='M14 20h12M14 26h9M38 20h12M38 26h9' stroke='%23333' stroke-width='2'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Pocket</h1>
+  
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box noprint">
+    <div class="rowf"><label>Cards a sheet</label><select class="f" id="per"><option value="4">4 (A6, postcard size)</option><option value="8">8 (A7, smaller)</option><option value="2">2 (A5, half sheet)</option></select><label>Title</label><input class="f" id="title" placeholder="Study or interview name" style="flex:1"></div>
+    <textarea class="src" id="src" spellcheck="false" placeholder="Paste the guide. Section headings start with # or end with a colon. Probes start with - or *. Every other line is a question."></textarea>
+  </div>
+  <div id="sheets"></div>
+</main>
+
+<section class="dock">
+  <div class="ctrls noprint"><button class="go" id="btnPrint">Print or save as PDF</button><button class="chip" id="btnSample">A sample</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Pocket</h2>
+  <p>A guide on a full A4 page is hard to glance at mid-conversation. Cards fit in a hand or a notebook.</p>
+  <ul>
+    <li><b>One section a card,</b> spilling onto the next card when long, with the card number and section on each.</li>
+    <li><b>Questions numbered,</b> probes indented under them, in large type.</li>
+    <li><b>Four, eight or two to an A4 sheet,</b> with cut lines. Print, or save as a PDF.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample</button></div>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="pocket.js?v=1"></script>
+</body>
+</html>
