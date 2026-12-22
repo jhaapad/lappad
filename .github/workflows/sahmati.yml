@@ -1,0 +1,48 @@
+name: Sahmati APK
+on:
+  push:
+    branches: [main]
+    paths: ['apps/sahmati/**', '.github/workflows/sahmati.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: sahmati, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      # The signing key lives only in this repository's private Actions cache, never in the code,
+      # so every build is signed the same way and updates install over the old app.
+      - name: Restore signing key
+        id: key
+        uses: actions/cache/restore@v4
+        with: { path: ~/.keysong-key, key: keysong-signing-key-v1 }
+      - name: Make a signing key the first time
+        if: steps.key.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.keysong-key
+          openssl rand -hex 24 > ~/.keysong-key/pass
+          keytool -genkeypair -keystore ~/.keysong-key/keysong.jks -alias keysong -keyalg RSA -keysize 3072 -validity 20000 \
+            -storepass "$(cat ~/.keysong-key/pass)" -keypass "$(cat ~/.keysong-key/pass)" -dname "CN=Keysong, O=jhaapad"
+      - name: Save signing key
+        if: steps.key.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: ~/.keysong-key, key: keysong-signing-key-v1 }
+      - name: Build
+        working-directory: apps/sahmati
+        run: |
+          export KS_FILE=~/.keysong-key/keysong.jks KS_PASS="$(cat ~/.keysong-key/pass)"
+          gradle --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../../sahmati.apk
+          sha256sum ../../sahmati.apk
+      - name: Publish to the release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view sahmati >/dev/null 2>&1 || gh release create sahmati --title "Sahmati" --notes "Take informed consent on a phone, read aloud in Hindi or English, signed or spoken, and saved as a PDF. Download sahmati.apk below." --latest=false
+          gh release upload sahmati sahmati.apk --clobber
+          gh release edit sahmati --notes "Take informed consent on a phone, read aloud in Hindi or English, signed or spoken, and saved as a PDF. Build ${{ github.run_number }} from ${GITHUB_SHA::7}. Download sahmati.apk below."
