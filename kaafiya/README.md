@@ -1,0 +1,3 @@
+# Kaafiya
+
+A Hindi rhyme finder for a sher, a song, a slogan or a card. Type a word in Devanagari or in English letters (jaana finds जाना) and Kaafiya lists the words from twenty thousand common Hindi words that rhyme with it, most common first. Full rhymes share everything from the second-last vowel (जाना, खाना, दाना); close rhymes share the last syllable (सपना, अपना). Each word shows its matra count, and you can filter by matras to keep a metre. Give a whole line and tick radif to rhyme the second-last word and keep the last word, the radif, after each rhyme. Tap a word to copy it. Word list from FrequencyWords (Hermit Dave, CC BY-SA 4.0).
