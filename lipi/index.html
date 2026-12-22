@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120f12">
+<meta name="description" content="Turn Hindi typed in English letters, like a Hinglish transcript or chat, into Devanagari in one go: "aap kahan se aaye ho" becomes "आप कहाँ से आए हो". English words can stay English. Tap any word to pick another spelling.">
+<title>Lipi · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120f12'/%3E%3Ctext x='18' y='30' font-size='16' text-anchor='middle' font-family='system-ui' font-weight='800' fill='%23ffb35c'%3Eka%3C/text%3E%3Cpath d='M30 26h8' stroke='%23fff' stroke-width='3'/%3E%3Ctext x='48' y='32' font-size='22' text-anchor='middle' font-family='sans-serif' fill='%23ff8fb1'%3E%E0%A4%95%3C/text%3E%3Ctext x='32' y='54' font-size='12' text-anchor='middle' font-family='sans-serif' fill='%23c9a98f'%3E%E0%A4%B2%E0%A4%BF%E0%A4%AA%E0%A4%BF%3C/text%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Lipi</h1>
+  
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box">
+    <textarea class="src" id="src" spellcheck="false" placeholder="Paste Hindi written in English letters."></textarea>
+    <div class="rowf"><label><input type="checkbox" id="keepEn" checked> keep English words in English</label><label><input type="checkbox" id="keepTags" checked> keep speaker labels like R: and I:</label></div>
+    <div class="out" id="out" lang="hi"></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="go" id="btnCopy">Copy the Devanagari</button><button class="chip" id="btnOpen">Open file</button><button class="chip" id="btnSave">Save .txt</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Lipi</h2>
+  <p>Hinglish transcripts and chats are quick to type and slow to read. Lipi writes them in Devanagari.</p>
+  <ul>
+    <li><b>Words are matched</b> against 20,000 common Hindi words, so "kahan" becomes कहाँ and "nahi" नहीं, not a letter-by-letter guess.</li>
+    <li><b>English words stay English</b> if you like: office, phone, problem.</li>
+    <li><b>Tap any word</b> to pick another spelling. Words in no list are spelled out by rule and underlined to check.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample</button></div>
+  <small>Runs on your device. Word list from FrequencyWords (Hermit Dave, CC BY-SA 4.0).</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/files/files.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="lipi.js?v=1"></script>
+</body>
+</html>
