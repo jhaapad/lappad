@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100e0c">
+<meta name="description" content="Paste the script of a talk and see if it fits your slot, slide by slide. Then rehearse it: the script scrolls as you speak, and you see whether each slide ran long or short.">
+<title>Rehearse · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100e0c'/%3E%3Crect x='8' y='12' width='48' height='30' rx='4' fill='none' stroke='%23ffb35c' stroke-width='4'/%3E%3Cpath d='M32 42v10M22 54h20' stroke='%23ffb35c' stroke-width='4'/%3E%3Cpath d='M16 22h24M16 30h16' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Rehearse</h1>
+  <button class="pill" id="btnMode">Rehearse</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box" id="plan">
+    <div class="rowf"><label>Slot</label><input class="f" id="slot" type="number" value="15" style="width:70px"><label>minutes · speaking pace</label><input class="f" id="wpm" type="number" value="130" style="width:80px"><label>words a minute</label></div>
+    <textarea class="src" id="src" spellcheck="false" placeholder="Paste your talk. Put a line with --- (or a line starting with Slide) where each slide begins."></textarea>
+    <div class="out" id="out"></div>
+  </div>
+  <div id="tpwrap" hidden>
+    <div class="tp" id="tp"></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="stats"><div><b id="sTot">–</b><small>script length</small></div><div><b id="sSlot">–</b><small>slot</small></div><div><b id="sNow">0:00</b><small>clock</small></div><div><b id="sDiff">–</b><small>ahead or behind</small></div></div>
+  <div class="ctrls"><button class="chip" id="btnPrev">‹ Slide</button><button class="go" id="btnGo">Start</button><button class="chip" id="btnNext">Slide ›</button><button class="chip" id="btnListen">Follow my voice</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Rehearse</h2>
+  <p>Most talks run long because the script was never timed slide by slide.</p>
+  <ul>
+    <li><b>Fit:</b> paste the script, set the slot and your pace, and see each slide's time and where to cut.</li>
+    <li><b>Rehearse:</b> the script shows large and moves to the next slide as you tap, or follows your voice in Chrome.</li>
+    <li><b>After:</b> each slide's planned and real time, so you know which ones to trim.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample</button></div>
+  <small>Following your voice uses the browser's speech recognition, which in Chrome sends the sound to Google. Tapping works with no sound sent anywhere.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="rehearse.js?v=1"></script>
+</body>
+</html>
