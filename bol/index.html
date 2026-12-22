@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140c0a">
+<meta name="description" content="Type tabla bols, dha dhin dhin dha, and hear them played in the taal you pick, at any speed, with the cycle drawn round a circle and a tanpura behind.">
+<title>Bol · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140c0a'/%3E%3Cellipse cx='22' cy='38' rx='14' ry='16' fill='%23a0522d'/%3E%3Cellipse cx='22' cy='26' rx='12' ry='5' fill='%23f3e1c7'/%3E%3Cellipse cx='44' cy='40' rx='10' ry='14' fill='%238b6b4a'/%3E%3Cellipse cx='44' cy='29' rx='8' ry='4' fill='%23f3e1c7'/%3E%3Ccircle cx='22' cy='26' r='3' fill='%23222'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Bol</h1>
+  <button class="pill" id="btnTaal">Teentaal</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box">
+    <canvas id="cv"></canvas>
+    <textarea class="src" id="src" spellcheck="false" placeholder="Type bols with spaces between beats: dha dhin dhin dha. Write two in one beat together: dhage, tirakita. Use - for a rest."></textarea>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="rowf" style="justify-content:center"><label>Speed</label><input type="range" id="bpm" min="40" max="320" value="90" style="width:42vw"><b id="bpmL">90</b><label>beats a minute</label></div>
+  <div class="ctrls"><button class="go" id="btnPlay">Play</button><button class="chip" id="btnDrone">Tanpura</button><button class="chip" id="btnPitch">Sa: C#</button><button class="chip" id="btnDouble">Double speed</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Bol</h2>
+  <p>Type tabla bols and hear them, for practice, for composing, or to sing along to a taal.</p>
+  <ul>
+    <li><b>Taals:</b> Teentaal, Keherwa, Dadra, Rupak, Jhaptaal and Ektaal, with their theka filled in and the cycle drawn with sam and khali.</li>
+    <li><b>Your own bols:</b> dha, dhin, na, tin, ta, tun, ge, ke, ti, te, re, and groups like dhage or tirakita in one beat.</li>
+    <li><b>Speed</b> from slow vilambit to fast drut, double speed, and a tanpura on Sa and Pa.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+  <small>The sounds are made by the phone, not recorded, so they are a sketch of a tabla, not the real thing.</small>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="bol.js?v=1"></script>
+</body>
+</html>
