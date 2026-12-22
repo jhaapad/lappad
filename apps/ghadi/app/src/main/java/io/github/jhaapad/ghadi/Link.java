@@ -29,6 +29,8 @@ public final class Link {
         void onState(String state);
         void onFound(List<NsdServiceInfo> found);
     }
+    /** For streams of raw bytes, such as sound: the socket is handed over instead of being read as lines. */
+    public interface Raw { void onSocket(Socket s, boolean incoming); }
 
     final Context ctx; final String type; final Listener cb; final Handler ui = new Handler(Looper.getMainLooper());
     NsdManager nsd; NsdManager.RegistrationListener reg; NsdManager.DiscoveryListener disc; WifiManager.MulticastLock lock;
@@ -50,7 +52,7 @@ public final class Link {
                 server = new ServerSocket(0); port = server.getLocalPort();
                 ui.post(() -> advertise(name));
                 state("Waiting for the other device · " + myIp() + ":" + port);
-                while (!closed) { Socket s = server.accept(); s.setTcpNoDelay(true); peers.add(s); state("Connected"); read(s); }
+                while (!closed) { Socket s = server.accept(); s.setTcpNoDelay(true); peers.add(s); if (cb instanceof Raw) { ((Raw) cb).onSocket(s, true); state("Connected"); } else { state("Connected"); read(s); } }
             } catch (Exception e) { if (!closed) state("Could not start: " + e.getMessage()); }
         }).start();
     }
@@ -95,7 +97,7 @@ public final class Link {
             try {
                 Socket s = new Socket(); s.connect(new InetSocketAddress(host, p), 5000); s.setTcpNoDelay(true);
                 for (Socket o : peers) try { o.close(); } catch (Exception ignored) { }
-                peers.clear(); peers.add(s); state("Connected"); read(s);
+                peers.clear(); peers.add(s); if (cb instanceof Raw) { state("Connected"); ((Raw) cb).onSocket(s, false); } else { state("Connected"); read(s); }
             } catch (Exception e) { state("Could not connect: " + e.getMessage()); }
         }).start();
     }
@@ -114,6 +116,8 @@ public final class Link {
         new Thread(() -> { for (Socket s : peers) { try { OutputStream o = s.getOutputStream(); synchronized (s) { o.write(b); o.flush(); } } catch (Exception e) { peers.remove(s); } } }).start();
     }
     public boolean connected() { return !peers.isEmpty(); }
+    public int count() { return peers.size(); }
+    public void drop(Socket s) { peers.remove(s); try { s.close(); } catch (Exception ignored) { } if (!closed) state(peers.isEmpty() ? "Disconnected" : "Connected"); }
     void state(String s) { ui.post(() -> cb.onState(s)); }
     public void close() {
         closed = true;
