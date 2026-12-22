@@ -1,0 +1,16 @@
+:root { --bg: #140d10; --panel: #1e1418; --hot: #ff8fb1; --two: #ffd166; --gocol: #1f0710; }
+.stage { display: flex; flex-direction: column; padding: 0 12px 8px; gap: 8px; overflow: auto; }
+.box { max-width: 760px; width: 100%; margin: 0 auto; }
+.out { padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.25); font-size: 15px; line-height: 1.55; }
+.out h4 { margin: 14px 0 6px; font: 800 12px/1 system-ui; letter-spacing: .1em; text-transform: uppercase; color: var(--two); }
+.out h4:first-child { margin-top: 0; }
+textarea.src { width: 100%; min-height: 34vh; resize: vertical; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.3); font: 15px/1.6 system-ui, "Noto Sans Devanagari", sans-serif; }
+input.f, select.f { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.3); font: inherit; min-width: 0; }
+.rowf { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+.rowf label { color: var(--dim); font-size: 13px; }
+table.t { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.t td, table.t th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+table.t th { color: var(--dim); font-weight: 600; font-size: 12px; }
+.bad { color: #ff7a6a; } .ok { color: #68e1a0; } .warn { color: #ffb35c; }
+.big { font-size: 28px; font-weight: 800; }
+.chain { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30vh; align-content: flex-start; padding: 10px; border-radius: 14px; background: rgba(0,0,0,.25); font: 20px/1.3 system-ui, "Noto Sans Devanagari", sans-serif; } .chain span { padding: 6px 12px; border-radius: 99px; background: var(--chip); } .chain span.me { background: rgba(255,143,177,.22); } .chain span.ph { background: rgba(255,209,102,.18); } .chain span b { color: var(--two); } .need { text-align: center; font-size: 18px; margin: 10px 0; } .need b { font-size: 40px; color: var(--hot); display: block; line-height: 1.1; } .sugg { display: flex; gap: 6px; flex-wrap: wrap; } .sugg button { font-size: 20px; }
