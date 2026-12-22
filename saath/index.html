@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0f14">
+<meta name="description" content="Play one device&#x27;s sound on another over Wi-Fi: watch on a tablet, listen on your phone.">
+<title>Saath · lappad</title>
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<style>
+:root { --bg: #0f0f14; --hot: #8fb4ff; }
+body { overflow: auto; height: auto; min-height: 100%; }
+.page { max-width: 680px; margin: 0 auto; padding: 8px 18px 60px; line-height: 1.6; font-size: 16px; }
+.lead { font-size: 19px; margin: 6px 0 18px; }
+.dl { display: inline-block; padding: 16px 26px; border-radius: 99px; background: var(--hot); color: #08090b; font-weight: 800; text-decoration: none; font-size: 17px; }
+.note { margin: 18px 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04); font-size: 14.5px; color: var(--dim); }
+.page h3 { margin: 26px 0 6px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--hot); }
+.page ul { padding-left: 20px; } .page li { margin: 6px 0; }
+.page a { color: var(--hot); } .page a.dl { color: #08090b; }
+code { font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../#apps" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Saath</h1>
+</header>
+<main class="page">
+  <p class="lead">Play one device&#x27;s sound on another over Wi-Fi: watch on a tablet, listen on your phone.</p>
+  <a class="dl" href="https://github.com/jhaapad/lappad/releases/download/saath/saath.apk">Download the Android app</a>
+  <div class="note"><b>Before you install.</b> Android 10 or newer on the sending device, Android 7 or newer on the listening one. It cannot carry sound from Netflix, Prime Video or other apps that block capture. Android will ask you to allow installs from your browser or Files app, once. This app has been built and checked in code but not yet tried on a real phone, so some things may still go wrong.</div>
+  <h3>What it does</h3>
+  <p>Play one device&#x27;s sound on another over Wi-Fi. Watch on a tablet and listen on your phone with your own earphones, or let two people listen to one screen, each on their own phone.</p>
+<ul>
+<li><b>Send:</b> on the device that plays the video or music, tap Send. Android asks once whether Saath may share; Saath takes only the sound, never the picture. Needs Android 10 or newer.</li>
+<li><b>Listen:</b> on the phone, tap Play. It finds the sender on the same Wi-Fi or hotspot, or you type the address the sender shows. More than one phone can listen at once.</li>
+<li><b>Delay:</b> Low delay, Normal or Smooth, depending on how good the Wi-Fi is.</li>
+</ul>
+<p>What works: YouTube, music apps, most video players and games allow their sound to be shared. Netflix, Prime Video and some other streaming apps block it on purpose, so the phone stays silent for them. Calls are never shared.</p>
+<p>Plain 48 kHz stereo sound over your own network, about 1.5 Mbit/s. No server, no account.</p>
+  <h3>Source</h3>
+  <p>The code is in <a href="https://github.com/jhaapad/lappad/tree/main/apps/saath">apps/saath</a>. It is built and signed by GitHub Actions on every change.</p>
+</main>
+</body>
+</html>

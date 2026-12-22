@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1110">
+<meta name="description" content="A talk timer for seminars and viva rooms: one phone faces the speaker, the chair runs it from another.">
+<title>Ghadi · lappad</title>
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<style>
+:root { --bg: #0e1110; --hot: #68e1a0; }
+body { overflow: auto; height: auto; min-height: 100%; }
+.page { max-width: 680px; margin: 0 auto; padding: 8px 18px 60px; line-height: 1.6; font-size: 16px; }
+.lead { font-size: 19px; margin: 6px 0 18px; }
+.dl { display: inline-block; padding: 16px 26px; border-radius: 99px; background: var(--hot); color: #08090b; font-weight: 800; text-decoration: none; font-size: 17px; }
+.note { margin: 18px 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04); font-size: 14.5px; color: var(--dim); }
+.page h3 { margin: 26px 0 6px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--hot); }
+.page ul { padding-left: 20px; } .page li { margin: 6px 0; }
+.page a { color: var(--hot); } .page a.dl { color: #08090b; }
+code { font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../#apps" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Ghadi</h1>
+</header>
+<main class="page">
+  <p class="lead">A talk timer for seminars and viva rooms: one phone faces the speaker, the chair runs it from another.</p>
+  <a class="dl" href="https://github.com/jhaapad/lappad/releases/download/ghadi/ghadi.apk">Download the Android app</a>
+  <div class="note"><b>Before you install.</b> Android 7 or newer. Two devices on the same Wi-Fi or hotspot, or one device alone. Android will ask you to allow installs from your browser or Files app, once. This app has been built and checked in code but not yet tried on a real phone, so some things may still go wrong.</div>
+  <h3>What it does</h3>
+  <p>A talk timer for seminars, conferences and viva rooms. One device faces the speaker and shows the time left in big numbers that turn amber, then red, then flash red with the overtime. The chair runs it from their own phone, or one device does both.</p>
+<ul>
+<li><b>Two devices, no internet:</b> both on the same Wi-Fi or phone hotspot. The chair&#x27;s phone finds the speaker&#x27;s screen by itself; if a network blocks that, type the address the speaker&#x27;s screen shows.</li>
+<li><b>From the chair&#x27;s phone:</b> start, pause, reset, add or take a minute, talk lengths from 3 to 45 minutes, and messages on the speaker&#x27;s screen (&quot;Please wrap up&quot;, &quot;Time for questions&quot;, &quot;A little louder&quot;, or your own words).</li>
+<li><b>Marks:</b> amber and red at times you pick, with a vibration, and a soft chime if you turn it on.</li>
+<li>The speaker&#x27;s screen stays on and full screen.</li>
+</ul>
+  <h3>Source</h3>
+  <p>The code is in <a href="https://github.com/jhaapad/lappad/tree/main/apps/ghadi">apps/ghadi</a>. It is built and signed by GitHub Actions on every change.</p>
+</main>
+</body>
+</html>

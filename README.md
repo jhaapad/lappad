@@ -6,20 +6,25 @@ Live at **https://jhaapad.github.io/lappad/** once GitHub Pages is switched on (
 
 ## Experiments
 
-62 experiments in 9 groups. Each folder has its own README with what it does and its limits.
+87 experiments in 11 groups. Each folder has its own README with what it does and its limits.
 
 ### Phone apps
 
-Android apps to install, each also usable in the browser: a keyboard where every key plays a note, and a checker for scam messages and fake forwards.
+Android apps to install: a musical keyboard, a scam checker, a talk timer, an audio relay, a two-phone recorder, a group counter and a consent kit. Some work across two phones with no internet.
 
 | Folder | What it is |
 | --- | --- |
 | [`ruko/`](ruko/) | **Ruko**. Paste a message you got and see the signs of a scam or a misleading forward, in Hindi or English, with what to do. Also an Android app in the share menu. |
-| [`keysong/`](keysong/) | **Keysong**. Type anything and it becomes a song. The same words always make the same tune, so you can send a message as music. Also an Android keyboard where every key plays its note, with Hindi typing, word suggestions and glide typing. |
+| [`keysong/`](keysong/) | **Keysong keyboard**. Type anything and it becomes a song. The same words always make the same tune, so you can send a message as music. Also an Android keyboard where every key plays its note, with Hindi typing, word suggestions and glide typing. |
+| [`ghadi/`](ghadi/) | **Ghadi**. A talk timer app: one phone faces the speaker with big colours, the chair runs it from another phone. Messages, warnings, overtime. Source in [`apps/ghadi/`](apps/ghadi/). |
+| [`saath/`](saath/) | **Saath**. An app that plays one device's sound on another over Wi-Fi: watch on a tablet, listen on your phone. Not for Netflix or Prime, which block it. Source in [`apps/saath/`](apps/saath/). |
+| [`dohra/`](dohra/) | **Dohra**. An app that records an interview on two phones at once and joins them into one stereo file, your voice left, theirs right. Source in [`apps/dohra/`](apps/dohra/). |
+| [`ginti/`](ginti/) | **Ginti**. An app to count traffic, people or anything with big buttons, alone or with friends on other phones, saved by time block. Source in [`apps/ginti/`](apps/ginti/). |
+| [`sahmati/`](sahmati/) | **Sahmati**. An app for informed consent in English or Hindi: read aloud, answered, signed or recorded, saved as a PDF. No internet needed. Source in [`apps/sahmati/`](apps/sahmati/). |
 
 ### Make sounds
 
-Instruments you play by drawing, drumming, walking, singing, humming or filling bottles with water, the weather as music, and a train to ride.
+Instruments you play by drawing, drumming, walking, singing, humming, typing tabla bols or filling bottles with water, the weather as music, and a train to ride.
 
 | Folder | What it is |
 | --- | --- |
@@ -32,31 +37,62 @@ Instruments you play by drawing, drumming, walking, singing, humming or filling 
 | [`prism/`](prism/) | **Prism**. Point your camera at anything and hear its colours. A beat sweeps the picture, the colours pick the chords, movement plays notes, and you can record a clip of it. |
 | [`stride/`](stride/) | **Stride**. Phone in your pocket, then walk. Every step plays a note, your pace sets the tempo, and the band joins in as you speed up. A coach mode helps you hold a pace. |
 | [`voice/`](voice/) | **Voicebrush**. Paint with your voice. Pitch sets the height, loudness the thickness and the tone the colour. Paint a score, a spiral or a kaleidoscope, then play the painting back. |
+| [`bol/`](bol/) | **Bol**. Type tabla bols and hear them in the taal you pick, with the cycle drawn round a circle and a tanpura behind. |
 
-### Research tools
+### Hindi and words
 
-For reading, writing, citing, interviewing, coding and sampling, on your own device, with nothing uploaded unless it says so.
+Word games, rhymes, metre and telling the time, mostly in Hindi.
 
 | Folder | What it is |
 | --- | --- |
-| [`probe/`](probe/) | **Probe**. Paste an interview transcript and see how the interviewing went: who did the talking, open and closed questions, leading and stacked ones, and answers cut short. |
-| [`verbatim/`](verbatim/) | **Verbatim**. Check every quote in your paper against the interview transcripts: exact, cut properly, changed, joined from two places, or the wrong speaker. |
+| [`antakshari/`](antakshari/) | **Antakshari**. Say a word that starts with the last letter of the one before, against the phone or friends, in Hindi or English, against the clock. |
+| [`jeebh/`](jeebh/) | **Jeebh**. Hindi and English tongue twisters said three times fast. The phone listens, marks every fumbled word and times you. |
+| [`kaafiya/`](kaafiya/) | **Kaafiya**. A Hindi rhyme finder: type a word in either script and get rhymes, most common first, with matras and a radif. |
+| [`chhand/`](chhand/) | **Chhand**. Write a doha, chaupai, sortha or rola and see the matras counted under every syllable, line by line. |
+| [`samay/`](samay/) | **Samay**. Tell the time the Hindi way, sawa, sadhe, paune, dedh, dhai: a clock that says it in words, and a quiz. |
+
+### Fieldwork and surveys
+
+For questionnaires, consent, interviews, transcripts and survey points, on your own device, with nothing uploaded unless it says so.
+
+| Folder | What it is |
+| --- | --- |
 | [`items/`](items/) | **Items**. Paste a survey questionnaire and see broken answer options, such as number ranges that overlap or leave gaps and lopsided scales, plus leading and double-barrelled questions. |
+| [`skip/`](skip/) | **Skip**. Check a questionnaire's skip logic: go-tos that point nowhere, jumps backwards, questions nobody reaches. Then walk through it. |
+| [`backcheck/`](backcheck/) | **Backcheck**. A questionnaire and its back-translation side by side: lost negations, changed time frames, numbers and scales, item by item. |
 | [`sahaj/`](sahaj/) | **Sahaj**. Check how easy a Hindi questionnaire or consent form is to follow: bookish words with everyday swaps, rare words, long sentences, a score for each. |
 | [`consent/`](consent/) | **Consent**. Paste a participant information sheet or consent form and see which of the twenty usual items are there, which are missing, and plain sentences to add. |
-| [`saturate/`](saturate/) | **Saturate**. Paste the codes from each interview and see when new ideas stopped coming, by the base, run and threshold method, with an order check and a sentence for your methods section. |
-| [`hedge/`](hedge/) | **Hedge**. Paste a draft and see where it claims more than it can show, where a figure needs a source, where it says cause for a link, and where it hedges itself into nothing. |
 | [`cue/`](cue/) | **Cue**. An interview guide you tap through while you record: time on each topic, what is left, starred moments, and timestamps that match the recording. |
-| [`sift/`](sift/) | **Sift**. Search a pile of PDFs at once for words near each other, see the printed page number, and keep quotes with their sources. |
-| [`refs/`](refs/) | **Refcheck**. Paste a reference list and check each one against Crossref and OpenAlex: is it real, are the details right, what is the DOI. |
-| [`concord/`](concord/) | **Concord**. A concordancer for your own texts: every use of a word in context, the words around it, and the words that set two groups apart. |
-| [`mask/`](mask/) | **Mask**. Take names, places, numbers and IDs out of transcripts before sharing, with the same stand-in for each person across files. |
+| [`pocket/`](pocket/) | **Pocket**. Turn an interview guide into pocket cards, four to a sheet, in large type you can read while listening. |
 | [`scatter/`](scatter/) | **Scatter**. Draw a study area on a map and get random survey points with spares, a seed anyone can rerun, and field status for each. |
+| [`jitter/`](jitter/) | **Jitter**. Move households' GPS points a random distance before you share data, so no home can be found from the map. |
+| [`mask/`](mask/) | **Mask**. Take names, places, numbers and IDs out of transcripts before sharing, with the same stand-in for each person across files. |
+| [`lipi/`](lipi/) | **Lipi**. Turn Hinglish typed in English letters, like a transcript or a chat, into Devanagari, keeping the English words. |
+| [`probe/`](probe/) | **Probe**. Paste an interview transcript and see how the interviewing went: who did the talking, open and closed questions, leading and stacked ones, and answers cut short. |
+| [`saturate/`](saturate/) | **Saturate**. Paste the codes from each interview and see when new ideas stopped coming, by the base, run and threshold method, with an order check and a sentence for your methods section. |
+
+### Reading and writing
+
+For papers and theses: quotes, claims, references, abbreviations, figures, word limits, charts and talks.
+
+| Folder | What it is |
+| --- | --- |
+| [`verbatim/`](verbatim/) | **Verbatim**. Check every quote in your paper against the interview transcripts: exact, cut properly, changed, joined from two places, or the wrong speaker. |
+| [`hedge/`](hedge/) | **Hedge**. Paste a draft and see where it claims more than it can show, where a figure needs a source, where it says cause for a link, and where it hedges itself into nothing. |
+| [`refs/`](refs/) | **Refcheck**. Paste a reference list and check each one against Crossref and OpenAlex: is it real, are the details right, what is the DOI. |
+| [`sift/`](sift/) | **Sift**. Search a pile of PDFs at once for words near each other, see the printed page number, and keep quotes with their sources. |
+| [`concord/`](concord/) | **Concord**. A concordancer for your own texts: every use of a word in context, the words around it, and the words that set two groups apart. |
+| [`abbr/`](abbr/) | **Abbr**. Every abbreviation in a paper: never spelled out, spelled out late or twice, used once, and a ready list for the front pages. |
+| [`xref/`](xref/) | **Xref**. Figures, tables, maps and boxes in a paper: numbers that skip, captions never mentioned, mentions with no caption, ones out of order. |
+| [`limits/`](limits/) | **Limits**. Word counts for every section of a paper, with references left out, against the journal's limits, and where to cut. |
+| [`lakh/`](lakh/) | **Lakh**. Turn lakh and crore into million and billion, and back, across a whole paragraph at once. |
+| [`diverge/`](diverge/) | **Diverge**. Turn agree and disagree answers into a diverging bar chart for your paper or slides. |
+| [`rehearse/`](rehearse/) | **Rehearse**. Paste a talk script and see if it fits your slot, slide by slide. Then rehearse with the script scrolling as you speak. |
 | [`blitz/`](blitz/) | **Blitz**. A speed reader for papers and long reads: one word at a time at the speed you set, pauses at full stops, and your place kept. |
 
 ### Out in the world
 
-For walks, rides and windows: things that use where you are and which way you face.
+For walks, rides and windows: things that use where you are and which way you face, and a fair way to split the fare.
 
 | Folder | What it is |
 | --- | --- |
@@ -66,10 +102,11 @@ For walks, rides and windows: things that use where you are and which way you fa
 | [`drift/`](drift/) | **Drift**. A walk decided by chance. Draw a card or roll a die at each corner and let it pick the turn, then see the odd shape you walked. Five decks, a way home, GPX. |
 | [`sunpath/`](sunpath/) | **Sunpath**. Where the sun will be, all year, from any spot. Hold the phone up to see today's path over the real sky, check how much sun a window gets each month, and find golden hour. |
 | [`facing/`](facing/) | **Facing**. Point the phone anywhere and see every city and country you'd cross if you walked straight on around the world, and what's on the far side. Or pick a city and turn to face it. |
+| [`hissa/`](hissa/) | **Hissa**. Split a shared auto or cab fare fairly when people get off at different places: each stretch is shared by whoever is still riding. |
 
 ### Camera and light
 
-The camera as a counter, a paintbrush, a speed gun, a guard, a clock and a maze.
+The camera as a counter, a paintbrush, a speed gun, a guard, a clock, a maze and a sky diary.
 
 | Folder | What it is |
 | --- | --- |
@@ -79,6 +116,7 @@ The camera as a counter, a paintbrush, a speed gun, a guard, a clock and a maze.
 | [`marble/`](marble/) | **Marble**. Take a photo of anything and it becomes a tilt maze. Collect the stars and roll the marble into the hole. |
 | [`glow/`](glow/) | **Glow**. Light painting with your camera. In a dark room, wave a torch or a phone screen and Glow stacks the light into trails, with mirror patterns, bloom and video. |
 | [`tally/`](tally/) | **Tally**. A traffic counter in your pocket. Prop the phone up, draw a line across a road or a doorway, and it counts what crosses, each way, minute by minute. |
+| [`aasmaan/`](aasmaan/) | **Aasmaan**. Keep the colour of your sky every day as a diary of swatches, and see your seasons as a poster. |
 
 ### Measure things
 
@@ -121,7 +159,7 @@ Devices talking to each other without the internet: by sound, by light, by the c
 
 ### Make things
 
-Tools that end in something real: a postcard, cloth, a pattern, a font, a printed card, a craft chart, a sundial.
+Tools that end in something real: a postcard, cloth, a pattern, a font, a printed card, a craft chart, a sundial, a mehndi design.
 
 | Folder | What it is |
 | --- | --- |
@@ -132,6 +170,7 @@ Tools that end in something real: a postcard, cloth, a pattern, a font, a printe
 | [`shards/`](shards/) | **Shards**. Split a password into cards to hand out or hide. Any 3 of 5 bring it back; fewer reveal nothing at all. |
 | [`mosaic/`](mosaic/) | **Mosaic**. Turn a photo into a cross-stitch, fuse bead, brick or tile pattern, with a shopping list and a printable chart. |
 | [`dial/`](dial/) | **Dial**. Print a working sundial drawn for your exact spot, with the gnomon to cut out and a table to read clock time. |
+| [`mehndi/`](mehndi/) | **Mehndi**. Grow a new mehndi design with one tap, or draw one stroke and watch it repeat round the circle. |
 
 ## Adding an experiment
 

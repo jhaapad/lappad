@@ -108,7 +108,7 @@
 <canvas id="dots" aria-hidden="true"></canvas>
 <main>
   <h1 id="title" aria-label="lappad"></h1>
-  <p class="lede">A shelf of 62 experiments by jhaapad, some to play with and some to actually use, in nine groups. Each one runs in the browser, on a phone, a tablet or a computer.</p>
+  <p class="lede">A shelf of 87 experiments by jhaapad, some to play with and some to actually use, in eleven groups. Most run in the browser, on a phone, a tablet or a computer; the phone apps install on Android.</p>
   <section class="board" id="board" aria-live="polite">
     <div class="bulbs" id="bulbs" aria-hidden="true"></div>
     <p class="board-label">visitors so far</p>
@@ -125,15 +125,15 @@
     <div class="pick" id="pick" hidden></div>
     <div class="recent" id="recent" hidden></div>
   </section>
-  <nav class="cats" aria-label="Groups"><a href="#apps">Phone apps <small>2</small></a><a href="#sound">Make sounds <small>9</small></a><a href="#research">Research tools <small>14</small></a><a href="#world">Out in the world <small>6</small></a><a href="#light">Camera and light <small>6</small></a><a href="#measure">Measure things <small>10</small></a><a href="#mind">Mind and senses <small>5</small></a><a href="#phones">Phone to phone <small>3</small></a><a href="#make">Make things <small>7</small></a></nav>
+  <nav class="cats" aria-label="Groups"><a href="#apps">Phone apps <small>7</small></a><a href="#sound">Make sounds <small>10</small></a><a href="#words">Hindi and words <small>5</small></a><a href="#field">Fieldwork and surveys <small>13</small></a><a href="#research">Reading and writing <small>12</small></a><a href="#world">Out in the world <small>7</small></a><a href="#light">Camera and light <small>7</small></a><a href="#measure">Measure things <small>10</small></a><a href="#mind">Mind and senses <small>5</small></a><a href="#phones">Phone to phone <small>3</small></a><a href="#make">Make things <small>8</small></a></nav>
   <section class="group" id="apps">
     <h3>Phone apps</h3>
-    <p class="gdesc">Android apps to install, each also usable in the browser: a keyboard where every key plays a note, and a checker for scam messages and fake forwards.</p>
+    <p class="gdesc">Android apps to install: a musical keyboard, a scam checker, a talk timer, an audio relay, a two-phone recorder, a group counter and a consent kit. Some work across two phones with no internet.</p>
     <div class="grid">
     <a class="card" href="./ruko/">
       <canvas id="rukoThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Ruko <em class="new">new</em></h2>
+        <h2>Ruko</h2>
         <p>Paste a message you got and see the signs of a scam or a misleading forward, in Hindi or English, with what to do. Also an Android app in the share menu.</p>
         <div class="tags"><span>scams</span><span>fake forwards</span><span>Hindi too</span><span>Android app</span><span class="plays" id="rukoPlays"></span></div>
       </div>
@@ -146,11 +146,51 @@
         <div class="tags"><span>typing</span><span>sound</span><span>6 sounds</span><span>send a link</span><span>Android keyboard</span><span class="plays" id="keysongPlays"></span></div>
       </div>
     </a>
+    <a class="card" href="./ghadi/">
+      <canvas id="ghadiThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Ghadi <em class="new">new</em></h2>
+        <p>A talk timer app: one phone faces the speaker with big colours, the chair runs it from another phone. Messages, warnings, overtime.</p>
+        <div class="tags"><span>Android app</span><span>two phones</span><span>seminars</span><span class="plays" id="ghadiPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./saath/">
+      <canvas id="saathThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Saath <em class="new">new</em></h2>
+        <p>An app that plays one device's sound on another over Wi-Fi: watch on a tablet, listen on your phone. Not for Netflix or Prime, which block it.</p>
+        <div class="tags"><span>Android app</span><span>two devices</span><span>audio</span><span class="plays" id="saathPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./dohra/">
+      <canvas id="dohraThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Dohra <em class="new">new</em></h2>
+        <p>An app that records an interview on two phones at once and joins them into one stereo file, your voice left, theirs right.</p>
+        <div class="tags"><span>Android app</span><span>two phones</span><span>interviews</span><span class="plays" id="dohraPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./ginti/">
+      <canvas id="gintiThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Ginti <em class="new">new</em></h2>
+        <p>An app to count traffic, people or anything with big buttons, alone or with friends on other phones, saved by time block.</p>
+        <div class="tags"><span>Android app</span><span>counts</span><span>fieldwork</span><span class="plays" id="gintiPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./sahmati/">
+      <canvas id="sahmatiThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Sahmati <em class="new">new</em></h2>
+        <p>An app for informed consent in English or Hindi: read aloud, answered, signed or recorded, saved as a PDF. No internet needed.</p>
+        <div class="tags"><span>Android app</span><span>consent</span><span>offline</span><span class="plays" id="sahmatiPlays"></span></div>
+      </div>
+    </a>
     </div>
   </section>
   <section class="group" id="sound">
     <h3>Make sounds</h3>
-    <p class="gdesc">Instruments you play by drawing, drumming, walking, singing, humming or filling bottles with water, the weather as music, and a train to ride.</p>
+    <p class="gdesc">Instruments you play by drawing, drumming, walking, singing, humming, typing tabla bols or filling bottles with water, the weather as music, and a train to ride.</p>
     <div class="grid">
     <a class="card" href="./rico/">
       <canvas id="ricoThumb" aria-hidden="true"></canvas>
@@ -163,7 +203,7 @@
     <a class="card" href="./bottles/">
       <canvas id="bottlesThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Bottles <em class="new">new</em></h2>
+        <h2>Bottles</h2>
         <p>Tune a row of glass bottles with water by ear: tap or blow, and it says add water or pour some out until each rings a note of the scale. Then play songs on them while it listens.</p>
         <div class="tags"><span>mic</span><span>sargam</span><span>water</span><span>songs</span><span class="plays" id="bottlesPlays"></span></div>
       </div>
@@ -224,40 +264,94 @@
         <div class="tags"><span>mic</span><span>drawing</span><span>3 canvases</span><span>play back</span><span class="plays" id="voicePlays"></span></div>
       </div>
     </a>
+    <a class="card" href="./bol/">
+      <canvas id="bolThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Bol <em class="new">new</em></h2>
+        <p>Type tabla bols and hear them in the taal you pick, with the cycle drawn round a circle and a tanpura behind.</p>
+        <div class="tags"><span>tabla</span><span>taal</span><span>music</span><span class="plays" id="bolPlays"></span></div>
+      </div>
+    </a>
     </div>
   </section>
-  <section class="group" id="research">
-    <h3>Research tools</h3>
-    <p class="gdesc">For reading, writing, citing, interviewing, coding and sampling, on your own device, with nothing uploaded unless it says so.</p>
+  <section class="group" id="words">
+    <h3>Hindi and words</h3>
+    <p class="gdesc">Word games, rhymes, metre and telling the time, mostly in Hindi.</p>
     <div class="grid">
-    <a class="card" href="./probe/">
-      <canvas id="probeThumb" aria-hidden="true"></canvas>
+    <a class="card" href="./antakshari/">
+      <canvas id="antakshariThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Probe <em class="new">new</em></h2>
-        <p>Paste an interview transcript and see how the interviewing went: who did the talking, open and closed questions, leading and stacked ones, and answers cut short.</p>
-        <div class="tags"><span>interviews</span><span>transcripts</span><span>questions</span><span>Hindi too</span><span class="plays" id="probePlays"></span></div>
+        <h2>Antakshari <em class="new">new</em></h2>
+        <p>Say a word that starts with the last letter of the one before, against the phone or friends, in Hindi or English, against the clock.</p>
+        <div class="tags"><span>game</span><span>Hindi</span><span>words</span><span class="plays" id="antakshariPlays"></span></div>
       </div>
     </a>
-    <a class="card" href="./verbatim/">
-      <canvas id="verbatimThumb" aria-hidden="true"></canvas>
+    <a class="card" href="./jeebh/">
+      <canvas id="jeebhThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Verbatim <em class="new">new</em></h2>
-        <p>Check every quote in your paper against the interview transcripts: exact, cut properly, changed, joined from two places, or the wrong speaker.</p>
-        <div class="tags"><span>quotes</span><span>transcripts</span><span>.docx</span><span>Hindi too</span><span class="plays" id="verbatimPlays"></span></div>
+        <h2>Jeebh <em class="new">new</em></h2>
+        <p>Hindi and English tongue twisters said three times fast. The phone listens, marks every fumbled word and times you.</p>
+        <div class="tags"><span>game</span><span>speech</span><span>party</span><span class="plays" id="jeebhPlays"></span></div>
       </div>
     </a>
+    <a class="card" href="./kaafiya/">
+      <canvas id="kaafiyaThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Kaafiya <em class="new">new</em></h2>
+        <p>A Hindi rhyme finder: type a word in either script and get rhymes, most common first, with matras and a radif.</p>
+        <div class="tags"><span>Hindi</span><span>rhymes</span><span>poetry</span><span class="plays" id="kaafiyaPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./chhand/">
+      <canvas id="chhandThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Chhand <em class="new">new</em></h2>
+        <p>Write a doha, chaupai, sortha or rola and see the matras counted under every syllable, line by line.</p>
+        <div class="tags"><span>Hindi</span><span>poetry</span><span>metre</span><span class="plays" id="chhandPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./samay/">
+      <canvas id="samayThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Samay <em class="new">new</em></h2>
+        <p>Tell the time the Hindi way, sawa, sadhe, paune, dedh, dhai: a clock that says it in words, and a quiz.</p>
+        <div class="tags"><span>Hindi</span><span>time</span><span>learn</span><span class="plays" id="samayPlays"></span></div>
+      </div>
+    </a>
+    </div>
+  </section>
+  <section class="group" id="field">
+    <h3>Fieldwork and surveys</h3>
+    <p class="gdesc">For questionnaires, consent, interviews, transcripts and survey points, on your own device, with nothing uploaded unless it says so.</p>
+    <div class="grid">
     <a class="card" href="./items/">
       <canvas id="itemsThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Items <em class="new">new</em></h2>
+        <h2>Items</h2>
         <p>Paste a survey questionnaire and see broken answer options, such as number ranges that overlap or leave gaps and lopsided scales, plus leading and double-barrelled questions.</p>
         <div class="tags"><span>surveys</span><span>answer scales</span><span>Hindi too</span><span class="plays" id="itemsPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./skip/">
+      <canvas id="skipThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Skip <em class="new">new</em></h2>
+        <p>Check a questionnaire's skip logic: go-tos that point nowhere, jumps backwards, questions nobody reaches. Then walk through it.</p>
+        <div class="tags"><span>surveys</span><span>routing</span><span>.docx</span><span class="plays" id="skipPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./backcheck/">
+      <canvas id="backcheckThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Backcheck <em class="new">new</em></h2>
+        <p>A questionnaire and its back-translation side by side: lost negations, changed time frames, numbers and scales, item by item.</p>
+        <div class="tags"><span>surveys</span><span>translation</span><span>CSV</span><span class="plays" id="backcheckPlays"></span></div>
       </div>
     </a>
     <a class="card" href="./sahaj/">
       <canvas id="sahajThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Sahaj <em class="new">new</em></h2>
+        <h2>Sahaj</h2>
         <p>Check how easy a Hindi questionnaire or consent form is to follow: bookish words with everyday swaps, rare words, long sentences, a score for each.</p>
         <div class="tags"><span>Hindi</span><span>surveys</span><span>plain language</span><span>swap all</span><span class="plays" id="sahajPlays"></span></div>
       </div>
@@ -265,25 +359,9 @@
     <a class="card" href="./consent/">
       <canvas id="consentThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Consent <em class="new">new</em></h2>
+        <h2>Consent</h2>
         <p>Paste a participant information sheet or consent form and see which of the twenty usual items are there, which are missing, and plain sentences to add.</p>
         <div class="tags"><span>ethics</span><span>consent forms</span><span>Hindi too</span><span class="plays" id="consentPlays"></span></div>
-      </div>
-    </a>
-    <a class="card" href="./saturate/">
-      <canvas id="saturateThumb" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Saturate</h2>
-        <p>Paste the codes from each interview and see when new ideas stopped coming, by the base, run and threshold method, with an order check and a sentence for your methods section.</p>
-        <div class="tags"><span>qualitative</span><span>saturation</span><span>order check</span><span>CSV</span><span class="plays" id="saturatePlays"></span></div>
-      </div>
-    </a>
-    <a class="card" href="./hedge/">
-      <canvas id="hedgeThumb" aria-hidden="true"></canvas>
-      <div class="body">
-        <h2>Hedge</h2>
-        <p>Paste a draft and see where it claims more than it can show, where a figure needs a source, where it says cause for a link, and where it hedges itself into nothing.</p>
-        <div class="tags"><span>writing</span><span>claims</span><span>citations</span><span>tone</span><span class="plays" id="hedgePlays"></span></div>
       </div>
     </a>
     <a class="card" href="./cue/">
@@ -294,28 +372,28 @@
         <div class="tags"><span>interviews</span><span>fieldwork</span><span>timestamps</span><span>offline</span><span class="plays" id="cuePlays"></span></div>
       </div>
     </a>
-    <a class="card" href="./sift/">
-      <canvas id="siftThumb" aria-hidden="true"></canvas>
+    <a class="card" href="./pocket/">
+      <canvas id="pocketThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Sift</h2>
-        <p>Search a pile of PDFs at once for words near each other, see the printed page number, and keep quotes with their sources.</p>
-        <div class="tags"><span>PDFs</span><span>near search</span><span>quotes</span><span>grid</span><span class="plays" id="siftPlays"></span></div>
+        <h2>Pocket <em class="new">new</em></h2>
+        <p>Turn an interview guide into pocket cards, four to a sheet, in large type you can read while listening.</p>
+        <div class="tags"><span>interviews</span><span>print</span><span class="plays" id="pocketPlays"></span></div>
       </div>
     </a>
-    <a class="card" href="./refs/">
-      <canvas id="refsThumb" aria-hidden="true"></canvas>
+    <a class="card" href="./scatter/">
+      <canvas id="scatterThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Refcheck</h2>
-        <p>Paste a reference list and check each one against Crossref and OpenAlex: is it real, are the details right, what is the DOI.</p>
-        <div class="tags"><span>citations</span><span>DOIs</span><span>BibTeX</span><span>RIS</span><span class="plays" id="refsPlays"></span></div>
+        <h2>Scatter</h2>
+        <p>Draw a study area on a map and get random survey points with spares, a seed anyone can rerun, and field status for each.</p>
+        <div class="tags"><span>sampling</span><span>maps</span><span>seed</span><span>GPX · KML</span><span class="plays" id="scatterPlays"></span></div>
       </div>
     </a>
-    <a class="card" href="./concord/">
-      <canvas id="concordThumb" aria-hidden="true"></canvas>
+    <a class="card" href="./jitter/">
+      <canvas id="jitterThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Concord</h2>
-        <p>A concordancer for your own texts: every use of a word in context, the words around it, and the words that set two groups apart.</p>
-        <div class="tags"><span>texts</span><span>in context</span><span>keyness</span><span>CSV</span><span class="plays" id="concordPlays"></span></div>
+        <h2>Jitter <em class="new">new</em></h2>
+        <p>Move households' GPS points a random distance before you share data, so no home can be found from the map.</p>
+        <div class="tags"><span>GPS</span><span>privacy</span><span>maps</span><span class="plays" id="jitterPlays"></span></div>
       </div>
     </a>
     <a class="card" href="./mask/">
@@ -326,12 +404,122 @@
         <div class="tags"><span>transcripts</span><span>privacy</span><span>key file</span><span>offline</span><span class="plays" id="maskPlays"></span></div>
       </div>
     </a>
-    <a class="card" href="./scatter/">
-      <canvas id="scatterThumb" aria-hidden="true"></canvas>
+    <a class="card" href="./lipi/">
+      <canvas id="lipiThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Scatter</h2>
-        <p>Draw a study area on a map and get random survey points with spares, a seed anyone can rerun, and field status for each.</p>
-        <div class="tags"><span>sampling</span><span>maps</span><span>seed</span><span>GPX · KML</span><span class="plays" id="scatterPlays"></span></div>
+        <h2>Lipi <em class="new">new</em></h2>
+        <p>Turn Hinglish typed in English letters, like a transcript or a chat, into Devanagari, keeping the English words.</p>
+        <div class="tags"><span>Hindi</span><span>transcripts</span><span>script</span><span class="plays" id="lipiPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./probe/">
+      <canvas id="probeThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Probe</h2>
+        <p>Paste an interview transcript and see how the interviewing went: who did the talking, open and closed questions, leading and stacked ones, and answers cut short.</p>
+        <div class="tags"><span>interviews</span><span>transcripts</span><span>questions</span><span>Hindi too</span><span class="plays" id="probePlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./saturate/">
+      <canvas id="saturateThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Saturate</h2>
+        <p>Paste the codes from each interview and see when new ideas stopped coming, by the base, run and threshold method, with an order check and a sentence for your methods section.</p>
+        <div class="tags"><span>qualitative</span><span>saturation</span><span>order check</span><span>CSV</span><span class="plays" id="saturatePlays"></span></div>
+      </div>
+    </a>
+    </div>
+  </section>
+  <section class="group" id="research">
+    <h3>Reading and writing</h3>
+    <p class="gdesc">For papers and theses: quotes, claims, references, abbreviations, figures, word limits, charts and talks.</p>
+    <div class="grid">
+    <a class="card" href="./verbatim/">
+      <canvas id="verbatimThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Verbatim</h2>
+        <p>Check every quote in your paper against the interview transcripts: exact, cut properly, changed, joined from two places, or the wrong speaker.</p>
+        <div class="tags"><span>quotes</span><span>transcripts</span><span>.docx</span><span>Hindi too</span><span class="plays" id="verbatimPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./hedge/">
+      <canvas id="hedgeThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Hedge</h2>
+        <p>Paste a draft and see where it claims more than it can show, where a figure needs a source, where it says cause for a link, and where it hedges itself into nothing.</p>
+        <div class="tags"><span>writing</span><span>claims</span><span>citations</span><span>tone</span><span class="plays" id="hedgePlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./refs/">
+      <canvas id="refsThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Refcheck</h2>
+        <p>Paste a reference list and check each one against Crossref and OpenAlex: is it real, are the details right, what is the DOI.</p>
+        <div class="tags"><span>citations</span><span>DOIs</span><span>BibTeX</span><span>RIS</span><span class="plays" id="refsPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./sift/">
+      <canvas id="siftThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Sift</h2>
+        <p>Search a pile of PDFs at once for words near each other, see the printed page number, and keep quotes with their sources.</p>
+        <div class="tags"><span>PDFs</span><span>near search</span><span>quotes</span><span>grid</span><span class="plays" id="siftPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./concord/">
+      <canvas id="concordThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Concord</h2>
+        <p>A concordancer for your own texts: every use of a word in context, the words around it, and the words that set two groups apart.</p>
+        <div class="tags"><span>texts</span><span>in context</span><span>keyness</span><span>CSV</span><span class="plays" id="concordPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./abbr/">
+      <canvas id="abbrThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Abbr <em class="new">new</em></h2>
+        <p>Every abbreviation in a paper: never spelled out, spelled out late or twice, used once, and a ready list for the front pages.</p>
+        <div class="tags"><span>thesis</span><span>abbreviations</span><span>.docx</span><span class="plays" id="abbrPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./xref/">
+      <canvas id="xrefThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Xref <em class="new">new</em></h2>
+        <p>Figures, tables, maps and boxes in a paper: numbers that skip, captions never mentioned, mentions with no caption, ones out of order.</p>
+        <div class="tags"><span>thesis</span><span>figures</span><span>tables</span><span class="plays" id="xrefPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./limits/">
+      <canvas id="limitsThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Limits <em class="new">new</em></h2>
+        <p>Word counts for every section of a paper, with references left out, against the journal's limits, and where to cut.</p>
+        <div class="tags"><span>papers</span><span>word count</span><span>.docx</span><span class="plays" id="limitsPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./lakh/">
+      <canvas id="lakhThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Lakh <em class="new">new</em></h2>
+        <p>Turn lakh and crore into million and billion, and back, across a whole paragraph at once.</p>
+        <div class="tags"><span>numbers</span><span>writing</span><span class="plays" id="lakhPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./diverge/">
+      <canvas id="divergeThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Diverge <em class="new">new</em></h2>
+        <p>Turn agree and disagree answers into a diverging bar chart for your paper or slides.</p>
+        <div class="tags"><span>Likert</span><span>charts</span><span>CSV</span><span class="plays" id="divergePlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./rehearse/">
+      <canvas id="rehearseThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Rehearse <em class="new">new</em></h2>
+        <p>Paste a talk script and see if it fits your slot, slide by slide. Then rehearse with the script scrolling as you speak.</p>
+        <div class="tags"><span>talks</span><span>timing</span><span>voice</span><span class="plays" id="rehearsePlays"></span></div>
       </div>
     </a>
     <a class="card" href="./blitz/">
@@ -346,7 +534,7 @@
   </section>
   <section class="group" id="world">
     <h3>Out in the world</h3>
-    <p class="gdesc">For walks, rides and windows: things that use where you are and which way you face.</p>
+    <p class="gdesc">For walks, rides and windows: things that use where you are and which way you face, and a fair way to split the fare.</p>
     <div class="grid">
     <a class="card" href="./wander/">
       <canvas id="wanderThumb" aria-hidden="true"></canvas>
@@ -396,11 +584,19 @@
         <div class="tags"><span>compass</span><span>world map</span><span>great circles</span><span>point to a city</span><span class="plays" id="facingPlays"></span></div>
       </div>
     </a>
+    <a class="card" href="./hissa/">
+      <canvas id="hissaThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Hissa <em class="new">new</em></h2>
+        <p>Split a shared auto or cab fare fairly when people get off at different places: each stretch is shared by whoever is still riding.</p>
+        <div class="tags"><span>fares</span><span>sharing</span><span class="plays" id="hissaPlays"></span></div>
+      </div>
+    </a>
     </div>
   </section>
   <section class="group" id="light">
     <h3>Camera and light</h3>
-    <p class="gdesc">The camera as a counter, a paintbrush, a speed gun, a guard, a clock and a maze.</p>
+    <p class="gdesc">The camera as a counter, a paintbrush, a speed gun, a guard, a clock, a maze and a sky diary.</p>
     <div class="grid">
     <a class="card" href="./speed/">
       <canvas id="speedThumb" aria-hidden="true"></canvas>
@@ -448,6 +644,14 @@
         <h2>Tally</h2>
         <p>A traffic counter in your pocket. Prop the phone up, draw a line across a road or a doorway, and it counts what crosses, each way, minute by minute.</p>
         <div class="tags"><span>camera</span><span>counting</span><span>both ways</span><span>CSV</span><span class="plays" id="tallyPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./aasmaan/">
+      <canvas id="aasmaanThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Aasmaan <em class="new">new</em></h2>
+        <p>Keep the colour of your sky every day as a diary of swatches, and see your seasons as a poster.</p>
+        <div class="tags"><span>camera</span><span>colour</span><span>diary</span><span class="plays" id="aasmaanPlays"></span></div>
       </div>
     </a>
     </div>
@@ -616,12 +820,12 @@
   </section>
   <section class="group" id="make">
     <h3>Make things</h3>
-    <p class="gdesc">Tools that end in something real: a postcard, cloth, a pattern, a font, a printed card, a craft chart, a sundial.</p>
+    <p class="gdesc">Tools that end in something real: a postcard, cloth, a pattern, a font, a printed card, a craft chart, a sundial, a mehndi design.</p>
     <div class="grid">
     <a class="card" href="./postcard/">
       <canvas id="postcardThumb" aria-hidden="true"></canvas>
       <div class="body">
-        <h2>Postcard <em class="new">new</em></h2>
+        <h2>Postcard</h2>
         <p>Record a few seconds of wherever you are and the sound is painted as a landscape: rumble as mountains, birds as birds, hiss as rain. Save it as a postcard.</p>
         <div class="tags"><span>mic</span><span>sound to picture</span><span>save PNG</span><span class="plays" id="postcardPlays"></span></div>
       </div>
@@ -672,6 +876,14 @@
         <h2>Dial</h2>
         <p>Print a working sundial drawn for your exact spot, with the gnomon to cut out and a table to read clock time.</p>
         <div class="tags"><span>sun</span><span>print</span><span>your location</span><span class="plays" id="dialPlays"></span></div>
+      </div>
+    </a>
+    <a class="card" href="./mehndi/">
+      <canvas id="mehndiThumb" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>Mehndi <em class="new">new</em></h2>
+        <p>Grow a new mehndi design with one tap, or draw one stroke and watch it repeat round the circle.</p>
+        <div class="tags"><span>patterns</span><span>draw</span><span>PNG</span><span class="plays" id="mehndiPlays"></span></div>
       </div>
     </a>
     </div>
@@ -995,6 +1207,35 @@
   NT.items = (x, w, h, t) => { x.fillStyle = '#0c1016'; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(255,255,255,.3)'; x.fillRect(w * .1, h * .12, w * .7, h * .06); const ph = (t * .6) % 2 < 1; const bars = [[.1, .3], [.3, .52], ph ? [.48, .7] : [.52, .7], [.72, .9]]; bars.forEach(([a, b], i) => { const bad = ph && (i === 1 || i === 2); x.fillStyle = bad ? '#ff6a5c' : '#6fb8ff'; x.globalAlpha = bad ? .85 : .7; x.beginPath(); x.roundRect(w * a, h * (.32 + i * .14), w * (b - a), h * .1, h * .05); x.fill(); }); x.globalAlpha = 1; x.strokeStyle = 'rgba(255,255,255,.15)'; x.beginPath(); for (let i = 1; i < 10; i++) { x.moveTo(w * i / 10, h * .3); x.lineTo(w * i / 10, h * .9); } x.stroke(); };
   NT.verbatim = (x, w, h, t) => { x.fillStyle = '#0f0d14'; x.fillRect(0, 0, w, h); x.fillStyle = '#c9a7ff'; x.font = `${h * .32}px Georgia, serif`; x.fillText('“', w * .06, h * .42); const rows = [[1, .7], [1, .55], [2, .62], [1, .4], [3, .5]], cols = ['', '#68e1a0', '#ffb35c', '#ff7a6a']; const k = Math.floor(t * 1.3) % (rows.length + 2); rows.forEach(([c, l], i) => { const y = h * (.2 + i * .14); x.fillStyle = 'rgba(255,255,255,.2)'; x.fillRect(w * .22, y, w * l, h * .06); if (i < k) { x.fillStyle = cols[c]; x.beginPath(); x.arc(w * .15, y + h * .03, h * .035, 0, 7); x.fill(); } }); };
   NT.bottles = (x, w, h, t) => { x.fillStyle = '#0a1214'; x.fillRect(0, 0, w, h); const n = 6, bw = w * .1, g = w * .045, x0 = (w - n * bw - (n - 1) * g) / 2, hit = Math.floor(t * 2) % n; for (let i = 0; i < n; i++) { const bx = x0 + i * (bw + g), by = h * .22, bh = h * .62, lv = .8 - i * .1; x.fillStyle = 'rgba(136,216,255,.1)'; x.fillRect(bx, by + bh * .3, bw, bh * .7); x.fillRect(bx + bw * .3, by, bw * .4, bh * .3); x.fillStyle = i === hit ? '#ffd27a' : 'rgba(136,216,255,.7)'; x.fillRect(bx, by + bh * (1 - lv * .7), bw, bh * lv * .7); if (i === hit) { x.strokeStyle = 'rgba(255,210,122,.6)'; x.lineWidth = 2; for (let r = 1; r < 3; r++) { x.beginPath(); x.arc(bx + bw / 2, by - h * .02, r * h * .05 * (1 + (t * 2 % 1)), Math.PI * 1.15, Math.PI * 1.85); x.stroke(); } } } };
+  // ---------- thumbnails: round 7 apps and tools ----------
+  const bg7 = (x, w, h, c) => { x.fillStyle = c; x.fillRect(0, 0, w, h); };
+  const rr7 = (x, a, b, c, d, r, f) => { x.fillStyle = f; x.beginPath(); x.roundRect(a, b, c, d, r); x.fill(); };
+  const tx7 = (x, s, a, b, size, f, al) => { x.fillStyle = f; x.font = `800 ${size}px system-ui, "Noto Sans Devanagari", sans-serif`; x.textAlign = al || 'center'; x.textBaseline = 'middle'; x.fillText(s, a, b); x.textAlign = 'left'; };
+  NT.ghadi = (x, w, h, t) => { bg7(x, w, h, '#0e1110'); const left = 300 - (t * 7) % 360, s = Math.max(0, left); const col = left > 120 ? '#68e1a0' : left > 30 ? '#ffb35c' : '#ff6a5c'; const fl = left <= 0 && Math.floor(t * 3) % 2; rr7(x, w * .08, h * .14, w * .62, h * .72, h * .06, fl ? '#3a0f0f' : '#050706'); tx7(x, (left < 0 ? '+' : '') + Math.floor(Math.abs(left) / 60) + ':' + String(Math.floor(Math.abs(left) % 60)).padStart(2, '0'), w * .39, h * .5, h * .26, left < 0 ? '#ff6a5c' : col); rr7(x, w * .76, h * .34, w * .16, h * .44, h * .04, '#222826'); rr7(x, w * .79, h * .4, w * .1, h * .07, h * .02, '#68e1a0'); rr7(x, w * .79, h * .52, w * .1, h * .07, h * .02, '#ffb35c'); rr7(x, w * .79, h * .64, w * .1, h * .07, h * .02, '#ff6a5c'); };
+  NT.saath = (x, w, h, t) => { bg7(x, w, h, '#0f0f14'); rr7(x, w * .06, h * .22, w * .46, h * .56, h * .05, '#1d1f2b'); rr7(x, w * .09, h * .27, w * .4, h * .46, h * .03, '#2b3550'); rr7(x, w * .74, h * .3, w * .16, h * .46, h * .04, '#1d1f2b'); x.strokeStyle = '#8fb4ff'; x.lineWidth = h * .02; for (let i = 0; i < 4; i++) { const p = ((t * .8 + i / 4) % 1); x.globalAlpha = 1 - p; x.beginPath(); x.arc(w * .52, h * .5, w * (.04 + p * .2), -.6, .6); x.stroke(); } x.globalAlpha = 1; x.fillStyle = '#8fb4ff'; for (let i = 0; i < 5; i++) { const a = Math.abs(Math.sin(t * 6 + i)) * h * .12 + h * .03; x.fillRect(w * (.77 + i * .022), h * .56 - a / 2, w * .012, a); } };
+  NT.dohra = (x, w, h, t) => { bg7(x, w, h, '#120f0c'); const wave = (y, c, ph) => { x.strokeStyle = c; x.lineWidth = h * .018; x.beginPath(); for (let i = 0; i <= 60; i++) { const xx = w * (.08 + i * .84 / 60), e = Math.max(0, Math.sin(i * .21 + ph)) ** 2; x.lineTo(xx, y + Math.sin(i * 1.7 + t * 9) * h * .1 * e); } x.stroke(); }; tx7(x, 'L', w * .04, h * .32, h * .1, '#ffb35c'); tx7(x, 'R', w * .04, h * .68, h * .1, '#6fb8ff'); wave(h * .32, '#ffb35c', t * 2); wave(h * .68, '#6fb8ff', t * 2 + Math.PI); x.strokeStyle = 'rgba(255,255,255,.25)'; x.setLineDash([4, 4]); x.beginPath(); x.moveTo(w * (.1 + (t * .15) % .8), h * .12); x.lineTo(w * (.1 + (t * .15) % .8), h * .88); x.stroke(); x.setLineDash([]); };
+  NT.ginti = (x, w, h, t) => { bg7(x, w, h, '#0c1014'); const cols = ['#6fb8ff', '#68e1a0', '#ffb35c', '#ff7a6a']; const k = Math.floor(t * 2.5); for (let i = 0; i < 4; i++) { const hit = k % 4 === i; rr7(x, w * (.06 + (i % 2) * .46), h * (.1 + Math.floor(i / 2) * .42), w * .42, h * .36, h * .05, hit ? cols[i] : 'rgba(255,255,255,.07)'); tx7(x, String(12 + Math.floor((k + 3 - i) / 4) * (i + 1)), w * (.27 + (i % 2) * .46), h * (.28 + Math.floor(i / 2) * .42), h * .14, hit ? '#0c1014' : cols[i]); } };
+  NT.sahmati = (x, w, h, t) => { bg7(x, w, h, '#120e14'); rr7(x, w * .18, h * .08, w * .64, h * .84, h * .04, '#f4efe6'); x.fillStyle = 'rgba(0,0,0,.25)'; for (let i = 0; i < 5; i++) x.fillRect(w * .25, h * (.17 + i * .08), w * (.42 + (i % 2) * .08), h * .03); for (let i = 0; i < 2; i++) { x.strokeStyle = '#7a4fd0'; x.lineWidth = h * .025; x.beginPath(); x.moveTo(w * .25, h * (.62 + i * .08)); x.lineTo(w * .27, h * (.64 + i * .08)); x.lineTo(w * .3, h * (.6 + i * .08)); x.stroke(); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(w * .33, h * (.615 + i * .08), w * .34, h * .03); } const p = (t * .5) % 1.3; x.strokeStyle = '#2a2a2a'; x.lineWidth = h * .015; x.beginPath(); for (let i = 0; i <= 40 * Math.min(1, p); i++) { const u = i / 40; x.lineTo(w * (.4 + u * .34), h * .84 + Math.sin(u * 14) * h * .03 - u * h * .02); } x.stroke(); };
+  NT.hissa = (x, w, h, t) => { bg7(x, w, h, '#0f1112'); const st = [.1, .3, .52, .72, .9]; x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = h * .02; x.beginPath(); x.moveTo(w * .08, h * .3); x.lineTo(w * .92, h * .3); x.stroke(); st.forEach(s => { x.fillStyle = '#ffb35c'; x.beginPath(); x.arc(w * s, h * .3, h * .035, 0, 7); x.fill(); }); const seg = [[0, 4], [1, 4], [2, 4], [2, 3]], cols = ['#6fb8ff', '#68e1a0', '#ff7a6a', '#c79bff']; seg.forEach(([a, b], i) => { const p = Math.min(1, Math.max(0, (t * .6 - i * .2) % 2)); rr7(x, w * st[a], h * (.44 + i * .12), w * (st[b] - st[a]) * p, h * .08, h * .04, cols[i]); }); };
+  NT.lakh = (x, w, h, t) => { bg7(x, w, h, '#0d1014'); const f = Math.floor(t * .5) % 2; tx7(x, f ? '12,34,567' : '1,234,567', w * .5, h * .38, h * .17, f ? '#ffb35c' : '#6fb8ff'); tx7(x, f ? '12.3 lakh' : '1.23 million', w * .5, h * .66, h * .12, 'rgba(255,255,255,.6)'); };
+  NT.abbr = (x, w, h, t) => { bg7(x, w, h, '#101114'); const ab = ['NGO', 'ICSSR', 'PDS', 'NFHS']; ab.forEach((a, i) => { const ok = i !== Math.floor(t) % 4; tx7(x, a, w * .1, h * (.2 + i * .2), h * .1, ok ? '#68e1a0' : '#ff7a6a', 'left'); x.fillStyle = 'rgba(255,255,255,.15)'; x.fillRect(w * .42, h * (.18 + i * .2), w * (.2 + (i * 13 % 20) / 100), h * .04); }); };
+  NT.xref = (x, w, h, t) => { bg7(x, w, h, '#0e1013'); for (let i = 0; i < 3; i++) { rr7(x, w * .08, h * (.1 + i * .29), w * .3, h * .22, h * .03, 'rgba(111,184,255,.2)'); tx7(x, 'Fig ' + (i + 1), w * .23, h * (.21 + i * .29), h * .07, '#6fb8ff'); } x.strokeStyle = '#ffb35c'; x.lineWidth = h * .015; [[0, 1], [1, 0], [2, 2]].forEach(([a, b], k) => { const y1 = h * (.21 + a * .29), y2 = h * (.2 + b * .3), p = (t * .7 + k * .3) % 1; x.globalAlpha = .4 + .6 * (1 - p); x.beginPath(); x.moveTo(w * .4, y1); x.bezierCurveTo(w * .6, y1, w * .6, y2, w * .8, y2); x.stroke(); x.fillStyle = 'rgba(255,255,255,.2)'; x.fillRect(w * .8, y2 - h * .02, w * .14, h * .04); }); x.globalAlpha = 1; };
+  NT.diverge = (x, w, h, t) => { bg7(x, w, h, '#0f1014'); const rows = [[.15, .2, .3, .35], [.3, .25, .2, .25], [.05, .15, .4, .4], [.4, .3, .2, .1]], c = ['#ff6a5c', '#ffb0a6', '#a8f0c8', '#68e1a0'], mid = w * .5; rows.forEach((r, i) => { const s = Math.min(1, (t * .7 - i * .15) % 3); const y = h * (.14 + i * .2), bh = h * .13; let xl = mid - (r[0] + r[1]) * w * .8 * s; [0, 1].forEach(k => { x.fillStyle = c[k]; x.fillRect(xl, y, r[k] * w * .8 * s, bh); xl += r[k] * w * .8 * s; }); let xr = mid; [2, 3].forEach(k => { x.fillStyle = c[k]; x.fillRect(xr, y, r[k] * w * .8 * s, bh); xr += r[k] * w * .8 * s; }); }); x.fillStyle = 'rgba(255,255,255,.6)'; x.fillRect(mid - 1, h * .1, 2, h * .8); };
+  NT.jitter = (x, w, h, t) => { bg7(x, w, h, '#0c1110'); x.strokeStyle = 'rgba(255,255,255,.08)'; for (let i = 0; i < 8; i++) { x.beginPath(); x.moveTo(0, h * i / 8); x.lineTo(w, h * i / 8 + h * .1); x.stroke(); } for (let i = 0; i < 6; i++) { const ox = w * (.2 + (i * 37 % 60) / 100), oy = h * (.2 + (i * 53 % 60) / 100), a = i * 2.1 + t * .6, r = h * (.08 + (i % 3) * .04); x.strokeStyle = 'rgba(104,225,160,.25)'; x.beginPath(); x.arc(ox, oy, h * .2, 0, 7); x.stroke(); x.fillStyle = '#68e1a0'; x.beginPath(); x.arc(ox + Math.cos(a) * r, oy + Math.sin(a) * r, h * .03, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.arc(ox, oy, h * .015, 0, 7); x.fill(); } };
+  NT.rehearse = (x, w, h, t) => { bg7(x, w, h, '#0f0f12'); const off = (t * 18) % (h * .2); for (let i = 0; i < 7; i++) { const y = h * .1 + i * h * .2 - off * 1; if (y < 0 || y > h) continue; const cur = Math.abs(y - h * .5) < h * .1; x.fillStyle = cur ? '#ffcf6b' : 'rgba(255,255,255,.2)'; x.fillRect(w * .1, y, w * (.6 + (i * 17 % 25) / 100), h * .06); } rr7(x, w * .72, h * .08, w * .22, h * .14, h * .03, 'rgba(255,207,107,.15)'); tx7(x, Math.floor(t % 60) + 's', w * .83, h * .15, h * .08, '#ffcf6b'); };
+  NT.antakshari = (x, w, h, t) => { bg7(x, w, h, '#140f0c'); const ws = ['कमल', 'लड्डू', 'डमरू', 'रस्सी']; const k = Math.floor(t * .8) % ws.length; for (let i = 0; i <= k; i++) tx7(x, ws[i], w * (.2 + i * .2), h * (.3 + (i % 2) * .3), h * .13, i === k ? '#ffb35c' : 'rgba(255,255,255,.45)'); x.strokeStyle = 'rgba(255,179,92,.5)'; x.lineWidth = h * .012; for (let i = 0; i < k; i++) { x.beginPath(); x.moveTo(w * (.27 + i * .2), h * (.33 + (i % 2) * .3)); x.lineTo(w * (.33 + i * .2), h * (.3 + ((i + 1) % 2) * .3)); x.stroke(); } };
+  NT.aasmaan = (x, w, h, t) => { const cols = ['#9fd3ff', '#7fb6f0', '#f5c27a', '#e98a6a', '#6a5a9a', '#2b2f5a', '#141833']; const n = cols.length, off = (t * .2) % 1; cols.forEach((c, i) => { x.fillStyle = c; x.fillRect(w * (i - off) / n * 1.0, 0, w / n + 1, h); }); x.fillStyle = cols[0]; x.fillRect(w * (n - off) / n, 0, w / n + 1, h); x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(0, h * .78, w, h * .22); tx7(x, 'Dec 22 · 6:41 pm', w * .5, h * .89, h * .07, '#fff'); };
+  NT.mehndi = (x, w, h, t) => { bg7(x, w, h, '#2a1810'); x.save(); x.translate(w / 2, h / 2); x.rotate(t * .15); x.strokeStyle = '#8a3b16'; x.lineWidth = h * .02; for (let r = 1; r <= 3; r++) { const n = 6 + r * 4; for (let i = 0; i < n; i++) { const a = i * Math.PI * 2 / n; x.beginPath(); x.ellipse(Math.cos(a) * h * .13 * r, Math.sin(a) * h * .13 * r, h * .05, h * .025, a, 0, 7); x.stroke(); } } x.beginPath(); x.arc(0, 0, h * .07, 0, 7); x.stroke(); x.restore(); };
+  NT.bol = (x, w, h, t) => { bg7(x, w, h, '#120f0c'); const n = 16, cx = w * .5, cy = h * .5, r = h * .36, beat = Math.floor(t * 4) % n; for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / n; const on = i === beat, sam = i === 0, khali = i === 8; x.fillStyle = on ? '#ffb35c' : sam ? '#ff7a6a' : khali ? 'rgba(255,255,255,.15)' : 'rgba(255,255,255,.35)'; x.beginPath(); x.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, on ? h * .05 : h * .03, 0, 7); x.fill(); } tx7(x, ['धा', 'धिं', 'धिं', 'धा'][beat % 4], cx, cy, h * .2, '#ffb35c'); };
+  NT.chhand = (x, w, h, t) => { bg7(x, w, h, '#100e12'); const pat = [1, 2, 1, 1, 2, 2, 1, 2, 2, 1, 1, 2], k = Math.floor(t * 3) % (pat.length + 4); let xx = w * .08; pat.forEach((p, i) => { const ww = p * w * .055; rr7(x, xx, h * (p === 2 ? .32 : .42), ww - 3, h * (p === 2 ? .3 : .2), h * .03, i < k ? (p === 2 ? '#c79bff' : '#68e1a0') : 'rgba(255,255,255,.1)'); xx += ww; }); tx7(x, String(pat.slice(0, k).reduce((a, b) => a + b, 0)), w * .5, h * .82, h * .12, '#fff'); };
+  NT.samay = (x, w, h, t) => { bg7(x, w, h, '#0f1112'); const cx = w * .3, cy = h * .5, r = h * .34; x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = h * .015; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); const steps = [[3, 15], [3, 30], [3, 45], [4, 0]], k = Math.floor(t * .7) % 4, [hh, mm] = steps[k]; const am = -Math.PI / 2 + mm / 60 * Math.PI * 2, ah = -Math.PI / 2 + (hh + mm / 60) / 12 * Math.PI * 2; x.strokeStyle = '#ffb35c'; x.lineWidth = h * .03; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(am) * r * .8, cy + Math.sin(am) * r * .8); x.stroke(); x.strokeStyle = '#fff'; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(ah) * r * .5, cy + Math.sin(ah) * r * .5); x.stroke(); tx7(x, ['सवा तीन', 'साढ़े तीन', 'पौने चार', 'चार बजे'][k], w * .72, h * .5, h * .12, '#ffb35c'); };
+  NT.pocket = (x, w, h, t) => { bg7(x, w, h, '#101112'); for (let i = 0; i < 3; i++) { const a = (i - 1) * .12 + Math.sin(t + i) * .03; x.save(); x.translate(w * (.3 + i * .2), h * .52); x.rotate(a); rr7(x, -w * .13, -h * .3, w * .26, h * .6, h * .03, ['#f4efe6', '#e8f0ff', '#fff3d6'][i]); x.fillStyle = 'rgba(0,0,0,.3)'; for (let j = 0; j < 4; j++) x.fillRect(-w * .1, -h * (.2 - j * .1), w * (.16 + (j % 2) * .03), h * .03); x.restore(); } };
+  NT.limits = (x, w, h, t) => { bg7(x, w, h, '#101114'); const secs = [.3, .2, .45, .25, .18], lim = .82; let y = h * .1; secs.forEach((s, i) => { const ww = s * w * .9 * Math.min(1, t * .4 % 2); x.fillStyle = '#6fb8ff'; x.globalAlpha = .7; x.fillRect(w * .05, y, ww, h * .1); y += h * .16; }); x.globalAlpha = 1; x.strokeStyle = '#ffb35c'; x.setLineDash([5, 4]); x.lineWidth = 2; x.beginPath(); x.moveTo(w * lim * .6, h * .06); x.lineTo(w * lim * .6, h * .9); x.stroke(); x.setLineDash([]); };
+  NT.lipi = (x, w, h, t) => { bg7(x, w, h, '#0e1012'); const pairs = [['main', 'मैं'], ['ghar', 'घर'], ['nahi', 'नहीं'], ['kaam', 'काम']]; const k = Math.floor(t * .9) % 5; pairs.forEach(([a, b], i) => { const done = i < k; tx7(x, done ? b : a, w * (.15 + (i % 2) * .45), h * (.32 + Math.floor(i / 2) * .36), h * .15, done ? '#68e1a0' : 'rgba(255,255,255,.5)', 'left'); }); };
+  NT.skip = (x, w, h, t) => { bg7(x, w, h, '#0f1213'); const n = 7; for (let i = 0; i < n; i++) { const y = h * (.1 + i * .12); x.fillStyle = i === 4 ? '#ff7a6a' : '#68e1a0'; x.beginPath(); x.arc(w * .2, y, h * .025, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(w * .26, y - h * .015, w * (.25 + (i * 7 % 10) / 50), h * .03); } const arc = (a, b, c) => { x.strokeStyle = c; x.lineWidth = h * .015; const y1 = h * (.1 + a * .12), y2 = h * (.1 + b * .12); x.beginPath(); x.moveTo(w * .62, y1); x.bezierCurveTo(w * (.85 + Math.abs(b - a) * .01), y1, w * .85, y2, w * .64, y2); x.stroke(); }; const p = Math.floor(t) % 3; arc(1, 5, p === 0 ? '#ffb35c' : 'rgba(255,179,92,.35)'); arc(3, 6, p === 1 ? '#6fb8ff' : 'rgba(111,184,255,.35)'); arc(6, 2, p === 2 ? '#ff7a6a' : 'rgba(255,122,106,.35)'); };
+  NT.backcheck = (x, w, h, t) => { bg7(x, w, h, '#121014'); for (let i = 0; i < 5; i++) { const y = h * (.12 + i * .16), bad = i === Math.floor(t) % 5; rr7(x, w * .06, y, w * .4, h * .09, h * .02, 'rgba(199,155,255,.25)'); rr7(x, w * .54, y, w * .4, h * .09, h * .02, bad ? 'rgba(255,122,106,.55)' : 'rgba(104,225,160,.25)'); } };
+  NT.jeebh = (x, w, h, t) => { bg7(x, w, h, '#160f12'); const ws = ['कच्चा', 'पापड़', 'पक्का', 'पापड़']; const k = Math.floor(t * 3) % 8; ws.forEach((s, i) => tx7(x, s, w * (.14 + i * .24), h * .38, h * .11, i < k ? (k > 5 && i === 3 ? '#ff7a6a' : '#68e1a0') : 'rgba(255,255,255,.4)')); const p = (Math.sin(t * 6) + 1) / 2; x.fillStyle = `rgba(255,59,92,${.5 + .4 * p})`; x.beginPath(); x.arc(w * .5, h * .72, h * (.1 + .02 * p), 0, 7); x.fill(); };
+  NT.kaafiya = (x, w, h, t) => { bg7(x, w, h, '#12100d'); tx7(x, 'दिल', w * .2, h * .5, h * .2, '#ffc46b'); const rs = ['मिल', 'खिल', 'मंज़िल', 'शामिल', 'हासिल']; rs.forEach((s, i) => { const a = (t * .6 + i / 5) % 1; x.globalAlpha = Math.sin(a * Math.PI); tx7(x, s, w * (.5 + a * .35), h * (.18 + i * .16), h * .1, '#ff8a6b'); }); x.globalAlpha = 1; };
   const NTC = Object.keys(NT).map(k => [document.getElementById(k + 'Thumb'), NT[k]]).filter(p => p[0]);
   // only animate the thumbnails on screen
   const seen = new Set(); const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))) : null;
