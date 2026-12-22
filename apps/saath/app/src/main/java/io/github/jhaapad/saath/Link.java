@@ -117,6 +117,7 @@ public final class Link {
     }
     public boolean connected() { return !peers.isEmpty(); }
     public int count() { return peers.size(); }
+    public String peerHost() { for (Socket s : peers) return s.getInetAddress().getHostAddress(); return null; }
     public void drop(Socket s) { peers.remove(s); try { s.close(); } catch (Exception ignored) { } if (!closed) state(peers.isEmpty() ? "Disconnected" : "Connected"); }
     void state(String s) { ui.post(() -> cb.onState(s)); }
     public void close() {
