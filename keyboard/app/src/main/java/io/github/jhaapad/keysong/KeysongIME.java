@@ -63,13 +63,16 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         if (kv == null) return;
         kv.haptics = sp.getBoolean(Prefs.HAPTICS, true); kv.heightPct = sp.getInt(Prefs.HEIGHT, 100); kv.setTheme(sp.getInt(Prefs.THEME, sp.getBoolean(Prefs.DARK, true) ? 0 : 1)); kv.labelPct = sp.getInt(Prefs.LABEL, 100); kv.radius = sp.getInt(Prefs.RADIUS, 6); kv.gapPct = sp.getInt(Prefs.GAP, 100); kv.setLayout(sp.getInt(Prefs.LAYOUT, 0), sp.getBoolean(Prefs.NUMROW, false));
         kv.popups = sp.getBoolean(Prefs.POPUP, true); kv.glideOn = sp.getBoolean(Prefs.GLIDE, true);
-        kv.setMuted(sp.getBoolean(Prefs.MUTED, false)); kv.setStyleName(Synth.STYLE_NAMES[style()]); kv.setHindi(hindi());
+        kv.setMuted(sp.getBoolean(Prefs.MUTED, false)); kv.setStyleName(Synth.STYLE_NAMES[style()]); kv.setHindi(hindi()); kv.setBrahmi(brahmi(), sp.getBoolean(Prefs.BRAHMI_KEY, true));
         synth.volume = sp.getInt(Prefs.VOLUME, 70) / 100f; kv.requestLayout(); kv.invalidate();
     }
     int style() { return Math.max(0, Math.min(Synth.STYLE_NAMES.length - 1, sp.getInt(Prefs.STYLE, 0))); }
     int mode() { return sp.getInt(Prefs.MODE, 0); }
     final java.util.Random rnd = new java.util.Random(); int upDeg = 0;
     boolean hindi() { return sp.getBoolean(Prefs.HINDI, false); }
+    /** Hindi typing that writes Brahmi letters instead of Devanagari. */
+    boolean brahmi() { return hindi() && sp.getBoolean(Prefs.BRAHMI, false) && sp.getBoolean(Prefs.BRAHMI_KEY, true); }
+    String sc(String dev) { return brahmi() ? Brahmi.fromDev(dev) : dev; }
     boolean notes() { return !quiet && !sp.getBoolean(Prefs.MUTED, false); }
 
     @Override public void onStartInputView(EditorInfo ei, boolean restarting) {
@@ -227,7 +230,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     @Override public void onClipSearch() { clipQuery = ""; kv.setClipOpen(false); clipSearchUpdate(); }
     void clipSearchUpdate() {
         clipMatches = clips.find("All", clipQuery); List<String> show = new ArrayList<>();
-        for (int i = 0; i < Math.min(3, clipMatches.size()); i++) { String t = clipMatches.get(i).text.replace('\n', ' ').trim(); show.add(t.length() > 28 ? t.substring(0, 27) + "\u2026" : t); }
+        for (int i = 0; i < Math.min(3, clipMatches.size()); i++) { String t = clipMatches.get(i).text.replace('\n', ' ').trim(); show.add(t.length() > 28 ? Brahmi.cut(t, 27) + "\u2026" : t); }
         kv.setSuggestions(show, 0); kv.setHint(clipMatches.isEmpty() ? "No clip has \u201c" + clipQuery + "\u201d" : "Search clips: " + clipQuery + "  \u00b7  enter shows all");
     }
     /** The tune's context: the text itself in English, the letters you typed in Hindi. */
@@ -247,8 +250,10 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
                 showRoman(ic); playFor(ctx, s); glideAlts = null; autoSpace = false; return;
             }
             commitRoman(true);
-            String out = s.equals(".") && sp.getBoolean(Prefs.DANDA, true) ? "\u0964" : s;
-            if (autoSpace && ".,?!;:\u0964".contains(out)) { ic.deleteSurroundingText(1, 0); out = out + " "; }
+            String raw = s.equals(".") && sp.getBoolean(Prefs.DANDA, true) ? "\u0964" : s;
+            boolean punct = ".,?!;:\u0964".contains(raw) || raw.equals(Brahmi.fromDev("\u0964"));
+            String out = sc(raw);
+            if (autoSpace && punct) { ic.deleteSurroundingText(1, 0); out = out + " "; }
             else autoSpace = false;
             ic.commitText(out, 1); tailAdd(s); playFor(ctx, s); refreshSuggestions(); return;
         }
@@ -268,7 +273,8 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     void showRoman(InputConnection ic) {
         String r = roman.toString();
         hiCands = lexReady ? lex.hindi(r, 4) : Collections.singletonList(Translit.toDev(r));
-        String best = hiCands.isEmpty() ? Translit.toDev(r) : hiCands.get(0);
+        if (brahmi()) { List<String> b = new ArrayList<>(); for (String x : hiCands) { String y = Brahmi.fromDev(x); if (!b.contains(y)) b.add(y); } hiCands = b; }
+        String best = hiCands.isEmpty() ? sc(Translit.toDev(r)) : hiCands.get(0);
         ic.setComposingText(best, 1);
         List<String> bar = new ArrayList<>();
         bar.add(best);                                     // middle: what space picks
@@ -280,7 +286,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     void commitRoman(boolean pick) {
         if (roman.length() == 0) return;
         InputConnection ic = getCurrentInputConnection();
-        if (ic != null) { if (pick) { String best = hiCands.isEmpty() ? Translit.toDev(roman.toString()) : hiCands.get(0); ic.commitText(best, 1); } else ic.finishComposingText(); }
+        if (ic != null) { if (pick) { String best = hiCands.isEmpty() ? sc(Translit.toDev(roman.toString())) : hiCands.get(0); ic.commitText(best, 1); } else ic.finishComposingText(); }
         resetWord();
     }
     void resetWord() { roman.setLength(0); hiCands = Collections.emptyList(); engWord = ""; barWords = Collections.emptyList(); if (kv != null) kv.setSuggestions(barWords, 0); }
@@ -352,7 +358,11 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         }
         if (hindi() && romanTail.length() > 0) romanTail = romanTail.substring(0, romanTail.length() - 1);
         CharSequence sel = ic.getSelectedText(0);
-        if (sel != null && sel.length() > 0) ic.commitText("", 1); else sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
+        if (sel != null && sel.length() > 0) ic.commitText("", 1);
+        else { CharSequence b2 = ic.getTextBeforeCursor(2, 0);
+            // a Brahmi letter takes two chars: take it away whole, not half of it
+            if (b2 != null && b2.length() == 2 && Character.isSurrogatePair(b2.charAt(0), b2.charAt(1))) ic.deleteSurroundingTextInCodePoints(1, 0);
+            else sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL); }
         glideAlts = null; autoSpace = false;
         autoShift(); refreshSuggestions();
     }
@@ -386,8 +396,10 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     @Override public void onLanguage() {
         ownEdit = System.currentTimeMillis();
         commitRoman(true);
-        boolean on = !hindi(); sp.edit().putBoolean(Prefs.HINDI, on).apply(); kv.setHindi(on); romanTail = "";
-        toast(on ? "\u0939\u093f\u0928\u094d\u0926\u0940: type the sound in English letters" : "English");
+        boolean bKey = sp.getBoolean(Prefs.BRAHMI_KEY, true);
+        int cur = !hindi() ? 0 : brahmi() ? 2 : 1, next = cur == 0 ? 1 : cur == 1 && bKey ? 2 : 0;
+        sp.edit().putBoolean(Prefs.HINDI, next > 0).putBoolean(Prefs.BRAHMI, next == 2).apply(); kv.setHindi(next > 0); kv.setBrahmi(next == 2, bKey); romanTail = "";
+        toast(next == 1 ? "\u0939\u093f\u0928\u094d\u0926\u0940: type the sound in English letters" : next == 2 ? "Brahmi: type the sound in English letters, or tap " + Brahmi.fromDev("\u0915\u0916") + " for the letters" : "English");
         autoShift(); refreshSuggestions();
     }
 
@@ -416,7 +428,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         List<String> m = lexReady ? (hi ? glideHi.match(xs, ys, n, 8) : glide.match(xs, ys, n, 4)) : Collections.<String>emptyList();
         if (m.isEmpty()) { if (!lexReady) toast("Word list still loading"); return; }
         List<String> out = new ArrayList<>();
-        if (hi) { for (String r : m) { String d = lex.hiRomanToDev.get(r); if (d != null && !out.contains(d)) out.add(d); if (out.size() >= 3) break; } tailAdd(m.get(0) + " "); }
+        if (hi) { for (String r : m) { String d = lex.hiRomanToDev.get(r); if (d != null) d = sc(d); if (d != null && !out.contains(d)) out.add(d); if (out.size() >= 3) break; } tailAdd(m.get(0) + " "); }
         else for (String w : m) { String t = Lexicon.caseLike(caps ? "X" : "x", w); if (caps && !t.isEmpty()) t = Character.toUpperCase(t.charAt(0)) + t.substring(1); out.add(t); }
         if (out.isEmpty()) return;
         String b = before(1); String pre = (!b.isEmpty() && !Character.isWhitespace(b.charAt(0)) && "([{\"'".indexOf(b.charAt(0)) < 0) ? " " : "";

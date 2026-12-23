@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
 
 /** Clipboard history kept in the app's own storage on the phone: sorted into kinds, searchable, with pinned items kept for good. */
 final class Clips {
-    static final String[] CATS = {"All", "Pinned", "Links", "Numbers", "Email", "Address", "Hindi", "Text"};
+    static final String[] CATS = {"All", "Pinned", "Links", "Numbers", "Email", "Address", "Indic", "Text"};
     static final class Item { String text, cat; long at; boolean pinned; int uses; }
     final List<Item> items = new ArrayList<>(); final File file;
     static final Pattern URL = Pattern.compile("(?i)^(https?://|www\\.)\\S+$|^\\S+\\.(com|in|org|net|io|gov\\.in|nic\\.in|co|edu|ac\\.in)(/\\S*)?$");
@@ -32,7 +32,8 @@ final class Clips {
         if (URL.matcher(s).find() && !s.contains(" ")) return "Links";
         if (EMAIL.matcher(s).matches()) return "Email";
         if (NUM.matcher(s).matches() && s.replaceAll("\\D", "").length() >= 3) return "Numbers";
-        if (s.matches("(?s).*[\u0900-\u097F].*")) return ADDR.matcher(s).find() && s.length() < 200 ? "Address" : "Hindi";
+        if (s.matches("(?s).*[\u0900-\u097F].*")) return ADDR.matcher(s).find() && s.length() < 200 ? "Address" : "Indic";
+        if (Brahmi.has(s)) return "Indic";
         if (ADDR.matcher(s).find() && s.length() < 200 && s.matches("(?s).*\\d.*")) return "Address";
         return "Text";
     }
@@ -40,7 +41,7 @@ final class Clips {
 
     /** Adds a copied text, or moves it to the top if it is already there. */
     boolean add(String t) {
-        if (t == null) return false; t = t.length() > 4000 ? t.substring(0, 4000) : t; if (t.trim().isEmpty()) return false;
+        if (t == null) return false; t = Brahmi.cut(t, 4000); if (t.trim().isEmpty()) return false;
         for (int i = 0; i < items.size(); i++) if (items.get(i).text.equals(t)) { Item it = items.remove(i); it.at = System.currentTimeMillis(); items.add(0, it); save(); return true; }
         Item it = new Item(); it.text = t; it.cat = kind(t); it.at = System.currentTimeMillis(); items.add(0, it);
         int unpinned = 0; for (int i = 0; i < items.size(); i++) if (!items.get(i).pinned && ++unpinned > 300) { items.remove(i); i--; }

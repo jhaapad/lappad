@@ -27,17 +27,19 @@ public final class KeyboardView extends View {
         void onSuggestion(int i); void onGlideStart(); void onGlideKey(char c); void onGlideEnd(float[] xs, float[] ys, int n, boolean caps);
         List<Clips.Item> clipList(String cat); void onClipPaste(Clips.Item it); void onClipPin(Clips.Item it); void onClipDelete(Clips.Item it); void onClipClear(); void onClipSearch(); void onClipToggle(boolean open);
     }
-    static final int SHIFT = -1, DEL = -2, ENTER = -3, SYM = -4, ABC = -5, GLOBE = -6, SPACE = -7, MORE = -8, LANG = -9;
+    static final int SHIFT = -1, DEL = -2, ENTER = -3, SYM = -4, ABC = -5, GLOBE = -6, SPACE = -7, MORE = -8, LANG = -9, BGRID = -10, BPAGE = -11;
     static final int PLAY = -20, SEND = -21, STYLE = -22, MUTE = -23, GEAR = -24, TOOLS = -25, CLIP = -26, SUG0 = -30;
 
-    static final class Key { final String label; final int code; final float w; final RectF r = new RectF(); int glow; long glowAt; Key(String l, int c, float w) { label = l; code = c; this.w = w; } }
+    static final class Key { final String label; final int code; final float w; final RectF r = new RectF(); int glow; long glowAt; String out, hint; Key(String l, int c, float w) { label = l; code = c; this.w = w; }
+        Key(String l, String out, String hint, float w) { this(l, out.codePointAt(0), w); this.out = out; this.hint = hint; } }
 
     final Listener ls; final float dp; final Handler h = new Handler(Looper.getMainLooper());
     final Paint keyP = new Paint(Paint.ANTI_ALIAS_FLAG), txtP = new Paint(Paint.ANTI_ALIAS_FLAG), noteP = new Paint(Paint.ANTI_ALIAS_FLAG), icoP = new Paint(Paint.ANTI_ALIAS_FLAG), trailP = new Paint(Paint.ANTI_ALIAS_FLAG);
     List<List<Key>> rows = new ArrayList<>(); final List<Key> bar = new ArrayList<>(); final List<Key> sugBar = new ArrayList<>();
     int page = 0; // 0 letters, 1 symbols, 2 more symbols
     int shift = 0; // 0 off, 1 once, 2 locked
-    long lastShift; boolean showGlobe = true, quiet = false, muted = false, playing = false, hindi = false, toolsOpen = false;
+    long lastShift; boolean showGlobe = true, quiet = false, muted = false, playing = false, hindi = false, toolsOpen = false, brahmi = false, brahmiKey = true;
+    Typeface bFont;
     String styleName = "", hint = null, enterLabel = null;
     List<String> sugg = Collections.emptyList(); int sugBold = 1;
     float keyH, barH, insetB, insetL, insetR, layoutW = -1; final SparseArray<Key> down = new SparseArray<>();
@@ -89,6 +91,21 @@ public final class KeyboardView extends View {
     public void setHint(String s) { if (s == null ? hint != null : !s.equals(hint)) { hint = s; invalidate(); } }
     public void setStyleName(String s) { styleName = s; invalidate(); }
     public void setEnterLabel(String s) { enterLabel = s; invalidate(); }
+    public void setBrahmi(boolean on, boolean keyOn) { if (on != brahmi || keyOn != brahmiKey) { brahmi = on; brahmiKey = keyOn; if (!on && page >= 3) page = 0; build(); layoutW = -1; requestLayout(); invalidate(); } }
+    Typeface brahmiFont() { if (bFont == null) { try { bFont = Typeface.createFromAsset(getContext().getAssets(), "NotoSansBrahmi.ttf"); } catch (Exception e) { bFont = Typeface.DEFAULT; } } return bFont; }
+    /** The Brahmi key grid: Devanagari letters for the hints, turned into Brahmi for the keys. Vowel signs sit on ka so their real joined shape shows. */
+    static final String[] B_SIGNS = {"\u093e", "\u093f", "\u0940", "\u0941", "\u0942", "\u0947", "\u0948", "\u094b", "\u094c", "\u094d"};
+    static final String B_ROW1 = "\u0915\u0916\u0917\u0918\u0919\u091a\u091b\u091c\u091d\u091e", B_ROW2 = "\u091f\u0920\u0921\u0922\u0923\u0924\u0925\u0926\u0927\u0928", B_ROW3 = "\u092a\u092b\u092c\u092d\u092e\u092f\u0930\u0932\u0935\u0933";
+    static final String[] B_CONJ = {"\u0936", "\u0937", "\u0938", "\u0939", "\u0915\u094d\u0937", "\u0924\u094d\u0930", "\u091c\u094d\u091e", "\u0936\u094d\u0930"};
+    static final String B_VOW = "\u0905\u0906\u0907\u0908\u0909\u090a\u090f\u0910\u0913\u0914";
+    static final String[] B_MORE = {"\u090b", "\u0943", "\u0902", "\u0901", "\u0903", "\u0964", "\u0965", "\u0930\u094d", "\u094d\u0930", "\u094d\u092f"};
+    List<Key> bKeys(String dev) { List<Key> l = new ArrayList<>(); for (int cp : dev.codePoints().toArray()) l.add(bKey(new String(Character.toChars(cp)))); return l; }
+    Key bKey(String dev) {
+        String out = Brahmi.fromDev(dev); String label = out; int first = dev.codePointAt(0);
+        boolean sign = (first >= 0x93e && first <= 0x94d) || first == 0x902 || first == 0x901 || first == 0x903 || first == 0x962 || first == 0x963;
+        if (sign) label = Brahmi.fromDev("\u0915") + out; // shown on ka
+        return new Key(label, out, sign ? "\u0915" + dev : dev, 1f);
+    }
     public void setHindi(boolean on) { if (on != hindi) { hindi = on; build(); layoutW = -1; invalidate(); } }
     public void setShowGlobe(boolean g) { if (g != showGlobe) { showGlobe = g; build(); layoutW = -1; invalidate(); } }
     /** Words for the bar. boldIndex is the one space would pick. */
@@ -110,6 +127,15 @@ public final class KeyboardView extends View {
             if (numRow) rows.add(keys("1234567890"));
             rows.add(keys(L[0])); rows.add(keys(L[1]));
             List<Key> r3 = new ArrayList<>(); r3.add(new Key("", SHIFT, 1.5f)); r3.addAll(keys(L[2])); r3.add(new Key("", DEL, 1.5f)); rows.add(r3);
+        } else if (page == 3) {
+            List<Key> r0 = new ArrayList<>(); for (String sg : B_SIGNS) r0.add(bKey(sg)); rows.add(r0);
+            rows.add(bKeys(B_ROW1)); rows.add(bKeys(B_ROW2)); rows.add(bKeys(B_ROW3));
+            List<Key> r5 = new ArrayList<>(); r5.add(new Key(Brahmi.fromDev("\u0905"), BPAGE, 1.3f)); for (String cj : B_CONJ) r5.add(bKey(cj)); r5.add(new Key("", DEL, 1.3f)); rows.add(r5);
+        } else if (page == 4) {
+            rows.add(bKeys(B_VOW));
+            List<Key> m = new ArrayList<>(); for (String x : B_MORE) m.add(bKey(x)); rows.add(m);
+            rows.add(bKeys("\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u096e\u096f\u0966"));
+            List<Key> r5 = new ArrayList<>(); r5.add(new Key(Brahmi.fromDev("\u0915"), BPAGE, 1.5f)); r5.addAll(bKeys("\u0960\u0944\u090c\u0961\u0962\u0963")); r5.addAll(keys("?!")); r5.add(new Key("", DEL, 1.5f)); rows.add(r5);
         } else if (page == 1) {
             rows.add(keys("1234567890")); rows.add(keys("@#\u20b9_&-+()/"));
             List<Key> r3 = new ArrayList<>(); r3.add(new Key("=\\<", MORE, 1.5f)); r3.addAll(keys("*\"':;!?")); r3.add(new Key("", DEL, 1.5f)); rows.add(r3);
@@ -119,10 +145,10 @@ public final class KeyboardView extends View {
         }
         List<Key> r4 = new ArrayList<>();
         r4.add(new Key(page == 0 ? "?123" : "ABC", page == 0 ? SYM : ABC, 1.5f));
-        r4.add(new Key(",", ',', 1f));
-        r4.add(new Key(hindi ? "EN" : "\u0939\u093f", LANG, 1f));
+        if (brahmi && page == 0) r4.add(new Key(Brahmi.fromDev("\u0915\u0916"), BGRID, 1f)); else r4.add(new Key(",", ',', 1f));
+        r4.add(new Key(!hindi ? "\u0939\u093f" : (brahmiKey && !brahmi) ? Brahmi.fromDev("\u092c\u094d\u0930") : "EN", LANG, 1f));
         if (showGlobe) r4.add(new Key("", GLOBE, 1f));
-        r4.add(new Key("", SPACE, showGlobe ? 3f : 4f)); r4.add(new Key(hindi ? "\u0964" : ".", hindi ? 0x964 : '.', 1f)); r4.add(new Key("", ENTER, 1.5f));
+        r4.add(new Key("", SPACE, showGlobe ? 3f : 4f)); r4.add(brahmi ? new Key(Brahmi.fromDev("\u0964"), Brahmi.fromDev("\u0964"), null, 1f) : new Key(hindi ? "\u0964" : ".", hindi ? 0x964 : '.', 1f)); r4.add(new Key("", ENTER, 1.5f));
         rows.add(r4);
         bar.clear();
         bar.add(new Key("", PLAY, 1f)); bar.add(new Key("Send as song", SEND, 2.6f)); bar.add(new Key("", STYLE, 2.6f)); bar.add(new Key("", MUTE, 1f)); bar.add(new Key("", GEAR, 1f)); bar.add(new Key("", CLIP, 1f));
@@ -132,7 +158,7 @@ public final class KeyboardView extends View {
 
     @Override protected void onMeasure(int wm, int hm) {
         int w = MeasureSpec.getSize(wm);
-        keyH = 54 * dp * heightPct / 100f; barH = 44 * dp;
+        keyH = 54 * dp * heightPct / 100f * (page >= 3 ? .8f : 1f); barH = 44 * dp;
         int hh = (int) (barH + keyH * rows.size() + 6 * dp + insetB);
         setMeasuredDimension(w, hh);
     }
@@ -199,13 +225,18 @@ public final class KeyboardView extends View {
                 case DEL: backspace(c, cx, cy, ink); break;
                 case ENTER: if (enterLabel != null) { txtP.setColor(ink); txtP.setTextSize(14 * dp); drawFit(c, enterLabel, cx, cy + 5 * dp, k.r.width() - 8 * dp); } else enter(c, cx, cy, ink); break;
                 case GLOBE: globe(c, cx, cy, fg); break;
-                case LANG: txtP.setColor(hindi ? accent : fg); txtP.setTextSize(15 * dp); c.drawText(k.label, cx, cy + 5 * dp, txtP); break;
-                case SPACE: txtP.setColor(dim); txtP.setTextSize(12.5f * dp); drawFit(c, hindi ? "\u0939\u093f\u0928\u094d\u0926\u0940" : "Keysong", cx, cy + 4.5f * dp, k.r.width() - 10 * dp); break;
+                case LANG: txtP.setColor(hindi ? accent : fg); txtP.setTextSize(15 * dp); font(k.label); c.drawText(k.label, cx, cy + 5 * dp, txtP); plain(); break;
+                case SPACE: txtP.setColor(dim); txtP.setTextSize(12.5f * dp); drawFit(c, brahmi ? "Brahmi" : hindi ? "\u0939\u093f\u0928\u094d\u0926\u0940" : "Keysong", cx, cy + 4.5f * dp, k.r.width() - 10 * dp); break;
+                case BGRID: case BPAGE: txtP.setColor(accent); txtP.setTextSize(17 * dp); font(k.label); c.drawText(k.label, cx, cy + 6 * dp, txtP); plain(); break;
                 default: {
                     String l = label(k);
                     txtP.setColor(ink);
-                    txtP.setTextSize((k.code > 0 && k.label.length() == 1 ? 22 : 14.5f) * dp * Math.min(1f, Math.max(.85f, heightPct / 100f)) * labelPct / 100f);
-                    c.drawText(l, cx, cy + txtP.getTextSize() * .36f, txtP);
+                    int n = l.codePointCount(0, l.length());
+                    float size = (k.code > 0 && n == 1 ? 22 : k.out != null && n <= 3 ? 20 : 14.5f) * dp * Math.min(1f, Math.max(.85f, heightPct / 100f)) * labelPct / 100f;
+                    if (page >= 3) size *= .92f;
+                    txtP.setTextSize(size); font(l);
+                    c.drawText(l, cx, cy + size * (page >= 3 ? .45f : .36f), txtP); plain();
+                    if (k.hint != null) { txtP.setColor(dim); txtP.setTextSize(9.5f * dp); txtP.setTextAlign(Paint.Align.RIGHT); c.drawText(k.hint, k.r.right - 3 * dp, k.r.top + 10 * dp, txtP); txtP.setTextAlign(Paint.Align.CENTER); }
                 }
             }
         }
@@ -221,11 +252,13 @@ public final class KeyboardView extends View {
             int pc = (now - k.glowAt) < 260 && k.glow != 0 ? blend(k.glow, pal[8], .35f) : pal[8];
             keyP.setColor(0x66000000); c.drawRoundRect(left, topY + 2 * dp, left + pw, bottom + 2 * dp, 10 * dp, 10 * dp, keyP);
             keyP.setColor(pc); c.drawRoundRect(left, topY, left + pw, bottom, 10 * dp, 10 * dp, keyP);
-            txtP.setColor(fg); txtP.setTextSize(30 * dp); c.drawText(label(k), left + pw / 2, topY + ph * .58f, txtP);
+            txtP.setColor(fg); txtP.setTextSize(30 * dp); font(label(k)); c.drawText(label(k), left + pw / 2, topY + ph * .58f, txtP); plain();
         }
         boolean anim = now - flashAt < 320;
         if (anim) postInvalidateDelayed(30);
     }
+    void font(String s) { if (Brahmi.has(s)) txtP.setTypeface(brahmiFont()); }
+    void plain() { txtP.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL)); }
     String label(Key k) { String l = k.label; if (page == 0 && k.code > 0 && shift > 0) l = l.toUpperCase(); return l; }
 
     void drawSuggestions(Canvas c, int fg, int dim, int accent, int key2) {
@@ -237,7 +270,7 @@ public final class KeyboardView extends View {
             if (down.indexOfValue(k) >= 0) { keyP.setColor(key2); c.drawRoundRect(k.r.left + 2 * dp, 4 * dp, k.r.right - 2 * dp, barH - 4 * dp, 10 * dp, 10 * dp, keyP); }
             txtP.setColor(i == 0 ? fg : dim);
             txtP.setTypeface(i == sugBold ? Typeface.create("sans-serif-medium", Typeface.BOLD) : Typeface.create("sans-serif", Typeface.NORMAL));
-            txtP.setTextSize(16 * dp); drawFit(c, sugg.get(i), k.r.centerX(), barH / 2 + 5.5f * dp, k.r.width() - 10 * dp);
+            txtP.setTextSize(16 * dp); if (Brahmi.has(sugg.get(i))) txtP.setTypeface(brahmiFont()); drawFit(c, sugg.get(i), k.r.centerX(), barH / 2 + 5.5f * dp, k.r.width() - 10 * dp);
             txtP.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         }
         // thin dividers
@@ -302,13 +335,14 @@ public final class KeyboardView extends View {
             Clips.Item it = clipShown.get(i);
             keyP.setColor(key); c.drawRoundRect(x0 + 6 * dp, y + 3 * dp, x0 + W - 6 * dp, y + rowH - 3 * dp, 10 * dp, 10 * dp, keyP);
             String t = it.text.replace('\n', ' ').trim(); txtP.setTextAlign(Paint.Align.LEFT); txtP.setColor(fg); txtP.setTextSize(14.5f * dp);
-            float maxW = W - 104 * dp; if (txtP.measureText(t) > maxW) { int n = txtP.breakText(t, true, maxW - txtP.measureText("…"), null); t = t.substring(0, Math.max(0, n)) + "…"; }
+            if (Brahmi.has(t)) txtP.setTypeface(brahmiFont()); else plain();
+            float maxW = W - 104 * dp; if (txtP.measureText(t) > maxW) { int n = txtP.breakText(t, true, maxW - txtP.measureText("…"), null); t = Brahmi.cut(t, Math.max(0, n)) + "…"; }
             c.drawText(t, x0 + 16 * dp, y + rowH / 2 + 2 * dp, txtP);
             txtP.setColor(dim); txtP.setTextSize(10 * dp); c.drawText(it.cat, x0 + 16 * dp, y + rowH - 8 * dp, txtP); txtP.setTextAlign(Paint.Align.CENTER);
             txtP.setColor(it.pinned ? accent : dim); txtP.setTextSize(20 * dp); c.drawText(it.pinned ? "★" : "☆", x0 + W - 62 * dp, y + rowH / 2 + 7 * dp, txtP);
             txtP.setColor(dim); txtP.setTextSize(18 * dp); c.drawText("×", x0 + W - 26 * dp, y + rowH / 2 + 6 * dp, txtP);
         }
-        c.restore();
+        c.restore(); plain();
         float bw = (W - 16 * dp) / 3, by = bot - btnH;
         btnSearch.set(x0 + 4 * dp, by, x0 + 4 * dp + bw, bot - 4 * dp); btnClear.set(btnSearch.right + 4 * dp, by, btnSearch.right + 4 * dp + bw, bot - 4 * dp); btnBack.set(btnClear.right + 4 * dp, by, x0 + W - 4 * dp, bot - 4 * dp);
         for (RectF r : new RectF[]{btnSearch, btnClear, btnBack}) { keyP.setColor(r == btnBack ? accent : key2); c.drawRoundRect(r, 10 * dp, 10 * dp, keyP); }
@@ -466,10 +500,12 @@ public final class KeyboardView extends View {
         switch (k.code) {
             case SHIFT: { long now = System.currentTimeMillis(); setShift(shift == 0 ? 1 : (shift == 1 && now - lastShift < 350) ? 2 : 0); lastShift = now; break; }
             case SYM: setPage(1); break; case ABC: setPage(0); break; case MORE: setPage(2); break;
+            case BGRID: setPage(3); break; case BPAGE: setPage(page == 3 ? 4 : 3); break;
             case ENTER: ls.onEnter(); break; case GLOBE: ls.onSwitch(); break; case SPACE: ls.onText(" "); break; case LANG: ls.onLanguage(); break;
             case TOOLS: toolsOpen = true; invalidate(); break;
             case CLIP: ls.onClipToggle(!clipOpen); break; case PLAY: ls.onPlayMessage(); break; case SEND: ls.onSendSong(); break; case STYLE: ls.onCycleStyle(); break; case MUTE: ls.onToggleMute(); break; case GEAR: ls.onSettings(); break;
             default: {
+                if (k.out != null) { ls.onText(k.out); break; }
                 String s = new String(Character.toChars(k.code));
                 if (page == 0 && shift > 0) s = s.toUpperCase();
                 ls.onText(s);
