@@ -8,3 +8,5 @@ A talk timer for seminars, conferences and viva rooms. One device faces the spea
 - The speaker's screen stays on and full screen.
 
 [Download ghadi.apk](https://github.com/jhaapad/lappad/releases/download/ghadi/ghadi.apk). Android 7 or newer. Untested on a real phone.
+
+**How the screen looks** (on the home screen): five colour schemes (green, amber and red; calm blues; high contrast; colour-blind safe; text only), time left or time used, flashing or steady red at time up, four chime sounds at three volumes, a bar along the bottom showing time used, and a small line with the clock and the planned length.
