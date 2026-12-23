@@ -52,8 +52,15 @@ public final class SettingsActivity extends Activity {
         box.addView(button("Test the sound", v -> testSound()));
         box.addView(soundStatus);
         choice("Instrument", Synth.STYLE_NAMES, Prefs.STYLE, 0);
+        choice("What each key plays", Prefs.MODES, Prefs.MODE, 0);
+        box.addView(text("Melody from words turns your words into a tune. Each letter a note always gives a letter the same note, so you can learn to play words. Chords plays a chord per letter, Drum kit turns letters into drums, and Up the scale climbs one note per letter until a space.", 13, 0xff8d93a5));
         choice("Mood", Composer.SCALE_NAMES, Prefs.SCALE, 0);
         choice("Key", Composer.KEYS, Prefs.KEY, 0);
+        slider("Octave (0 is normal)", Prefs.OCTAVE, 2, 0, 4, "", -2);
+        slider("Note length", Prefs.NOTELEN, 100, 40, 300, "%");
+        check("Echo after each note", Prefs.ECHO, false);
+        check("Space plays a note", Prefs.SPACE_SND, true);
+        check("Delete plays a note", Prefs.DEL_SND, true);
         slider("Volume", Prefs.VOLUME, 70, 5, 100, "%");
         slider("Song speed (for Play)", Prefs.BPM, 108, 60, 180, " beats a minute");
         check("Drums and bass when you press Play", Prefs.BAND, true);
@@ -70,8 +77,23 @@ public final class SettingsActivity extends Activity {
 
         head("Keyboard");
         check("Vibrate on each key", Prefs.HAPTICS, true);
-        check("Dark keys", Prefs.DARK, true);
-        slider("Key height", Prefs.HEIGHT, 100, 80, 130, "%");
+        choice("Colours", Prefs.THEMES, Prefs.THEME, sp.getBoolean(Prefs.DARK, true) ? 0 : 1);
+        choice("Letter layout", Prefs.LAYOUTS, Prefs.LAYOUT, 0);
+        check("Number row above the letters", Prefs.NUMROW, false);
+        slider("Key height", Prefs.HEIGHT, 100, 70, 140, "%");
+        slider("Letter size", Prefs.LABEL, 100, 70, 140, "%");
+        slider("Key roundness", Prefs.RADIUS, 6, 0, 20, "");
+        slider("Space between keys", Prefs.GAP, 100, 30, 200, "%");
+
+        head("Shortcuts");
+        box.addView(text("Type a shortcut and press space to get the full text. One per line, like omw=on my way.", 13, 0xff8d93a5));
+        EditText snip = new EditText(this); snip.setTextColor(Color.WHITE); snip.setText(sp.getString(Prefs.SNIPPETS, Prefs.SNIPPETS_DEF)); snip.setMinLines(4); snip.setGravity(Gravity.TOP); box.addView(snip);
+        box.addView(button("Save shortcuts", v -> { sp.edit().putString(Prefs.SNIPPETS, snip.getText().toString()).apply(); android.widget.Toast.makeText(this, "Shortcuts saved", android.widget.Toast.LENGTH_SHORT).show(); }));
+
+        head("Your setup");
+        box.addView(button("Copy my settings", v -> { android.content.ClipboardManager cb = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE); cb.setPrimaryClip(android.content.ClipData.newPlainText("Keysong settings", exportPrefs())); android.widget.Toast.makeText(this, "Copied. Paste it on another phone and tap Load.", android.widget.Toast.LENGTH_LONG).show(); }));
+        box.addView(button("Load settings from the clipboard", v -> { android.content.ClipboardManager cb = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE); android.content.ClipData d = cb.getPrimaryClip(); if (d != null && d.getItemCount() > 0 && importPrefs(String.valueOf(d.getItemAt(0).getText()))) recreate(); else android.widget.Toast.makeText(this, "No Keysong settings on the clipboard", android.widget.Toast.LENGTH_SHORT).show(); }));
+        box.addView(button("Back to the original settings", v -> { sp.edit().clear().apply(); recreate(); }));
 
         head("On the keyboard");
         box.addView(text("Word lists: English and Hindi word frequencies from the FrequencyWords project by Hermit Dave, built from OpenSubtitles, shared under CC BY-SA 4.0.", 12, 0xff6c7183));
@@ -111,11 +133,25 @@ public final class SettingsActivity extends Activity {
     void head(String s) { TextView t = text(s.toUpperCase(), 12, 0xffffb35c); t.setTypeface(Typeface.DEFAULT_BOLD); t.setLetterSpacing(.12f); t.setPadding(0, (int) (26 * dp), 0, (int) (4 * dp)); box.addView(t); }
     Button button(String s, View.OnClickListener l) { Button b = new Button(this); b.setText(s); b.setAllCaps(false); b.setTextColor(0xff101218); GradientDrawable g = new GradientDrawable(); g.setColor(0xffffb35c); g.setCornerRadius(24 * dp); b.setBackground(g); LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, (int) (48 * dp)); lp.topMargin = (int) (8 * dp); b.setLayoutParams(lp); b.setOnClickListener(l); return b; }
     void check(String s, String key, boolean def) { CheckBox c = new CheckBox(this); c.setText(s); c.setTextColor(Color.WHITE); c.setChecked(sp.getBoolean(key, def)); c.setOnCheckedChangeListener((v, on) -> sp.edit().putBoolean(key, on).apply()); box.addView(c); }
-    void slider(String s, String key, int def, int min, int max, String unit) {
-        TextView t = text(s + ": " + sp.getInt(key, def) + unit, 14, Color.WHITE); box.addView(t);
+    void slider(String s, String key, int def, int min, int max, String unit) { slider(s, key, def, min, max, unit, 0); }
+    /** The settings as one line of text, to copy to another phone. Shortcuts stay out because they may be personal. */
+    String exportPrefs() {
+        org.json.JSONObject j = new org.json.JSONObject();
+        try { for (java.util.Map.Entry<String, ?> e : sp.getAll().entrySet()) if (!e.getKey().equals(Prefs.SNIPPETS)) j.put(e.getKey(), e.getValue()); } catch (org.json.JSONException ignored) { }
+        return "keysong:" + j.toString();
+    }
+    boolean importPrefs(String s) {
+        if (s == null || !s.startsWith("keysong:")) return false;
+        try { org.json.JSONObject j = new org.json.JSONObject(s.substring(8)); SharedPreferences.Editor ed = sp.edit(); java.util.Iterator<String> it = j.keys();
+            while (it.hasNext()) { String k = it.next(); Object v = j.get(k); if (v instanceof Boolean) ed.putBoolean(k, (Boolean) v); else if (v instanceof Integer) ed.putInt(k, (Integer) v); else if (v instanceof String) ed.putString(k, (String) v); }
+            ed.apply(); return true; } catch (Exception e) { return false; }
+    }
+    void slider(String s, String key, int def, int min, int max, String unit, int shown) {
+        final int off = shown;
+        TextView t = text(s + ": " + (sp.getInt(key, def) + off) + unit, 14, Color.WHITE); box.addView(t);
         SeekBar sb = new SeekBar(this); sb.setMax(max - min); sb.setProgress(sp.getInt(key, def) - min);
         sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            public void onProgressChanged(SeekBar b, int v, boolean u) { sp.edit().putInt(key, v + min).apply(); t.setText(s + ": " + (v + min) + unit); }
+            public void onProgressChanged(SeekBar b, int v, boolean u) { sp.edit().putInt(key, v + min).apply(); t.setText(s + ": " + (v + min + off) + unit); }
             public void onStartTrackingTouch(SeekBar b) { } public void onStopTrackingTouch(SeekBar b) { }
         }); box.addView(sb);
     }

@@ -43,6 +43,22 @@ public final class KeyboardView extends View {
     final int[] recentM = new int[48]; final char[] recentK = new char[48]; int recentN = 0; long flashAt = 0;
     public boolean haptics = true, popups = true, glideOn = true; public int heightPct = 100; public boolean dark = true;
     public Glide glide, glideHi;
+    public int labelPct = 100, radius = 6, gapPct = 100; int layoutIdx = 0; boolean numRow = false;
+    // bg, key, special key, ink, dim ink, accent, shadow, pressed, bubble
+    static final int[][] PALETTES = {
+        {0xff16171b, 0xff2d2f36, 0xff22242a, 0xffeceef3, 0x80eceef3, 0xffffb35c, 0xff0c0d10, 0xff4a4e5a, 0xff3e424e},
+        {0xffe6e8ec, 0xffffffff, 0xffcfd3da, 0xff1c1f27, 0x801c1f27, 0xfff08a24, 0xffb9bec7, 0xffb9bfca, 0xffffffff},
+        {0xff1d140b, 0xff3a2a18, 0xff2c2013, 0xffffe6c2, 0x80ffe6c2, 0xffffa938, 0xff0f0a05, 0xff5a4227, 0xff4a3622},
+        {0xff0a1622, 0xff15304a, 0xff10263a, 0xffdff1ff, 0x80dff1ff, 0xff4fd1ff, 0xff050b12, 0xff21486a, 0xff1d3d5a},
+        {0xff0e1a12, 0xff1e3626, 0xff172b1e, 0xffe3f5e7, 0x80e3f5e7, 0xff7ee08a, 0xff07100a, 0xff2f5039, 0xff284532},
+        {0xff1f0f17, 0xff3d1f2e, 0xff301825, 0xffffe3ef, 0x80ffe3ef, 0xffff7eb3, 0xff10070b, 0xff5a2f45, 0xff4d283b},
+        {0xff050507, 0xff121218, 0xff0c0c11, 0xfff0f0ff, 0x80f0f0ff, 0xffff2fd6, 0xff000000, 0xff2a1a33, 0xff1f1f2a},
+        {0xfff3ede1, 0xfffffbf2, 0xffe4dccb, 0xff2b2620, 0x802b2620, 0xffc4572e, 0xffcfc5b2, 0xffd9cfbc, 0xfffffbf2},
+        {0xff000000, 0xff1a1a1a, 0xff000000, 0xffffffff, 0xb0ffffff, 0xffffff00, 0xff6a6a6a, 0xff444444, 0xff333333}};
+    static final String[][] LAYOUT_ROWS = {{"qwertyuiop", "asdfghjkl", "zxcvbnm"}, {"azertyuiop", "qsdfghjklm", "wxcvbn"}, {"qwertzuiop", "asdfghjkl", "yxcvbnm"}, {"qwfpgjluy", "arstdhneio", "zxcvbkm"}, {"pyfgcrl", "aoeuidhtns", "qjkxbmwvz"}};
+    int[] pal = PALETTES[0];
+    public void setTheme(int t) { pal = PALETTES[Math.max(0, Math.min(PALETTES.length - 1, t))]; dark = t != 1 && t != 7; invalidate(); }
+    public void setLayout(int l, boolean nums) { if (l != layoutIdx || nums != numRow) { layoutIdx = Math.max(0, Math.min(LAYOUT_ROWS.length - 1, l)); numRow = nums; build(); layoutW = -1; requestLayout(); invalidate(); } }
 
     public KeyboardView(Context c, Listener l) {
         super(c); ls = l; dp = c.getResources().getDisplayMetrics().density;
@@ -89,8 +105,10 @@ public final class KeyboardView extends View {
     void build() {
         rows = new ArrayList<>();
         if (page == 0) {
-            rows.add(keys("qwertyuiop")); rows.add(keys("asdfghjkl"));
-            List<Key> r3 = new ArrayList<>(); r3.add(new Key("", SHIFT, 1.5f)); r3.addAll(keys("zxcvbnm")); r3.add(new Key("", DEL, 1.5f)); rows.add(r3);
+            String[] L = LAYOUT_ROWS[layoutIdx];
+            if (numRow) rows.add(keys("1234567890"));
+            rows.add(keys(L[0])); rows.add(keys(L[1]));
+            List<Key> r3 = new ArrayList<>(); r3.add(new Key("", SHIFT, 1.5f)); r3.addAll(keys(L[2])); r3.add(new Key("", DEL, 1.5f)); rows.add(r3);
         } else if (page == 1) {
             rows.add(keys("1234567890")); rows.add(keys("@#\u20b9_&-+()/"));
             List<Key> r3 = new ArrayList<>(); r3.add(new Key("=\\<", MORE, 1.5f)); r3.addAll(keys("*\"':;!?")); r3.add(new Key("", DEL, 1.5f)); rows.add(r3);
@@ -114,13 +132,13 @@ public final class KeyboardView extends View {
     @Override protected void onMeasure(int wm, int hm) {
         int w = MeasureSpec.getSize(wm);
         keyH = 54 * dp * heightPct / 100f; barH = 44 * dp;
-        int hh = (int) (barH + keyH * 4 + 6 * dp + insetB);
+        int hh = (int) (barH + keyH * rows.size() + 6 * dp + insetB);
         setMeasuredDimension(w, hh);
     }
     boolean showingSugg() { return !sugg.isEmpty() && !toolsOpen; }
 
     void layout() {
-        float W = getWidth() - insetL - insetR, x0 = insetL, gx = 3 * dp, gy = 4.5f * dp, top = barH;
+        float W = getWidth() - insetL - insetR, x0 = insetL, gx = 3 * dp * gapPct / 100f, gy = 4.5f * dp * gapPct / 100f, top = barH;
         float bh = 32 * dp, by = (barH - bh) / 2, iw = 40 * dp;
         bar.get(0).r.set(x0 + 6 * dp, by, x0 + 6 * dp + iw, by + bh);
         float sendW = Math.min(118 * dp, W * .3f);
@@ -153,7 +171,7 @@ public final class KeyboardView extends View {
     @Override protected void onDraw(Canvas c) {
         layout();
         long now = System.currentTimeMillis();
-        int bg = dark ? 0xff16171b : 0xffe6e8ec, key = dark ? 0xff2d2f36 : 0xffffffff, key2 = dark ? 0xff22242a : 0xffcfd3da, fg = dark ? 0xffeceef3 : 0xff1c1f27, dim = dark ? 0x80eceef3 : 0x801c1f27, accent = 0xffffb35c, shadow = dark ? 0xff0c0d10 : 0xffb9bec7;
+        int bg = pal[0], key = pal[1], key2 = pal[2], fg = pal[3], dim = pal[4], accent = pal[5], shadow = pal[6]; float rr = radius * dp;
         c.drawColor(bg);
         if (showingSugg()) drawSuggestions(c, fg, dim, accent, key2);
         else drawTools(c, now, fg, dim, accent, key2, bg);
@@ -164,14 +182,14 @@ public final class KeyboardView extends View {
             if (pressed && k.code > 0 && popups && !gliding) popKey = k;
             int col = special ? key2 : key;
             if (k.code == ENTER) col = accent;
-            if (k.code == SHIFT && shift > 0) col = shift == 2 ? accent : (dark ? 0xff474b58 : 0xffb5bccb);
-            if (k.code == LANG && hindi) col = dark ? 0xff3b3420 : 0xffffe2b8;
-            if (pressed) col = k.code == ENTER ? 0xffe89a45 : (dark ? 0xff4a4e5a : 0xffb9bfca);
+            if (k.code == SHIFT && shift > 0) col = shift == 2 ? accent : pal[7];
+            if (k.code == LANG && hindi) col = blend(accent, key2, .72f);
+            if (pressed) col = k.code == ENTER ? blend(accent, 0xff000000, .15f) : pal[7];
             float age = (now - k.glowAt) / 260f;
             if (age < 1 && k.glow != 0) col = blend(k.glow, col, Math.max(0, age));
-            keyP.setColor(shadow); c.drawRoundRect(k.r.left, k.r.top + 1.2f * dp, k.r.right, k.r.bottom + 1.2f * dp, 6 * dp, 6 * dp, keyP);
-            keyP.setColor(col); c.drawRoundRect(k.r, 6 * dp, 6 * dp, keyP);
-            int ink = (k.code == ENTER || (k.code == SHIFT && shift == 2)) ? 0xff16171b : fg;
+            keyP.setColor(shadow); c.drawRoundRect(k.r.left, k.r.top + 1.2f * dp, k.r.right, k.r.bottom + 1.2f * dp, rr, rr, keyP);
+            keyP.setColor(col); c.drawRoundRect(k.r, rr, rr, keyP);
+            int ink = (k.code == ENTER || (k.code == SHIFT && shift == 2)) ? (dark ? 0xff16171b : 0xffffffff) : fg;
             float cx = k.r.centerX(), cy = k.r.centerY();
             switch (k.code) {
                 case SHIFT: arrowUp(c, cx, cy, ink, shift > 0); break;
@@ -183,7 +201,7 @@ public final class KeyboardView extends View {
                 default: {
                     String l = label(k);
                     txtP.setColor(ink);
-                    txtP.setTextSize((k.code > 0 && k.label.length() == 1 ? 22 : 14.5f) * dp * Math.min(1f, Math.max(.85f, heightPct / 100f)));
+                    txtP.setTextSize((k.code > 0 && k.label.length() == 1 ? 22 : 14.5f) * dp * Math.min(1f, Math.max(.85f, heightPct / 100f)) * labelPct / 100f);
                     c.drawText(l, cx, cy + txtP.getTextSize() * .36f, txtP);
                 }
             }
@@ -197,7 +215,7 @@ public final class KeyboardView extends View {
         if (popKey != null) {
             Key k = popKey; float pw = k.r.width() * 1.35f + 6 * dp, ph = keyH * 1.12f, cx = k.r.centerX();
             float left = Math.max(2 * dp, Math.min(getWidth() - 2 * dp - pw, cx - pw / 2)), bottom = k.r.top + keyH * .32f, topY = bottom - ph;
-            int pc = (now - k.glowAt) < 260 && k.glow != 0 ? blend(k.glow, dark ? 0xff3e424e : 0xffffffff, .35f) : (dark ? 0xff3e424e : 0xffffffff);
+            int pc = (now - k.glowAt) < 260 && k.glow != 0 ? blend(k.glow, pal[8], .35f) : pal[8];
             keyP.setColor(0x66000000); c.drawRoundRect(left, topY + 2 * dp, left + pw, bottom + 2 * dp, 10 * dp, 10 * dp, keyP);
             keyP.setColor(pc); c.drawRoundRect(left, topY, left + pw, bottom, 10 * dp, 10 * dp, keyP);
             txtP.setColor(fg); txtP.setTextSize(30 * dp); c.drawText(label(k), left + pw / 2, topY + ph * .58f, txtP);
@@ -241,9 +259,9 @@ public final class KeyboardView extends View {
         }
         for (Key k : bar) {
             boolean on = down.indexOfValue(k) >= 0;
-            if (k.code == SEND || k.code == STYLE || on) { keyP.setColor(on ? (dark ? 0xff3a3d47 : 0xffc3c8d1) : key2); c.drawRoundRect(k.r, 16 * dp, 16 * dp, keyP); }
+            if (k.code == SEND || k.code == STYLE || on) { keyP.setColor(on ? pal[7] : key2); c.drawRoundRect(k.r, 16 * dp, 16 * dp, keyP); }
         }
-        { float cx = pl.r.centerX(), cy = pl.r.centerY(), s = 7 * dp; noteP.setColor(accent); c.drawCircle(cx, cy, 14 * dp, noteP); noteP.setColor(0xff16171b);
+        { float cx = pl.r.centerX(), cy = pl.r.centerY(), s = 7 * dp; noteP.setColor(accent); c.drawCircle(cx, cy, 14 * dp, noteP); noteP.setColor(dark ? 0xff16171b : 0xffffffff);
           if (playing) c.drawRect(cx - s * .62f, cy - s * .62f, cx + s * .62f, cy + s * .62f, noteP);
           else { Path p = new Path(); p.moveTo(cx - s * .5f, cy - s * .75f); p.lineTo(cx + s * .85f, cy); p.lineTo(cx - s * .5f, cy + s * .75f); p.close(); c.drawPath(p, noteP); } }
         txtP.setColor(accent); txtP.setTextSize(12.5f * dp); c.drawText(se.label, se.r.centerX(), se.r.centerY() + 4.3f * dp, txtP);

@@ -60,12 +60,14 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
 
     void applyPrefs() {
         if (kv == null) return;
-        kv.haptics = sp.getBoolean(Prefs.HAPTICS, true); kv.heightPct = sp.getInt(Prefs.HEIGHT, 100); kv.dark = sp.getBoolean(Prefs.DARK, true);
+        kv.haptics = sp.getBoolean(Prefs.HAPTICS, true); kv.heightPct = sp.getInt(Prefs.HEIGHT, 100); kv.setTheme(sp.getInt(Prefs.THEME, sp.getBoolean(Prefs.DARK, true) ? 0 : 1)); kv.labelPct = sp.getInt(Prefs.LABEL, 100); kv.radius = sp.getInt(Prefs.RADIUS, 6); kv.gapPct = sp.getInt(Prefs.GAP, 100); kv.setLayout(sp.getInt(Prefs.LAYOUT, 0), sp.getBoolean(Prefs.NUMROW, false));
         kv.popups = sp.getBoolean(Prefs.POPUP, true); kv.glideOn = sp.getBoolean(Prefs.GLIDE, true);
         kv.setMuted(sp.getBoolean(Prefs.MUTED, false)); kv.setStyleName(Synth.STYLE_NAMES[style()]); kv.setHindi(hindi());
         synth.volume = sp.getInt(Prefs.VOLUME, 70) / 100f; kv.requestLayout(); kv.invalidate();
     }
-    int style() { return Math.max(0, Math.min(5, sp.getInt(Prefs.STYLE, 0))); }
+    int style() { return Math.max(0, Math.min(Synth.STYLE_NAMES.length - 1, sp.getInt(Prefs.STYLE, 0))); }
+    int mode() { return sp.getInt(Prefs.MODE, 0); }
+    final java.util.Random rnd = new java.util.Random(); int upDeg = 0;
     boolean hindi() { return sp.getBoolean(Prefs.HINDI, false); }
     boolean notes() { return !quiet && !sp.getBoolean(Prefs.MUTED, false); }
 
@@ -122,7 +124,13 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         if (hint == null && synth.error != null) hint = "No sound. Open settings";
         kv.setHint(sp.getBoolean(Prefs.MUTED, false) || quiet ? null : hint);
     }
-    void note(double midi, double len, double vel) { if (!notes()) return; synth.play(style(), midi, len, vel); if (++checks % 6 == 1) checkSound(); }
+    void note(double midi, double len, double vel) {
+        if (!notes()) return;
+        final double m = midi + 12 * (sp.getInt(Prefs.OCTAVE, 2) - 2), l = len * sp.getInt(Prefs.NOTELEN, 100) / 100.0; final int st = style();
+        synth.play(st, m, l, vel);
+        if (sp.getBoolean(Prefs.ECHO, false)) { h.postDelayed(() -> synth.play(st, m, l, vel * .38), 210); h.postDelayed(() -> synth.play(st, m, l, vel * .16), 420); }
+        if (++checks % 6 == 1) checkSound();
+    }
     final Runnable poll = new Runnable() { public void run() {
         boolean on = synth.songPlaying(); if (kv != null) kv.setPlaying(on);
         if (on) h.postDelayed(this, 150); else checkSound();
@@ -150,6 +158,8 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     /** Plays the note that this character makes after the text before it. */
     void playFor(String ctx, String s) {
         if (!notes() || kv == null) return;
+        if (s.equals(" ") && !sp.getBoolean(Prefs.SPACE_SND, true)) return;
+        if (mode() != 0 && altMode(s)) return;
         Composer cm = composer(); Composer.Ev e = cm.lastNote(ctx + s); double step = step();
         if (e != null) {
             note(e.m + 12, e.dur * step, e.v); kv.addNote(e.m, e.kind);
@@ -161,6 +171,35 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
             else if (s.equals(" ")) { note(ch[0], 2 * step, .42); kv.addNote(ch[0], 's'); }
             else if (!s.trim().isEmpty()) { note(ch[2] + 12, step, .35); kv.addNote(ch[2], 'x'); }
         }
+    }
+    /** The other ways a key can sound: a fixed note per letter, chords, drums, random notes, or a climbing scale. */
+    boolean altMode(String s) {
+        Composer cm = composer(); double step = step(); char c = s.isEmpty() ? ' ' : Character.toLowerCase(s.charAt(0));
+        boolean letter = c >= 'a' && c <= 'z', vowel = "aeiou".indexOf(c) >= 0;
+        int deg = letter ? ((c - 'a') * 3) % 15 : 0;
+        switch (mode()) {
+            case 1: if (letter) { int m = cm.midi(cm.n + deg - 4) + 12; note(m, 2 * step, .7); kv.addNote(m - 12, vowel ? 'v' : 'c'); } else { int m = cm.midi(cm.n) ; note(m, 2 * step, .45); kv.addNote(m, 's'); } return true;
+            case 2: { int d = letter ? deg % 7 : 0; for (int k = 0; k < 3; k++) note(cm.midi(cm.n + d + 2 * k) + (letter ? 12 : 0), 3 * step, letter ? .45 : .35); kv.addNote(cm.midi(cm.n + d), 'a'); return true; }
+            case 3: {
+                if (s.equals(" ")) { synth.drum('k', .9); synth.drum('h', .5); kv.addNote(48, 'b'); }
+                else if (s.equals("\n") || ".!?".indexOf(c) >= 0) { synth.drum('k', 1); synth.drum('s', .9); kv.addNote(60, 'e'); }
+                else if (vowel) { synth.drum('s', .8); kv.addNote(62, 'v'); }
+                else if (letter) { synth.drum(c % 3 == 0 ? 'k' : 'h', c % 3 == 0 ? .8 : .7); kv.addNote(c % 3 == 0 ? 50 : 72, 'c'); }
+                else { synth.drum('h', .5); kv.addNote(70, 'x'); }
+                return true; }
+            case 4: { int m = cm.midi(cm.n + rnd.nextInt(10) - 2) + 12; note(m, 2 * step, letter ? .7 : .4); kv.addNote(m - 12, letter ? (vowel ? 'v' : 'c') : 's'); return true; }
+            case 5: { if (s.equals(" ") || s.equals("\n")) { upDeg = 0; int m = cm.midi(cm.n); note(m, 3 * step, .5); kv.addNote(m, 's'); } else { int m = cm.midi(cm.n + (upDeg++ % 15)) + 12; note(m, 2 * step, .65); kv.addNote(m - 12, 'a'); } return true; }
+            default: return false;
+        }
+    }
+    /** Turns a typed shortcut into its full text when space is pressed, from the list in settings. */
+    boolean expandSnippet(InputConnection ic) {
+        String w = currentWord(); if (w.isEmpty()) return false;
+        for (String line : sp.getString(Prefs.SNIPPETS, Prefs.SNIPPETS_DEF).split("\n")) {
+            int eq = line.indexOf('='); if (eq <= 0) continue;
+            if (line.substring(0, eq).trim().equals(w)) { ic.deleteSurroundingText(w.length(), 0); ic.commitText(line.substring(eq + 1).trim(), 1); return true; }
+        }
+        return false;
     }
     /** The tune's context: the text itself in English, the letters you typed in Hindi. */
     String tuneContext() { return hindi() ? romanTail : before(400); }
@@ -184,7 +223,8 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
             ic.commitText(out, 1); tailAdd(s); playFor(ctx, s); refreshSuggestions(); return;
         }
         // English
-        if (s.equals(" ") && !noAutocorrect && sp.getBoolean(Prefs.AUTOCORR, false) && lexReady && glideAlts == null) {
+        boolean expanded = s.equals(" ") && expandSnippet(ic);
+        if (!expanded && s.equals(" ") && !noAutocorrect && sp.getBoolean(Prefs.AUTOCORR, false) && lexReady && glideAlts == null) {
             String w = currentWord(); String fix = w.isEmpty() ? null : lex.autocorrect(w);
             if (fix != null) { ic.deleteSurroundingText(w.length(), 0); ic.commitText(fix, 1); }
         }
@@ -271,10 +311,10 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
             roman.setLength(roman.length() - 1); if (romanTail.length() > 0) romanTail = romanTail.substring(0, romanTail.length() - 1);
             if (roman.length() == 0) { ic.setComposingText("", 1); ic.finishComposingText(); resetWord(); }
             else showRoman(ic);
-            if (notes()) { Composer.Ev e = composer().lastNote(romanTail); if (e != null) { note(e.m, step(), .3); kv.addNote(e.m - 12, 'x'); } }
+            if (notes() && sp.getBoolean(Prefs.DEL_SND, true)) { Composer.Ev e = composer().lastNote(romanTail); if (e != null) { note(e.m, step(), .3); kv.addNote(e.m - 12, 'x'); } }
             return;
         }
-        if (notes()) {
+        if (notes() && sp.getBoolean(Prefs.DEL_SND, true)) {
             // deleting plays the note being taken away, softly and an octave down
             Composer.Ev e = composer().lastNote(hindi() ? romanTail : before(400)); if (e != null) { note(e.m, step(), .38); kv.addNote(e.m - 12, 'x'); }
         }
@@ -294,7 +334,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         while (i > 0 && !Character.isWhitespace(b.charAt(i - 1))) i--;
         int n = b.length() - i; if (n == 0) return;
         ic.deleteSurroundingText(n, 0);
-        if (notes()) { Composer.Ev e = composer().lastNote(before(400)); if (e != null) note(e.m - 12, step(), .3); }
+        if (notes() && sp.getBoolean(Prefs.DEL_SND, true)) { Composer.Ev e = composer().lastNote(before(400)); if (e != null) note(e.m - 12, step(), .3); }
         glideAlts = null; autoSpace = false; autoShift(); refreshSuggestions();
     }
     @Override public void onEnter() {

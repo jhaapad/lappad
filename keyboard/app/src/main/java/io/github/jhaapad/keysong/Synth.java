@@ -19,8 +19,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * media volume, which phones do not silence in vibrate mode the way they silence system sounds.
  */
 public final class Synth {
-    public static final String[] STYLE_IDS = {"box", "piano", "marimba", "pop", "lofi", "chip"};
-    public static final String[] STYLE_NAMES = {"Music box", "Piano", "Marimba", "Synth pop", "Lo-fi", "Chiptune"};
+    public static final String[] STYLE_IDS = {"box", "piano", "marimba", "pop", "lofi", "chip", "bell", "organ", "pluck", "strings", "kalimba", "glass"};
+    public static final String[] STYLE_NAMES = {"Music box", "Piano", "Marimba", "Synth pop", "Lo-fi", "Chiptune", "Bell", "Organ", "Plucked string", "Strings", "Kalimba", "Glass"};
     static int SR = 48000;
     static int BURST = 192;
     static final double TAU = Math.PI * 2;
@@ -53,10 +53,10 @@ public final class Synth {
     static double hz(double m) { return 440 * Math.pow(2, (m - 69) / 12.0); }
 
     static final class Note extends Voice {
-        final int style; final double f, len, v, end; double lp = 0, ph1 = 0, ph2 = 0, mph = 0;
+        final int style; final double f, len, v, end; double lp = 0, ph1 = 0, ph2 = 0, ph3 = 0, mph = 0; double[] ks; int ksi; double ksl;
         Note(int style, double midi, double len, double v) {
             this.style = style; this.f = hz(midi); this.len = len; this.v = v;
-            switch (style) { case 0: end = 1.7; break; case 1: end = Math.max(.6, len * 3) + .1; break; case 2: end = .6; break; case 3: end = len + .6; break; case 4: end = Math.max(.8, len * 3) + .1; break; default: end = len + .2; }
+            switch (style) { case 0: end = 1.7; break; case 1: end = Math.max(.6, len * 3) + .1; break; case 2: end = .6; break; case 3: end = len + .6; break; case 4: end = Math.max(.8, len * 3) + .1; break; case 6: end = 2.6; break; case 7: end = len + .25; break; case 8: end = 1.4; break; case 9: end = len + .9; break; case 10: end = 1.1; break; case 11: end = 2.2; break; default: end = len + .2; }
         }
         boolean done() { return t > end; }
         double next() {
@@ -67,6 +67,14 @@ public final class Synth {
                 case 2: { double ff = f * (1 + .02 * Math.exp(-t / .01)); ph1 += ff * dt; ph2 += 3.99 * f * dt; s = env(t, .002, .38 * v, .45) * Math.sin(TAU * ph1) + env(t, .001, .12 * v, .06) * Math.sin(TAU * ph2); break; }
                 case 3: { ph1 += f * dt; ph2 += f * 1.006 * dt; double cut = 700 + 2500 * Math.exp(-t / .1); double a = 1 - Math.exp(-TAU * cut / SR); lp += ((saw(ph1) + saw(ph2)) * .5 - lp) * a; s = envSus(t, .005, .16 * v * 1.6, .2, .6, len, .15) * lp; break; }
                 case 4: { mph += f * dt; double idx = 1.4 * Math.exp(-t * 5) + .05; ph1 += f * dt; double raw = Math.sin(TAU * ph1 + idx * Math.sin(TAU * mph)); lp += (raw - lp) * .19 * 44100.0 / SR; s = env(t, .01, .3 * v, Math.max(.8, len * 3)) * lp; break; }
+                case 6: { mph += f * 3.5 * dt; ph1 += f * dt; double idx = 3 * Math.exp(-t * 2.5); s = env(t, .002, .26 * v, 2.4) * Math.sin(TAU * ph1 + idx * Math.sin(TAU * mph)); break; }
+                case 7: { ph1 += f * dt; ph2 += 2 * f * dt; ph3 += 3 * f * dt; double raw = Math.sin(TAU * ph1) + .5 * Math.sin(TAU * ph2) + .3 * Math.sin(TAU * ph3) + .15 * Math.sin(TAU * ph1 * 4); s = envSus(t, .02, .12 * v, .1, .9, len, .2) * raw; break; }
+                case 8: {
+                    if (ks == null) { int n = Math.max(2, (int) Math.round(SR / f)); ks = new double[n]; java.util.Random r = new java.util.Random(n); for (int i = 0; i < n; i++) ks[i] = r.nextDouble() * 2 - 1; }
+                    int n = ks.length, j = (ksi + 1) % n; double o = ks[ksi]; ks[ksi] = .4985 * (ks[ksi] + ks[j]); ksi = j; lp += (o - lp) * .6; s = .32 * v * lp * Math.min(1, t / .002); break; }
+                case 9: { ph1 += f * dt; ph2 += f * 1.004 * dt; ph3 += f * .996 * dt; double raw = (saw(ph1) + saw(ph2) + saw(ph3)) / 3; lp += (raw - lp) * .08 * 44100.0 / SR; s = envSus(t, .18, .2 * v, .3, .85, len, .6) * lp; break; }
+                case 10: { ph1 += f * dt; ph2 += f * 5.4 * dt; s = env(t, .002, .34 * v, .9) * Math.sin(TAU * ph1) + env(t, .001, .1 * v, .08) * Math.sin(TAU * ph2); break; }
+                case 11: { ph1 += f * dt; ph2 += f * 2.76 * dt; ph3 += f * 5.4 * dt; s = env(t, .004, .2 * v, 2) * Math.sin(TAU * ph1) + env(t, .004, .08 * v, .9) * Math.sin(TAU * ph2) + env(t, .002, .04 * v, .3) * Math.sin(TAU * ph3); break; }
                 default: { ph1 += f * dt; s = envSus(t, .001, .09 * v, .05, .8, len, .03) * sq(ph1); }
             }
             return s;
@@ -118,6 +126,8 @@ public final class Synth {
     /** True once the stream has really started on this phone. */
     public volatile boolean started;
 
+    /** Plays one drum hit now: k kick, s snare, h hat. */
+    public void drum(char kind, double vel) { add(new Drum(kind, vel)); }
     /** Plays one note now. */
     public void play(int style, double midi, double len, double vel) {
         float[] d = note(style, (int) Math.round(midi), len);
