@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1014">
+<meta name="description" content="A life history calendar for interviews: estimate a birth year from remembered events, lay out where someone lived, worked, married and moved year by year against events they recall, and check the dates hang together.">
+<title>Anchor · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1014'/%3E%3Crect x='6' y='12' width='52' height='8' rx='2' fill='%23ffb35c'/%3E%3Crect x='14' y='26' width='24' height='7' rx='2' fill='%236fb8ff'/%3E%3Crect x='30' y='38' width='22' height='7' rx='2' fill='%2368e1a0'/%3E%3Crect x='10' y='50' width='34' height='7' rx='2' fill='%23ff8aa8'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Anchor</h1>
+  <button class="pill" id="btnWho">Respondent</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box">
+    <div class="rowf"><select class="f" id="resp" style="flex:1"></select><button class="chip" id="btnNew">New respondent</button></div>
+    <div class="tabs"><button data-t="age" class="on">Birth year</button><button data-t="cal">Calendar</button><button data-t="events">Events list</button></div>
+    <div id="view"></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="chip" id="btnCsv">Save table</button><button class="chip" id="btnPng">Save picture</button><button class="chip" id="btnAll">Save all</button><button class="chip" id="btnOpen">Open</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Anchor</h2>
+  <p>People often don't know the year they were born or moved, but remember what was happening: the Emergency, the flood, the lockdown. Anchor turns those memories into years.</p>
+  <ul>
+    <li><b>Birth year:</b> pick events the person remembers and how old they were; Anchor gives a likely birth year and its range.</li>
+    <li><b>Calendar:</b> a year-by-year grid of residence, work, marriage, children, schooling, migration, health, land and debt, with the remembered events along the top to jog memory.</li>
+    <li><b>Checks:</b> spells that overlap, start before birth or after today, a child born when the mother was very young, marriage under 18.</li>
+    <li><b>Events:</b> about fifty national and state events from 1947 on, plus your own local ones, like a flood or a new road.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample</button></div>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/files/files.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="anchor.js?v=1"></script>
+</body>
+</html>
