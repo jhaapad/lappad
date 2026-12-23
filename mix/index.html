@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101014">
+<meta name="description" content="Measure Hindi-English code-mixing in transcripts and chats: every word tagged Hindi or English, in either script, with the Code-Mixing Index, switch points and multilingual index for each turn and each speaker.">
+<title>Mix · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101014'/%3E%3Crect x='6' y='16' width='16' height='10' rx='3' fill='%23ffb35c'/%3E%3Crect x='24' y='16' width='12' height='10' rx='3' fill='%236fb8ff'/%3E%3Crect x='38' y='16' width='20' height='10' rx='3' fill='%23ffb35c'/%3E%3Crect x='6' y='32' width='24' height='10' rx='3' fill='%236fb8ff'/%3E%3Crect x='32' y='32' width='14' height='10' rx='3' fill='%23ffb35c'/%3E%3Crect x='48' y='32' width='10' height='10' rx='3' fill='%236fb8ff'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Mix</h1>
+  
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box">
+    <textarea class="src" id="src" spellcheck="false" placeholder="Paste a transcript or chat, one turn per line. Speaker names before a colon are kept apart, like  R: main office jaata hoon daily."></textarea>
+    <div class="rowf"><button class="chip on" data-v="words">Words</button><button class="chip" data-v="turns">Turns</button><button class="chip" data-v="people">Speakers</button><button class="chip" data-v="ins">English inside Hindi</button></div>
+    <div class="out" id="out"></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="go" id="btnRun">Measure</button><button class="chip" id="btnOpen">Open file</button><button class="chip" id="btnCsv">Save tables</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Mix</h2>
+  <p>How much do people mix Hindi and English, where do they switch, and which English words do they bring into Hindi? Mix tags every word and measures it with the standard indices from code-switching research.</p>
+  <ul>
+    <li><b>Either script:</b> Devanagari, or Hindi typed in English letters, which most chats and many transcripts use.</li>
+    <li><b>Measures</b> per turn and speaker: the share of each language, the Code-Mixing Index (Das and Gambäck), switch points and the I-index, and the M-index.</li>
+    <li><b>Tap a word</b> to correct its tag; every number updates. Save word and turn tables for your analysis.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample</button></div>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/files/files.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="mix.js?v=1"></script>
+</body>
+</html>
