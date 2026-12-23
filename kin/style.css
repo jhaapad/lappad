@@ -1,0 +1,36 @@
+.stage { display: flex; flex-direction: column; padding: 0 12px 8px; gap: 8px; overflow: auto; }
+.box { max-width: 760px; width: 100%; margin: 0 auto; }
+.out { padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.25); font-size: 15px; line-height: 1.55; }
+.out h4 { margin: 14px 0 6px; font: 800 12px/1 system-ui; letter-spacing: .1em; text-transform: uppercase; color: var(--two); }
+.out h4:first-child { margin-top: 0; }
+textarea.src { width: 100%; min-height: 34vh; resize: vertical; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.3); font: 15px/1.6 system-ui, "Noto Sans Devanagari", sans-serif; }
+input.f, select.f { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.3); font: inherit; min-width: 0; }
+.rowf { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+.rowf label { color: var(--dim); font-size: 13px; }
+table.t { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.t td, table.t th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+table.t th { color: var(--dim); font-weight: 600; font-size: 12px; }
+.bad { color: #ff7a6a; } .ok { color: #68e1a0; } .warn { color: #ffb35c; }
+.big { font-size: 28px; font-weight: 800; }
+:root { --bg: #13100c; --panel: #1c1813; --hot: #ffb35c; --two: #ff8aa8; --gocol: #1c1000; }
+.out:empty { display: none; }
+.path { font-size: 15px; color: var(--dim); margin: 10px 2px; line-height: 1.5; }
+.term { text-align: center; margin: 8px 0 14px; min-height: 120px; }
+.term .dev { font: 800 clamp(40px, 12vw, 64px)/1.15 system-ui, "Noto Sans Devanagari", sans-serif; color: var(--hot); }
+.term .rom { font-size: 18px; margin-top: 4px; }
+.term .note { color: var(--dim); font-size: 13.5px; margin-top: 6px; }
+.term .back { margin-top: 12px; padding: 10px; border-radius: 12px; background: rgba(255,138,168,.08); border: 1px solid rgba(255,138,168,.2); }
+.term .back b { color: var(--two); font-size: 20px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.steps button { padding: 12px 4px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: inherit; font: 600 14px system-ui; cursor: pointer; }
+.steps button small { display: block; font-weight: 400; color: var(--dim); font-size: 11px; }
+.treewrap { overflow: auto; border: 1px solid var(--line); border-radius: 14px; background: rgba(0,0,0,.25); margin: 8px 0; max-height: 62vh; }
+#tree text { font: 12px system-ui, "Noto Sans Devanagari", sans-serif; fill: #eee; }
+#tree .t { fill: #ffb35c; font-weight: 700; font-size: 13px; }
+#tree .node { cursor: pointer; }
+dialog { background: #1c1813; color: #eee; border: 1px solid var(--line); border-radius: 16px; max-width: 420px; width: 92vw; }
+.dform label { display: block; margin: 8px 0; color: var(--dim); font-size: 13px; }
+.dform input.f, .dform select.f { width: 100%; margin-top: 4px; }
+.dform .rowf label { display: inline-flex; gap: 4px; align-items: center; margin: 0 6px 0 0; }
+.dform .rowf input.f { width: 90px; }
+.quiz button { margin: 4px; }

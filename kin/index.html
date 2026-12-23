@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13100c">
+<meta name="description" content="What do you call your father's elder brother's wife, and what does she call you? Kin gives the Hindi kinship term for any relation, both ways, and draws a family's genealogy with every person's term from the person you choose.">
+<title>Kin · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313100c'/%3E%3Cpath d='M18 10l8 14H10z' fill='%23ffb35c'/%3E%3Ccircle cx='46' cy='18' r='8' fill='%23ff8aa8'/%3E%3Cpath d='M26 18h12M32 18v14M32 32H20v8M32 32h12v8' stroke='%23fff' stroke-width='2.5' fill='none'/%3E%3Cpath d='M20 42l6 12H14z' fill='%23ffb35c'/%3E%3Ccircle cx='44' cy='48' r='6' fill='%23ff8aa8'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Kin</h1>
+  <button class="pill" id="btnTab">Family</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box" id="calc">
+    <div class="rowf"><label>You are</label><button class="chip on" data-ego="m">a man</button><button class="chip" data-ego="f">a woman</button></div>
+    <div class="path" id="path">You</div>
+    <div class="term" id="term"></div>
+    <div class="steps" id="steps"></div>
+    <div class="rowf"><button class="chip" id="btnUndo">Back one step</button><button class="chip" id="btnClear">Start again</button><button class="chip" id="btnSay">Hear it</button></div>
+  </div>
+  <div class="box" id="fam" hidden>
+    <div class="rowf"><button class="chip" id="btnAdd">Add a person</button><select class="f" id="ego"></select><button class="chip" id="btnSvg">Save picture</button><button class="chip" id="btnCsv">Save table</button><button class="chip" id="btnJson">Save file</button><button class="chip" id="btnLoad">Open file</button></div>
+    <div class="treewrap"><svg id="tree"></svg></div>
+    <div class="out" id="famOut"></div>
+  </div>
+  <dialog id="dlg"><form method="dialog" class="dform">
+    <h3 id="dlgTitle">Person</h3>
+    <label>Name <input class="f" id="pName" required></label>
+    <div class="rowf"><label><input type="radio" name="sex" value="m" checked> male</label><label><input type="radio" name="sex" value="f"> female</label><label>Born <input class="f" id="pBorn" type="number" placeholder="year" style="width:90px"></label><label><input type="checkbox" id="pDead"> died</label></div>
+    <label>Father <select class="f" id="pFather"></select></label>
+    <label>Mother <select class="f" id="pMother"></select></label>
+    <label>Spouse <select class="f" id="pSpouse"></select></label>
+    <div class="rowf"><button class="go" value="ok">Save</button><button class="chip" value="cancel" formnovalidate>Cancel</button><button class="chip" id="btnDel" value="del" formnovalidate>Remove</button></div>
+  </form></dialog>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="chip" id="btnQuiz">Quiz me</button><button class="chip" id="btnDemo2">Sample family</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Kin</h2>
+  <p>Hindi has a word for nearly every relation: tau and chacha for a father's elder and younger brothers, mausi and bua, jeth and devar, sala and saadhu. Kin works them out for you.</p>
+  <ul>
+    <li><b>Any relation:</b> tap father, mother, brother, sister and so on to build a path, and get the term in Devanagari and in English letters, with what that person calls you.</li>
+    <li><b>A family:</b> add people with their parents and spouses, choose whose point of view, and see a genealogy drawn the way anthropologists draw it, every person labelled with their term.</li>
+    <li><b>Save</b> the drawing, a table for your field notes, or the family as a file. It stays on your device.</li>
+  </ul>
+  <p style="color:var(--dim);font-size:13px">Terms are standard Hindi as spoken across north India. Regions and families differ, so the result says where a term varies.</p>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a family</button></div>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/files/files.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="kin.js?v=1"></script>
+</body>
+</html>
