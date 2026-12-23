@@ -141,6 +141,7 @@ Q13. Any other comments?`;
     if (view === 'check') body = P.length ? P.map(p => `<div class="prob ${p.k === 'w' ? 'w' : ''}">${p.t}</div>`).join('') : '<p class="ok">Every jump lands on a question that exists and comes later, and every question can be reached.</p>';
     else if (view === 'list') body = R.length ? `<table class="t"><tr><th>From</th><th>For</th><th>To</th><th>Line</th></tr>${R.map(r => `<tr><td class="qid">${esc(r.from)}</td><td>${esc(r.label)}</td><td class="${r.to !== 'END' && r.ti == null && !r.sec ? 'bad' : ''}">${esc(r.to === 'END' ? 'End' : disp(r.to))}</td><td>${r.line}</td></tr>`).join('')}</table>` : '<p>No routing found.</p>';
     else if (view === 'map') body = map(g);
+    else if (view === 'time') body = timeView(g);
     else body = walkView();
     $('#out').innerHTML = head + body;
   }
@@ -167,6 +168,26 @@ Q13. Any other comments?`;
     return s;
   }
 
+  // ---------- how long the interview takes ----------
+  const tstore = Kit.store('skip.time', { wpm: 110, ans: 6, open: 25, readOpts: true }), tset = tstore.set;
+  function secs(q) {
+    const words = (q.text + ' ' + (tset.readOpts ? q.opts.join(' ') : '')).split(/\s+/).filter(Boolean).length;
+    return words / tset.wpm * 60 + (q.opts.length ? tset.ans : tset.open);
+  }
+  function timeView(g) {
+    const n = Q.length, t = Q.map(secs), fwd = Q.map((_, i) => g.next[i].filter(j => j > i));
+    const END = n; const memo = new Map();
+    // longest and shortest way to the end, following only forward jumps
+    const best = (i, pick) => { if (i >= n) return 0; const k = i + pick; if (memo.has(k)) return memo.get(k); const nx = fwd[i].length ? fwd[i] : [END]; const vals = nx.map(j => best(j, pick)); const v = t[i] + (pick === 'L' ? Math.max(...vals) : Math.min(...vals)); memo.set(k, v); return v; };
+    let typical = 0, i = 0, steps = 0; while (i < n && steps++ < n * 2) { typical += t[i]; const u = R.find(r => r.fi === i && !r.cond); i = u ? (u.to === 'END' ? n : u.ti != null && u.ti > i ? u.ti : i + 1) : i + 1; }
+    const all = t.reduce((a, b) => a + b, 0), mins = x => (x / 60).toFixed(1);
+    const slow = Q.map((q, k) => [q, t[k]]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    return `<div class="rowf"><label>Reading speed</label><input class="f" id="wpm" type="number" value="${tset.wpm}" style="width:80px"><label>words a minute · answer</label><input class="f" id="ans" type="number" value="${tset.ans}" style="width:60px"><label>s · open answer</label><input class="f" id="opn" type="number" value="${tset.open}" style="width:60px"><label>s</label><label><input type="checkbox" id="ropt" ${tset.readOpts ? 'checked' : ''}> options read aloud</label></div>
+      <table class="t"><tr><td>Every question asked</td><td class="big" style="font-size:20px">${mins(all)} min</td></tr><tr><td>Longest path through the routing</td><td><b>${mins(best(0, 'L'))} min</b></td></tr><tr><td>Path when no answer triggers a skip</td><td><b>${mins(typical)} min</b></td></tr><tr><td>Shortest path</td><td><b>${mins(best(0, 'S'))} min</b></td></tr></table>
+      <p style="color:var(--dim);font-size:13px">About 110 words a minute suits Hindi read aloud carefully; 150 for English. Add time for consent, rapport and roster tables, which a script does not show.</p>
+      <h4 style="margin:12px 0 4px">Slowest questions</h4>${slow.map(([q, x]) => `<div><span class="qid">${esc(q.raw)}</span> ${Math.round(x)} s · ${esc(q.text.slice(0, 70))}${q.text.length > 70 ? '…' : ''}</div>`).join('')}`;
+  }
+  $('#out').addEventListener('change', e => { const m = { wpm: 'wpm', ans: 'ans', opn: 'open' }[e.target.id]; if (m) { tset[m] = +e.target.value || tset[m]; } if (e.target.id === 'ropt') tset.readOpts = e.target.checked; tstore.save(); render(); });
   function walkView() {
     if (!walk) walk = { at: 0, trail: [] };
     const q = Q[walk.at];

@@ -9,3 +9,5 @@ Paste a questionnaire and check the routing written into it before it goes to th
 - questions that start "If…" but that nobody is routed around
 
 The Map view draws every jump as an arc; Walk through lets you answer your way through the questionnaire to try a path. Save report writes the problems and every route to a text file. Open a .docx or paste text. Runs on the device.
+
+How long: estimates the interview's length from the words read aloud (a reading speed you set, about 110 words a minute for careful Hindi) and time to answer each question, for every question, the longest and shortest paths through the routing, and the path when no answer triggers a skip, with the slowest questions listed.
