@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1013">
+<meta name="description" content="Stand at a bus stop and tap each bus as it comes. Headway works out the gaps between buses on every route, how often they bunch, how crowded they are, and how much longer people wait than the timetable promises.">
+<title>Headway · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1013'/%3E%3Crect x='8' y='16' width='20' height='16' rx='4' fill='%23ff6a5c'/%3E%3Crect x='30' y='16' width='20' height='16' rx='4' fill='%23ff6a5c'/%3E%3Crect x='8' y='40' width='48' height='4' rx='2' fill='%23fff' opacity='.4'/%3E%3Cpath d='M18 40v-6M40 40v-6M54 40v-6' stroke='%23ffb35c' stroke-width='3'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Headway</h1>
+  
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box">
+    <div class="tabs"><button data-t="log" class="on">Watch</button><button data-t="stats">Results</button><button data-t="set">Stop and routes</button></div>
+    <div id="view"></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="chip" id="btnUndo">Undo</button><button class="chip" id="btnCsv">Save log</button><button class="chip" id="btnSum">Save results</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Headway</h2>
+  <p>For a stop survey: how long do people really wait, and do buses come in bunches? You need a phone, a stop and an hour.</p>
+  <ul>
+    <li><b>Tap the route</b> as each bus arrives, then how full it is, and whether it stopped. Optionally count people getting on and off.</li>
+    <li><b>Results</b> for each route: the gaps between buses, how even they are, bunched pairs and long gaps, and the excess wait over the timetable when you give the scheduled gap.</li>
+    <li><b>Save</b> the log and the results as tables. The screen stays on while you watch.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample hour</button></div>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="headway.js?v=1"></script>
+</body>
+</html>
