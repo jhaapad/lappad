@@ -1,0 +1,41 @@
+.stage { display: flex; flex-direction: column; padding: 0 12px 8px; gap: 8px; overflow: auto; }
+.box { max-width: 760px; width: 100%; margin: 0 auto; }
+.out { padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.25); font-size: 15px; line-height: 1.55; }
+.out h4 { margin: 14px 0 6px; font: 800 12px/1 system-ui; letter-spacing: .1em; text-transform: uppercase; color: var(--two); }
+.out h4:first-child { margin-top: 0; }
+textarea.src { width: 100%; min-height: 34vh; resize: vertical; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.3); font: 15px/1.6 system-ui, "Noto Sans Devanagari", sans-serif; }
+input.f, select.f { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.3); font: inherit; min-width: 0; }
+.rowf { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+.rowf label { color: var(--dim); font-size: 13px; }
+table.t { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.t td, table.t th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+table.t th { color: var(--dim); font-weight: 600; font-size: 12px; }
+.bad { color: #ff7a6a; } .ok { color: #68e1a0; } .warn { color: #ffb35c; }
+.big { font-size: 28px; font-weight: 800; }
+:root { --bg: #10130d; --panel: #181c14; --hot: #68e1a0; --two: #ffb35c; --gocol: #06140c; }
+.box { max-width: 1100px; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; }
+.tabs button { flex: none; padding: 10px 14px; border-radius: 99px; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: inherit; font: 600 14px system-ui; }
+.tabs button.on { background: var(--hot); color: #06140c; }
+.pane { padding: 4px 0; }
+.items { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.items span { padding: 6px 10px; border-radius: 99px; background: rgba(255,255,255,.07); font-size: 14px; }
+.items span b { cursor: pointer; margin-left: 6px; color: var(--dim); }
+.pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; margin: 16px 0; }
+.pair button { padding: 34px 12px; border-radius: 20px; border: 2px solid var(--line); background: rgba(255,255,255,.05); color: inherit; font: 800 clamp(20px, 4vw, 30px)/1.2 system-ui, "Noto Sans Devanagari", sans-serif; }
+.pair button:active { background: rgba(104,225,160,.2); }
+.pair .vs { align-self: center; color: var(--dim); }
+.grid2 { overflow: auto; }
+table.m { border-collapse: collapse; font-size: 14px; }
+table.m td, table.m th { border: 1px solid var(--line); padding: 4px; text-align: center; min-width: 54px; }
+table.m th { font-weight: 600; } table.m td.c { cursor: pointer; user-select: none; height: 48px; }
+.stones { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; max-width: 70px; margin: auto; }
+.stones i { width: 9px; height: 9px; border-radius: 50%; background: var(--two); display: block; }
+.hint { color: var(--dim); font-size: 13px; }
+svg.venn { width: 100%; height: 62vh; background: rgba(0,0,0,.25); border-radius: 14px; touch-action: none; }
+svg.venn text { font: 26px system-ui, "Noto Sans Devanagari", sans-serif; fill: #fff; pointer-events: none; }
+.piles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.pile { min-height: 140px; border-radius: 14px; border: 1px dashed var(--line); padding: 8px; }
+.pile h4 { margin: 0 0 6px; font-size: 13px; color: var(--hot); }
+.card2 { padding: 8px 10px; margin: 4px 0; border-radius: 10px; background: rgba(255,255,255,.09); cursor: grab; touch-action: none; font-size: 14px; }
+.card2.sel { outline: 2px solid var(--two); }

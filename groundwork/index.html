@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10130d">
+<meta name="description" content="Run participatory exercises with a group on one tablet: pairwise ranking, matrix scoring, a seasonal calendar, a Venn diagram of institutions, a trend timeline and wealth ranking, with every result saved as a picture and a table.">
+<title>Groundwork · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310130d'/%3E%3Ccircle cx='24' cy='28' r='14' fill='%2368e1a0' opacity='.8'/%3E%3Ccircle cx='42' cy='24' r='9' fill='%23ffb35c' opacity='.9'/%3E%3Ccircle cx='40' cy='44' r='7' fill='%236fb8ff' opacity='.9'/%3E%3Ccircle cx='30' cy='32' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Groundwork</h1>
+  <button class="pill" id="btnMeta">Session</button>
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box">
+    <div class="tabs" id="tabs"></div>
+    <div id="view"></div>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="chip" id="btnPng">Save picture</button><button class="chip" id="btnCsv">Save table</button><button class="chip" id="btnAll">Save session</button><button class="chip" id="btnOpen">Open session</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Groundwork</h2>
+  <p>Participatory exercises are usually done with chalk, seeds and chart paper, and the results live in a photo. Groundwork runs them on a tablet the group can touch, and keeps every result as data.</p>
+  <ul>
+    <li><b>Pairwise ranking</b> one pair at a time, <b>matrix scoring</b> with stones, a <b>seasonal calendar</b>, a <b>Venn diagram</b> of institutions you drag closer or further, a <b>timeline with trend lines</b>, and <b>wealth ranking</b> by sorting cards into piles.</li>
+    <li><b>Hindi or English</b> labels for the group, as you type them.</li>
+    <li><b>Save</b> each exercise as a picture and a table, or the whole session as one file. Nothing leaves the device.</li>
+  </ul>
+  <div class="btns"><button class="go" id="btnStart">Start</button><button class="ghost" id="btnDemo">Try a sample session</button></div>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/files/files.js"></script>
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="groundwork.js?v=1"></script>
+</body>
+</html>
