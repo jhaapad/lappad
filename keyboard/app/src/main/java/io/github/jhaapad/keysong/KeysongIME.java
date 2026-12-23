@@ -44,6 +44,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
 
     @Override public void onCreate() {
         super.onCreate(); Synth.init(this); sp = getSharedPreferences(Prefs.FILE, MODE_PRIVATE); am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+        clips = new Clips(this); cbm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE); if (cbm != null) cbm.addPrimaryClipChangedListener(clipL);
         loadWords();
     }
     void loadWords() {
@@ -54,7 +55,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
             finally { lexLoading = false; }
         }, "keysong-words").start();
     }
-    @Override public void onDestroy() { synth.release(); worker.shutdownNow(); super.onDestroy(); }
+    @Override public void onDestroy() { if (cbm != null) cbm.removePrimaryClipChangedListener(clipL); synth.release(); worker.shutdownNow(); super.onDestroy(); }
 
     @Override public View onCreateInputView() { kv = new KeyboardView(this, this); kv.glide = glide; kv.glideHi = glideHi; applyPrefs(); return kv; }
 
@@ -88,6 +89,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         setEnter(ei);
         resetWord(); autoSpace = false;
         if (notes()) { synth.open(); synth.warm(style(), composer(), step()); }
+        clipQuery = null; clipFilter = ""; kv.setClipOpen(false); captureClip(); clips.forgetOlderThan(sp.getInt(Prefs.CLIP_DAYS, 30));
         checkSound();
         autoShift(); refreshSuggestions();
         loadWords();
@@ -201,12 +203,40 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         }
         return false;
     }
+    // ---------- clipboard history ----------
+    Clips clips; android.content.ClipboardManager cbm; String clipQuery = null, clipFilter = ""; List<Clips.Item> clipMatches = Collections.emptyList();
+    final android.content.ClipboardManager.OnPrimaryClipChangedListener clipL = this::captureClip;
+    /** Keeps what was just copied, unless it came from a password field, is marked sensitive, or looks like a one-time code. */
+    void captureClip() {
+        if (cbm == null || !sp.getBoolean(Prefs.CLIPS, true) || quiet) return;
+        try {
+            android.content.ClipData d = cbm.getPrimaryClip(); if (d == null || d.getItemCount() == 0) return;
+            android.content.ClipDescription ds = d.getDescription();
+            if (ds != null && ds.getExtras() != null && ds.getExtras().getBoolean("android.content.extra.IS_SENSITIVE", false)) return;
+            CharSequence t = d.getItemAt(0).coerceToText(this); if (t == null) return;
+            String s = t.toString(); if (sp.getBoolean(Prefs.CLIP_CODES, true) && Clips.looksLikeCode(s)) return;
+            clips.add(s); if (kv != null && kv.clipOpen) kv.invalidate();
+        } catch (Throwable ignored) { }
+    }
+    @Override public List<Clips.Item> clipList(String cat) { return clips.find(cat, clipFilter); }
+    @Override public void onClipPaste(Clips.Item it) { InputConnection ic = getCurrentInputConnection(); if (ic == null) return; commitRoman(true); ic.commitText(it.text, 1); clips.used(it); onClipToggle(false); }
+    @Override public void onClipPin(Clips.Item it) { clips.pin(it); }
+    @Override public void onClipDelete(Clips.Item it) { clips.remove(it); }
+    @Override public void onClipClear() { clips.clearUnpinned(); kv.setHint(null); kv.invalidate(); }
+    @Override public void onClipToggle(boolean open) { clipQuery = null; if (!open) clipFilter = ""; kv.setHint(open && !clipFilter.isEmpty() ? "Showing clips with \u201c" + clipFilter + "\u201d" : null); kv.setClipOpen(open); if (!open) refreshSuggestions(); }
+    @Override public void onClipSearch() { clipQuery = ""; kv.setClipOpen(false); clipSearchUpdate(); }
+    void clipSearchUpdate() {
+        clipMatches = clips.find("All", clipQuery); List<String> show = new ArrayList<>();
+        for (int i = 0; i < Math.min(3, clipMatches.size()); i++) { String t = clipMatches.get(i).text.replace('\n', ' ').trim(); show.add(t.length() > 28 ? t.substring(0, 27) + "\u2026" : t); }
+        kv.setSuggestions(show, 0); kv.setHint(clipMatches.isEmpty() ? "No clip has \u201c" + clipQuery + "\u201d" : "Search clips: " + clipQuery + "  \u00b7  enter shows all");
+    }
     /** The tune's context: the text itself in English, the letters you typed in Hindi. */
     String tuneContext() { return hindi() ? romanTail : before(400); }
     void tailAdd(String s) { romanTail = (romanTail + s); if (romanTail.length() > 400) romanTail = romanTail.substring(romanTail.length() - 400); }
 
     // ---------- typing ----------
     @Override public void onText(String s) {
+        if (clipQuery != null) { clipQuery += s.toLowerCase(java.util.Locale.ROOT); clipSearchUpdate(); return; }
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
         String ctx = tuneContext(); // read before the text goes in
@@ -282,6 +312,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     }
 
     @Override public void onSuggestion(int i) {
+        if (clipQuery != null) { if (i < clipMatches.size()) { Clips.Item it = clipMatches.get(i); clipQuery = null; clipFilter = ""; onClipPaste(it); } return; }
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null || i >= barWords.size()) return;
         String pick = barWords.get(i); String ctx = tuneContext();
@@ -305,6 +336,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     }
 
     @Override public void onDelete() {
+        if (clipQuery != null) { if (clipQuery.isEmpty()) { clipQuery = null; onClipToggle(true); } else { clipQuery = clipQuery.substring(0, clipQuery.length() - 1); clipSearchUpdate(); } return; }
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
         if (roman.length() > 0) {
@@ -326,6 +358,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     }
     /** Held delete: a whole word at a time. */
     @Override public void onDeleteWord() {
+        if (clipQuery != null) { clipQuery = ""; clipSearchUpdate(); return; }
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
         if (roman.length() > 0) { ic.setComposingText("", 1); ic.finishComposingText(); resetWord(); return; }
@@ -338,6 +371,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         glideAlts = null; autoSpace = false; autoShift(); refreshSuggestions();
     }
     @Override public void onEnter() {
+        if (clipQuery != null) { clipFilter = clipQuery; clipQuery = null; onClipToggle(true); return; }
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); EditorInfo ei = getCurrentInputEditorInfo(); if (ic == null || ei == null) return;
         commitRoman(true);
@@ -375,6 +409,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         if (e != null) { note(e.m + 12, step() * .8, e.v * .6); kv.addNote(e.m, e.kind); }
     }
     @Override public void onGlideEnd(float[] xs, float[] ys, int n, boolean caps) {
+        if (clipQuery != null) return;
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
         boolean hi = hindi();

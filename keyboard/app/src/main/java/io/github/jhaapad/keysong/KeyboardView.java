@@ -25,9 +25,10 @@ public final class KeyboardView extends View {
         void onText(String s); void onDelete(); void onDeleteWord(); void onEnter(); void onSwitch(); void onSettings();
         void onPlayMessage(); void onSendSong(); void onCycleStyle(); void onToggleMute(); void onLanguage();
         void onSuggestion(int i); void onGlideStart(); void onGlideKey(char c); void onGlideEnd(float[] xs, float[] ys, int n, boolean caps);
+        List<Clips.Item> clipList(String cat); void onClipPaste(Clips.Item it); void onClipPin(Clips.Item it); void onClipDelete(Clips.Item it); void onClipClear(); void onClipSearch(); void onClipToggle(boolean open);
     }
     static final int SHIFT = -1, DEL = -2, ENTER = -3, SYM = -4, ABC = -5, GLOBE = -6, SPACE = -7, MORE = -8, LANG = -9;
-    static final int PLAY = -20, SEND = -21, STYLE = -22, MUTE = -23, GEAR = -24, TOOLS = -25, SUG0 = -30;
+    static final int PLAY = -20, SEND = -21, STYLE = -22, MUTE = -23, GEAR = -24, TOOLS = -25, CLIP = -26, SUG0 = -30;
 
     static final class Key { final String label; final int code; final float w; final RectF r = new RectF(); int glow; long glowAt; Key(String l, int c, float w) { label = l; code = c; this.w = w; } }
 
@@ -124,7 +125,7 @@ public final class KeyboardView extends View {
         r4.add(new Key("", SPACE, showGlobe ? 3f : 4f)); r4.add(new Key(hindi ? "\u0964" : ".", hindi ? 0x964 : '.', 1f)); r4.add(new Key("", ENTER, 1.5f));
         rows.add(r4);
         bar.clear();
-        bar.add(new Key("", PLAY, 1f)); bar.add(new Key("Send as song", SEND, 2.6f)); bar.add(new Key("", STYLE, 2.6f)); bar.add(new Key("", MUTE, 1f)); bar.add(new Key("", GEAR, 1f));
+        bar.add(new Key("", PLAY, 1f)); bar.add(new Key("Send as song", SEND, 2.6f)); bar.add(new Key("", STYLE, 2.6f)); bar.add(new Key("", MUTE, 1f)); bar.add(new Key("", GEAR, 1f)); bar.add(new Key("", CLIP, 1f));
         sugBar.clear(); sugBar.add(new Key("", TOOLS, 1f)); for (int i = 0; i < 3; i++) sugBar.add(new Key("", SUG0 - i, 1f));
     }
     List<Key> keys(String s) { List<Key> l = new ArrayList<>(); for (int cp : s.codePoints().toArray()) { String c = new String(Character.toChars(cp)); l.add(new Key(c, cp, 1f)); } return l; }
@@ -146,8 +147,9 @@ public final class KeyboardView extends View {
         float right = x0 + W - 6 * dp;
         bar.get(4).r.set(right - iw, by, right, by + bh);
         bar.get(3).r.set(right - 2 * iw - 2 * dp, by, right - iw - 2 * dp, by + bh);
-        float styleW = Math.min(104 * dp, W * .26f);
-        bar.get(2).r.set(bar.get(3).r.left - 4 * dp - styleW, by, bar.get(3).r.left - 4 * dp, by + bh);
+        bar.get(5).r.set(bar.get(3).r.left - iw - 2 * dp, by, bar.get(3).r.left - 2 * dp, by + bh);
+        float styleW = Math.min(96 * dp, W * .22f);
+        bar.get(2).r.set(bar.get(5).r.left - 4 * dp - styleW, by, bar.get(5).r.left - 4 * dp, by + bh);
         // suggestion bar: a small music button, then three words, the likeliest in the middle
         sugBar.get(0).r.set(x0 + 4 * dp, 0, x0 + 4 * dp + 38 * dp, barH);
         float sl = sugBar.get(0).r.right, sw = (x0 + W - 4 * dp - sl) / 3;
@@ -175,6 +177,7 @@ public final class KeyboardView extends View {
         c.drawColor(bg);
         if (showingSugg()) drawSuggestions(c, fg, dim, accent, key2);
         else drawTools(c, now, fg, dim, accent, key2, bg);
+        if (clipOpen) { drawClips(c, fg, dim, accent, key, key2, bg); return; }
         // keys
         Key popKey = null;
         for (List<Key> row : rows) for (Key k : row) {
@@ -268,6 +271,69 @@ public final class KeyboardView extends View {
         txtP.setColor(fg); drawFit(c, styleName, st.r.centerX(), st.r.centerY() + 4.3f * dp, st.r.width() - 12 * dp);
         speaker(c, mu.r.centerX(), mu.r.centerY(), muted ? dim : fg, muted);
         gear(c, ge.r.centerX(), ge.r.centerY(), fg, bg);
+        Key cl = bar.get(5); clipIcon(c, cl.r.centerX(), cl.r.centerY(), clipOpen ? accent : fg);
+    }
+
+    // ---------- clipboard panel ----------
+    public boolean clipOpen = false; int clipCat = 0; float clipScroll = 0; List<Clips.Item> clipShown = Collections.emptyList();
+    final RectF[] chipR = new RectF[Clips.CATS.length]; final RectF btnSearch = new RectF(), btnClear = new RectF(), btnBack = new RectF();
+    public void setClipOpen(boolean o) { clipOpen = o; clipScroll = 0; if (o) { toolsOpen = true; sugg = Collections.emptyList(); } invalidate(); }
+    float panelTop() { return barH; } float panelBottom() { return barH + keyH * rows.size(); }
+    void clipIcon(Canvas c, float x, float y, int col) {
+        ink(col); float w = 6.5f * dp, hh = 8.5f * dp; c.drawRoundRect(x - w, y - hh + 2 * dp, x + w, y + hh, 2 * dp, 2 * dp, icoP);
+        c.drawRect(x - 3 * dp, y - hh, x + 3 * dp, y - hh + 3.5f * dp, icoP); c.drawLine(x - 3 * dp, y, x + 3 * dp, y, icoP); c.drawLine(x - 3 * dp, y + 3.5f * dp, x + 1.5f * dp, y + 3.5f * dp, icoP);
+    }
+    void drawClips(Canvas c, int fg, int dim, int accent, int key, int key2, int bg) {
+        float W = getWidth() - insetL - insetR, x0 = insetL, top = panelTop(), bot = panelBottom(), chipH = 34 * dp, rowH = 46 * dp, btnH = 40 * dp;
+        float cw = (W - 8 * dp) / Clips.CATS.length;
+        for (int i = 0; i < Clips.CATS.length; i++) {
+            if (chipR[i] == null) chipR[i] = new RectF();
+            chipR[i].set(x0 + 4 * dp + i * cw + 1.5f * dp, top + 4 * dp, x0 + 4 * dp + (i + 1) * cw - 1.5f * dp, top + chipH);
+            keyP.setColor(i == clipCat ? accent : key2); c.drawRoundRect(chipR[i], 14 * dp, 14 * dp, keyP);
+            txtP.setColor(i == clipCat ? (dark ? 0xff16171b : 0xffffffff) : fg); txtP.setTextSize(11.5f * dp); drawFit(c, Clips.CATS[i], chipR[i].centerX(), chipR[i].centerY() + 4 * dp, chipR[i].width() - 4 * dp);
+        }
+        clipShown = ls.clipList(Clips.CATS[clipCat]);
+        float lt = top + chipH + 6 * dp, lb = bot - btnH - 6 * dp;
+        float maxScroll = Math.max(0, clipShown.size() * rowH - (lb - lt)); clipScroll = Math.max(0, Math.min(maxScroll, clipScroll));
+        c.save(); c.clipRect(x0, lt, x0 + W, lb);
+        if (clipShown.isEmpty()) { txtP.setColor(dim); txtP.setTextSize(13 * dp); drawFit(c, clipCat == 1 ? "Tap the star on a clip to keep it here for good" : "Copy something and it shows up here", x0 + W / 2, (lt + lb) / 2, W - 30 * dp); }
+        for (int i = 0; i < clipShown.size(); i++) {
+            float y = lt + i * rowH - clipScroll; if (y + rowH < lt || y > lb) continue;
+            Clips.Item it = clipShown.get(i);
+            keyP.setColor(key); c.drawRoundRect(x0 + 6 * dp, y + 3 * dp, x0 + W - 6 * dp, y + rowH - 3 * dp, 10 * dp, 10 * dp, keyP);
+            String t = it.text.replace('\n', ' ').trim(); txtP.setTextAlign(Paint.Align.LEFT); txtP.setColor(fg); txtP.setTextSize(14.5f * dp);
+            float maxW = W - 104 * dp; if (txtP.measureText(t) > maxW) { int n = txtP.breakText(t, true, maxW - txtP.measureText("…"), null); t = t.substring(0, Math.max(0, n)) + "…"; }
+            c.drawText(t, x0 + 16 * dp, y + rowH / 2 + 2 * dp, txtP);
+            txtP.setColor(dim); txtP.setTextSize(10 * dp); c.drawText(it.cat, x0 + 16 * dp, y + rowH - 8 * dp, txtP); txtP.setTextAlign(Paint.Align.CENTER);
+            txtP.setColor(it.pinned ? accent : dim); txtP.setTextSize(20 * dp); c.drawText(it.pinned ? "★" : "☆", x0 + W - 62 * dp, y + rowH / 2 + 7 * dp, txtP);
+            txtP.setColor(dim); txtP.setTextSize(18 * dp); c.drawText("×", x0 + W - 26 * dp, y + rowH / 2 + 6 * dp, txtP);
+        }
+        c.restore();
+        float bw = (W - 16 * dp) / 3, by = bot - btnH;
+        btnSearch.set(x0 + 4 * dp, by, x0 + 4 * dp + bw, bot - 4 * dp); btnClear.set(btnSearch.right + 4 * dp, by, btnSearch.right + 4 * dp + bw, bot - 4 * dp); btnBack.set(btnClear.right + 4 * dp, by, x0 + W - 4 * dp, bot - 4 * dp);
+        for (RectF r : new RectF[]{btnSearch, btnClear, btnBack}) { keyP.setColor(r == btnBack ? accent : key2); c.drawRoundRect(r, 10 * dp, 10 * dp, keyP); }
+        txtP.setTextSize(13.5f * dp); txtP.setColor(fg); c.drawText("Search", btnSearch.centerX(), btnSearch.centerY() + 5 * dp, txtP); c.drawText("Clear unpinned", btnClear.centerX(), btnClear.centerY() + 5 * dp, txtP);
+        txtP.setColor(dark ? 0xff16171b : 0xffffffff); c.drawText("ABC", btnBack.centerX(), btnBack.centerY() + 5 * dp, txtP);
+    }
+    float cdY, cdX, cLastY; boolean cScrolled, clipGesture; long clearAt;
+    boolean clipTouch(MotionEvent e) {
+        int a = e.getActionMasked(); float x = e.getX(), y = e.getY();
+        if (a == MotionEvent.ACTION_DOWN) { cdX = x; cdY = y; cLastY = y; cScrolled = false; return true; }
+        if (a == MotionEvent.ACTION_MOVE) { if (Math.abs(y - cdY) > 8 * dp) cScrolled = true; if (cScrolled) { clipScroll -= y - cLastY; cLastY = y; invalidate(); } return true; }
+        if (a != MotionEvent.ACTION_UP || cScrolled) return true;
+        if (haptics) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+        for (int i = 0; i < chipR.length; i++) if (chipR[i] != null && chipR[i].contains(x, y)) { clipCat = i; clipScroll = 0; invalidate(); return true; }
+        if (btnBack.contains(x, y)) { ls.onClipToggle(false); return true; }
+        if (btnSearch.contains(x, y)) { ls.onClipSearch(); return true; }
+        if (btnClear.contains(x, y)) { long now = System.currentTimeMillis(); if (now - clearAt < 1500) { ls.onClipClear(); clearAt = 0; } else { clearAt = now; setHint("Tap Clear unpinned again to clear"); } invalidate(); return true; }
+        float W = getWidth() - insetL - insetR, x0 = insetL, lt = panelTop() + 40 * dp, rowH = 46 * dp;
+        int i = (int) Math.floor((y - lt + clipScroll) / rowH);
+        if (y > lt && y < panelBottom() - 46 * dp && i >= 0 && i < clipShown.size()) {
+            Clips.Item it = clipShown.get(i);
+            if (x > x0 + W - 44 * dp) ls.onClipDelete(it); else if (x > x0 + W - 84 * dp) ls.onClipPin(it); else ls.onClipPaste(it);
+            invalidate();
+        }
+        return true;
     }
 
     void drawFit(Canvas c, String s, float cx, float y, float maxW) {
@@ -351,6 +417,8 @@ public final class KeyboardView extends View {
 
     @Override public boolean onTouchEvent(MotionEvent e) {
         int a = e.getActionMasked(), idx = e.getActionIndex(), id = e.getPointerId(idx);
+        if (a == MotionEvent.ACTION_DOWN) clipGesture = clipOpen && e.getY() >= barH;
+        if (clipGesture) { boolean r = clipTouch(e); if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) clipGesture = false; return r; }
         if (a == MotionEvent.ACTION_DOWN || a == MotionEvent.ACTION_POINTER_DOWN) {
             if (gliding) return true;
             Key k = at(e.getX(idx), e.getY(idx)); if (k == null) return true;
@@ -400,7 +468,7 @@ public final class KeyboardView extends View {
             case SYM: setPage(1); break; case ABC: setPage(0); break; case MORE: setPage(2); break;
             case ENTER: ls.onEnter(); break; case GLOBE: ls.onSwitch(); break; case SPACE: ls.onText(" "); break; case LANG: ls.onLanguage(); break;
             case TOOLS: toolsOpen = true; invalidate(); break;
-            case PLAY: ls.onPlayMessage(); break; case SEND: ls.onSendSong(); break; case STYLE: ls.onCycleStyle(); break; case MUTE: ls.onToggleMute(); break; case GEAR: ls.onSettings(); break;
+            case CLIP: ls.onClipToggle(!clipOpen); break; case PLAY: ls.onPlayMessage(); break; case SEND: ls.onSendSong(); break; case STYLE: ls.onCycleStyle(); break; case MUTE: ls.onToggleMute(); break; case GEAR: ls.onSettings(); break;
             default: {
                 String s = new String(Character.toChars(k.code));
                 if (page == 0 && shift > 0) s = s.toUpperCase();

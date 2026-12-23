@@ -9,5 +9,6 @@ final class Prefs {
     static final String[] MODES = {"Melody from words", "Each letter a note", "Chords", "Drum kit", "Random in mood", "Up the scale"};
     static final String[] LAYOUTS = {"QWERTY", "AZERTY", "QWERTZ", "Colemak", "Dvorak"};
     static final String SNIPPETS_DEF = "brb=be right back\nomw=on my way\nty=thank you\nidk=I don't know";
+    static final String CLIPS = "clips", CLIP_CODES = "clipcodes", CLIP_DAYS = "clipdays";
     private Prefs() { }
 }

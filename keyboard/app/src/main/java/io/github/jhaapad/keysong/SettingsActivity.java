@@ -85,6 +85,14 @@ public final class SettingsActivity extends Activity {
         slider("Key roundness", Prefs.RADIUS, 6, 0, 20, "");
         slider("Space between keys", Prefs.GAP, 100, 30, 200, "%");
 
+        head("Clipboard");
+        box.addView(text("Tap the clipboard button on the keyboard's top bar to see what you copied, sorted into links, numbers, email, addresses, Hindi and text. Search it, tap a clip to paste it, and tap the star to keep a clip for good. It stays on this phone only.", 13, 0xff8d93a5));
+        check("Keep a clipboard history", Prefs.CLIPS, true);
+        check("Skip things that look like one-time codes", Prefs.CLIP_CODES, true);
+        slider("Forget unstarred clips after", Prefs.CLIP_DAYS, 30, 1, 90, " days");
+        box.addView(text("Nothing is kept from password fields, or when an app marks what it copied as sensitive.", 13, 0xff8d93a5));
+        box.addView(button("Clear the whole clipboard history", v -> { new Clips(this).clearAll(); android.widget.Toast.makeText(this, "Clipboard history cleared, starred clips too", android.widget.Toast.LENGTH_SHORT).show(); }));
+
         head("Shortcuts");
         box.addView(text("Type a shortcut and press space to get the full text. One per line, like omw=on my way.", 13, 0xff8d93a5));
         EditText snip = new EditText(this); snip.setTextColor(Color.WHITE); snip.setText(sp.getString(Prefs.SNIPPETS, Prefs.SNIPPETS_DEF)); snip.setMinLines(4); snip.setGravity(Gravity.TOP); box.addView(snip);
