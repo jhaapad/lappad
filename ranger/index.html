@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1114">
+<meta name="description" content="Measure the distance between two phones with sound alone: each phone chirps, both listen, and the timing gives the gap to a few centimetres. No network, no app, no clock sync.">
+<title>Ranger · lappad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1114'/%3E%3Crect x='6' y='16' width='14' height='30' rx='3' fill='%234fd1ff'/%3E%3Crect x='44' y='16' width='14' height='30' rx='3' fill='%23ffb35c'/%3E%3Cpath d='M22 24c5 4 5 12 0 16M27 20c8 6 8 18 0 24' stroke='%234fd1ff' stroke-width='3' fill='none'/%3E%3Cpath d='M42 24c-5 4-5 12 0 16M37 20c-8 6-8 18 0 24' stroke='%23ffb35c' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<script data-goatcounter="https://kahaan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../lib/kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Back to lappad">‹ lappad</a>
+  <h1 class="logo">Ranger</h1>
+  
+  <button class="pill" id="btnSet" aria-label="Settings">⚙</button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="box">
+    <div class="roles"><button class="role" id="roleA"><b>Measure</b><small>This phone asks</small></button><button class="role" id="roleB"><b>Answer</b><small>This phone replies</small></button></div>
+    <div class="dist" id="dist">–</div>
+    <div class="sub" id="sub">Pick a role on each phone.</div>
+    <canvas id="scope" height="120"></canvas>
+    <div class="rowf"><button class="go" id="btnGo" disabled>Measure</button><select class="f" id="rounds"><option value="1">1 round</option><option value="3" selected>3 rounds</option><option value="5">5 rounds</option></select></div>
+    <div class="out" id="out"></div>
+    <details class="more"><summary>If the reply can't be heard</summary><p>The answering phone shows its own number after each round. Type it here and the distance is worked out from that.</p><div class="rowf"><input class="f" id="manual" inputmode="decimal" placeholder="Other phone's number, like 512.348"><button class="chip" id="btnManual">Work out</button></div></details>
+  </div>
+</main>
+
+<section class="dock">
+  <div class="ctrls"><button class="chip" id="btnCal">Calibrate</button><button class="chip" id="btnTemp">20 °C</button><button class="chip" id="btnLog">Save log</button></div>
+</section>
+
+<section class="card" id="start">
+  <h2>Ranger</h2>
+  <p>Two phones, one page each. One measures, the other answers. Each plays a short chirp and records both, and the difference between what each phone heard gives the distance, without either phone's clock having to agree.</p>
+  <ul>
+    <li><b>Open this page on both phones.</b> Tap Answer on one and Measure on the other, then Measure.</li>
+    <li><b>The reply comes back by sound:</b> the answering phone plays its timing as a few short tones, so no Wi-Fi or pairing is needed.</li>
+    <li><b>Best</b> indoors and quiet, phones face to face, 20 cm to 10 m apart. Calibrate once with the phones at a known gap.</li>
+  </ul>
+  <p style="color:var(--dim);font-size:13px">Based on the BeepBeep method from Microsoft Research (2007). It needs the microphone and works in Chrome, Edge and Safari.</p>
+  <div class="btns"><button class="go" id="btnStart">Start</button></div>
+</section>
+
+<section class="panel" id="panel" hidden>
+  <div class="panel-head"><h2 id="panelTitle">Settings</h2><button class="pill" id="btnClose">Close</button></div>
+  <div class="panel-body" id="panelBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/kit/kit.js?v=1"></script>
+<script src="ranger.js?v=1"></script>
+</body>
+</html>
