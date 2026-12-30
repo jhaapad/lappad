@@ -299,7 +299,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         String rom = isB || isD ? Brahmi.toRoman(src) : src;
         String bra = Brahmi.fromDev(dev);
         convSrc = src; convFull = new ArrayList<>(); convFull.add(dev); convFull.add(rom); convFull.add(bra);
-        List<String> show = new ArrayList<>(); for (String x : convFull) { String t = x.trim(); show.add(t.length() > 26 ? "\u2026" + t.substring(t.length() - 25) : t); }
+        List<String> show = new ArrayList<>(); for (String x : convFull) { String t = x.trim(); if (t.length() > 26) { int st = t.length() - 25; if (Character.isLowSurrogate(t.charAt(st))) st++; t = "\u2026" + t.substring(st); } show.add(t); }
         barWords = show; kv.setSuggestions(show, -1);
         toast(paste ? "Tap a version to paste it; it is copied too" : convSel ? "Tap a version to replace what you selected" : "Tap a version to replace this line");
     }
