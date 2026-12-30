@@ -11,7 +11,7 @@ as it does on the web page.
 - **Music button:** play, send as song, the instrument and silent sit behind the ♪ button on the bar, so the bar stays quiet until you want them.
 - **Floating keyboard:** the button beside the clipboard makes the keyboard a smaller panel you drag by its top bar anywhere on the screen; the arrow on that bar puts it back.
 - **Emoji:** the ☺ button opens emoji by group, with the ones you used last first. Search finds them by word ("cat", "party", "heart").
-- **Convert:** in Hindi or Brahmi, the 𑀅⇄a button turns the line you are on, or what you selected, into Devanagari, Roman letters with marks (IAST) or Brahmi; tap the version you want.
+- **Convert:** in Hindi or Brahmi, the 𑀅⇄a button turns the line you are on, or what you selected, into Devanagari, Roman letters with marks (IAST) or Brahmi; tap the version you want. With nothing typed on the line it converts what you copied last, and the ⇄ on any clipboard history item does the same for that item: the version you tap is pasted and copied.
 - **Number pad:** a phone-style pad with big digits opens by itself in number and phone fields, and from the 123 key on the symbols page.
 - **Number row** is on by default, and Hindi and Brahmi have a full stop key beside the danda.
 - **Word suggestions** from an English word list, with typo fixes and "dont" to "don't". Fixing on space is off unless you turn it on.

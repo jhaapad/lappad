@@ -274,14 +274,26 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     void emojiSearchUpdate() { List<String> r = emojiQuery.trim().isEmpty() ? emoji().list(0) : emoji().search(emojiQuery, 7); kv.setEmojiRow(emojiQuery, r.size() > 7 ? r.subList(0, 7) : r); }
 
     // ---------- converting between Brahmi, Devanagari and Roman letters ----------
-    List<String> convFull; String convSrc; boolean convSel;
+    List<String> convFull; String convSrc; boolean convSel, convPaste;
     @Override public void onConvert() {
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
         commitRoman(true);
         CharSequence sel = ic.getSelectedText(0); String src;
         if (sel != null && sel.length() > 0) { src = sel.toString(); convSel = true; }
         else { CharSequence b = ic.getTextBeforeCursor(300, 0); src = b == null ? "" : b.toString(); int nl = src.lastIndexOf('\n'); if (nl >= 0) src = src.substring(nl + 1); if (src.length() > 0 && Character.isLowSurrogate(src.charAt(0))) src = src.substring(1); convSel = false; }
-        if (src.trim().isEmpty()) { toast("Type or select some text first, then tap convert"); return; }
+        if (src.trim().isEmpty()) {
+            // nothing typed on this line: convert what was copied last instead
+            String clip = null;
+            try { android.content.ClipData d = cbm == null ? null : cbm.getPrimaryClip(); if (d != null && d.getItemCount() > 0 && d.getItemAt(0).getText() != null) clip = d.getItemAt(0).getText().toString(); } catch (Exception ignored) { }
+            if (clip == null || clip.trim().isEmpty()) { toast("Type, select or copy some text first, then tap convert"); return; }
+            convertText(clip, true); return;
+        }
+        convPaste = false; convertText(src, false);
+    }
+    @Override public void onClipConvert(Clips.Item it) { commitRoman(true); convertText(it.text, true); }
+    /** Shows the text in Devanagari, Roman letters and Brahmi on the bar. paste: the picked one goes in at the cursor and onto the clipboard, nothing is replaced. */
+    void convertText(String src, boolean paste) {
+        convPaste = paste;
         boolean isB = Brahmi.has(src), isD = src.matches("(?s).*[\u0900-\u097F].*");
         String dev = isB ? Brahmi.toDev(src) : isD ? src : Translit.toDev(src);
         String rom = isB || isD ? Brahmi.toRoman(src) : src;
@@ -289,7 +301,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         convSrc = src; convFull = new ArrayList<>(); convFull.add(dev); convFull.add(rom); convFull.add(bra);
         List<String> show = new ArrayList<>(); for (String x : convFull) { String t = x.trim(); show.add(t.length() > 26 ? "\u2026" + t.substring(t.length() - 25) : t); }
         barWords = show; kv.setSuggestions(show, -1);
-        toast(convSel ? "Tap a version to replace what you selected" : "Tap a version to replace this line");
+        toast(paste ? "Tap a version to paste it; it is copied too" : convSel ? "Tap a version to replace what you selected" : "Tap a version to replace this line");
     }
 
     // ---------- typing ----------
@@ -378,8 +390,15 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         if (clipQuery != null) { if (i < clipMatches.size()) { Clips.Item it = clipMatches.get(i); clipQuery = null; clipFilter = ""; onClipPaste(it); } return; }
         if (convFull != null) {
             InputConnection ic = getCurrentInputConnection();
-            if (ic != null && i < convFull.size()) { ownEdit = System.currentTimeMillis(); if (!convSel) ic.deleteSurroundingText(convSrc.length(), 0); ic.commitText(convFull.get(i), 1); }
-            convFull = null; resetWord(); return;
+            if (ic != null && i < convFull.size()) {
+                ownEdit = System.currentTimeMillis(); String v = convFull.get(i);
+                if (convPaste) {
+                    ic.commitText(v, 1);
+                    try { if (cbm != null) cbm.setPrimaryClip(android.content.ClipData.newPlainText("Keysong", v)); } catch (Exception ignored) { }
+                    if (kv.clipOpen) onClipToggle(false);
+                } else { if (!convSel) ic.deleteSurroundingText(convSrc.length(), 0); ic.commitText(v, 1); }
+            }
+            convFull = null; convPaste = false; resetWord(); return;
         }
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null || i >= barWords.size()) return;

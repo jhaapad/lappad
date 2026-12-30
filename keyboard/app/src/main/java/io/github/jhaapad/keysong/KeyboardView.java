@@ -25,7 +25,7 @@ public final class KeyboardView extends View {
         void onText(String s); void onDelete(); void onDeleteWord(); void onEnter(); void onSwitch(); void onSettings();
         void onPlayMessage(); void onSendSong(); void onCycleStyle(); void onToggleMute(); void onLanguage();
         void onSuggestion(int i); void onGlideStart(); void onGlideKey(char c); void onGlideEnd(float[] xs, float[] ys, int n, boolean caps);
-        List<Clips.Item> clipList(String cat); void onClipPaste(Clips.Item it); void onClipPin(Clips.Item it); void onClipDelete(Clips.Item it); void onClipClear(); void onClipSearch(); void onClipToggle(boolean open);
+        List<Clips.Item> clipList(String cat); void onClipPaste(Clips.Item it); void onClipPin(Clips.Item it); void onClipDelete(Clips.Item it); void onClipClear(); void onClipSearch(); void onClipToggle(boolean open); void onClipConvert(Clips.Item it);
         void onToggleFloat(); void onFloatMoved(float fx, float fy);
         List<String> emojiList(int cat); void onEmoji(String e); void onEmojiToggle(boolean open); void onEmojiSearch(); void onEmojiSearchEnd(); void onConvert();
     }
@@ -491,11 +491,12 @@ public final class KeyboardView extends View {
             keyP.setColor(key); c.drawRoundRect(x0 + 6 * dp, y + 3 * dp, x0 + W - 6 * dp, y + rowH - 3 * dp, 10 * dp, 10 * dp, keyP);
             String t = it.text.replace('\n', ' ').trim(); txtP.setTextAlign(Paint.Align.LEFT); txtP.setColor(fg); txtP.setTextSize(14.5f * dp);
             if (Brahmi.has(t)) txtP.setTypeface(brahmiFont()); else plain();
-            float maxW = W - 104 * dp; if (txtP.measureText(t) > maxW) { int n = txtP.breakText(t, true, maxW - txtP.measureText("…"), null); t = Brahmi.cut(t, Math.max(0, n)) + "…"; }
+            float maxW = W - 144 * dp; if (txtP.measureText(t) > maxW) { int n = txtP.breakText(t, true, maxW - txtP.measureText("…"), null); t = Brahmi.cut(t, Math.max(0, n)) + "…"; }
             c.drawText(t, x0 + 16 * dp, y + rowH / 2 + 2 * dp, txtP);
             txtP.setColor(dim); txtP.setTextSize(10 * dp); c.drawText(it.cat, x0 + 16 * dp, y + rowH - 8 * dp, txtP); txtP.setTextAlign(Paint.Align.CENTER);
             txtP.setColor(it.pinned ? accent : dim); txtP.setTextSize(20 * dp); c.drawText(it.pinned ? "★" : "☆", x0 + W - 62 * dp, y + rowH / 2 + 7 * dp, txtP);
             txtP.setColor(dim); txtP.setTextSize(18 * dp); c.drawText("×", x0 + W - 26 * dp, y + rowH / 2 + 6 * dp, txtP);
+            txtP.setColor(fg); txtP.setTextSize(17 * dp); c.drawText("\u21c4", x0 + W - 102 * dp, y + rowH / 2 + 6 * dp, txtP); // convert to another script
         }
         c.restore(); plain();
         float bw = (W - 16 * dp) / 3, by = bot - btnH;
@@ -519,7 +520,7 @@ public final class KeyboardView extends View {
         int i = (int) Math.floor((y - lt + clipScroll) / rowH);
         if (y > lt && y < panelBottom() - 46 * dp && i >= 0 && i < clipShown.size()) {
             Clips.Item it = clipShown.get(i);
-            if (x > x0 + W - 44 * dp) ls.onClipDelete(it); else if (x > x0 + W - 84 * dp) ls.onClipPin(it); else ls.onClipPaste(it);
+            if (x > x0 + W - 44 * dp) ls.onClipDelete(it); else if (x > x0 + W - 84 * dp) ls.onClipPin(it); else if (x > x0 + W - 122 * dp) ls.onClipConvert(it); else ls.onClipPaste(it);
             invalidate();
         }
         return true;
