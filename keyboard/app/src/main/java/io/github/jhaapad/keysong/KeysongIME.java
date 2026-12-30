@@ -281,7 +281,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     int morseGap() { int[] g = {450, 700, 1100}; return g[Math.max(0, Math.min(2, sp.getInt(Prefs.MORSE_GAP, 1)))]; }
     void beep(double len, long at) { if (!notes()) return; final int st = style(); h.postDelayed(() -> synth.play(st, 81 + 12 * (sp.getInt(Prefs.OCTAVE, 2) - 2), len, .6), at); }
     @Override public void onMorse(char c) {
-        convFull = null; morse.append(c); beep(c == '.' ? .07 : .21, 0);
+        convFull = null; morse.append(c); if (!kv.morseRaw) beep(c == '.' ? .07 : .21, 0); // typed dots and dashes are plain text: no beep
         kv.addNote(c == '.' ? 69 : 64, c == '.' ? 'e' : 'c');
         h.removeCallbacks(morseCommit); h.postDelayed(morseCommit, morseGap());
         String d = Morse.decode(morse.toString());
