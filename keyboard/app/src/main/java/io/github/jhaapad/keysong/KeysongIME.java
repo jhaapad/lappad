@@ -93,7 +93,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         setEnter(ei);
         resetWord(); autoSpace = false;
         if (notes()) { synth.open(); synth.warm(style(), composer(), step()); }
-        clipQuery = null; clipFilter = ""; kv.setClipOpen(false); emojiQuery = null; convFull = null; kv.setEmojiRow(null, null); kv.setEmojiOpen(false); captureClip(); clips.forgetOlderThan(sp.getInt(Prefs.CLIP_DAYS, 30));
+        clipQuery = null; clipFilter = ""; kv.setClipOpen(false); emojiQuery = null; convFull = null; morse.setLength(0); h.removeCallbacks(morseCommit); kv.setEmojiRow(null, null); kv.setEmojiOpen(false); captureClip(); clips.forgetOlderThan(sp.getInt(Prefs.CLIP_DAYS, 30));
         checkSound();
         autoShift(); refreshSuggestions();
         loadWords();
@@ -165,6 +165,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     void playFor(String ctx, String s) {
         if (!notes() || kv == null) return;
         if (s.equals(" ") && !sp.getBoolean(Prefs.SPACE_SND, true)) return;
+        if (mode() == 6) { morseBeeps(s); return; }
         if (mode() != 0 && altMode(s)) return;
         Composer cm = composer(); Composer.Ev e = cm.lastNote(ctx + s); double step = step();
         if (e != null) {
@@ -273,6 +274,38 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     @Override public void onEmojiSearchEnd() { emojiQuery = null; kv.setEmojiRow(null, null); refreshSuggestions(); }
     void emojiSearchUpdate() { List<String> r = emojiQuery.trim().isEmpty() ? emoji().list(0) : emoji().search(emojiQuery, 7); kv.setEmojiRow(emojiQuery, r.size() > 7 ? r.subList(0, 7) : r); }
 
+    // ---------- Morse: dots and dashes in, a letter out after a short pause ----------
+    final StringBuilder morse = new StringBuilder();
+    final Runnable morseCommit = this::commitMorse;
+    int morseGap() { int[] g = {450, 700, 1100}; return g[Math.max(0, Math.min(2, sp.getInt(Prefs.MORSE_GAP, 1)))]; }
+    void beep(double len, long at) { if (!notes()) return; final int st = style(); h.postDelayed(() -> synth.play(st, 81 + 12 * (sp.getInt(Prefs.OCTAVE, 2) - 2), len, .6), at); }
+    @Override public void onMorse(char c) {
+        convFull = null; morse.append(c); beep(c == '.' ? .07 : .21, 0);
+        kv.addNote(c == '.' ? 69 : 64, c == '.' ? 'e' : 'c');
+        h.removeCallbacks(morseCommit); h.postDelayed(morseCommit, morseGap());
+        String d = Morse.decode(morse.toString());
+        List<String> bar = new ArrayList<>(); bar.add(Morse.show(morse.toString()) + "  " + (d == null ? "?" : d.toUpperCase(java.util.Locale.ROOT)));
+        barWords = bar; kv.setSuggestions(bar, 0);
+    }
+    void commitMorse() {
+        h.removeCallbacks(morseCommit);
+        if (morse.length() == 0) return;
+        String d = Morse.decode(morse.toString()); String shown = Morse.show(morse.toString()); morse.setLength(0);
+        barWords = Collections.emptyList(); kv.setSuggestions(barWords, 0);
+        if (d == null) { toast("No letter is " + shown); return; }
+        InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
+        ownEdit = System.currentTimeMillis(); commitRoman(true);
+        if (kv.shift > 0) { d = d.toUpperCase(java.util.Locale.ROOT); if (kv.shift == 1) kv.setShift(0); }
+        ic.commitText(d, 1);
+    }
+    /** The Morse beeps mode: each letter you type beeps its own dots and dashes. */
+    boolean morseBeeps(String s) {
+        String code = s.length() == 1 ? Morse.encode(s.charAt(0)) : null;
+        if (code == null) return s.equals(" ");
+        long t = 0; for (char c : code.toCharArray()) { beep(c == '.' ? .07 : .21, t); t += c == '.' ? 110 : 250; }
+        kv.addNote(code.length() * 3 + 60, 'e'); return true;
+    }
+
     // ---------- converting between Brahmi, Devanagari and Roman letters ----------
     List<String> convFull; String convSrc; boolean convSel, convPaste;
     @Override public void onConvert() {
@@ -295,10 +328,15 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     void convertText(String src, boolean paste) {
         convPaste = paste;
         boolean isB = Brahmi.has(src), isD = src.matches("(?s).*[\u0900-\u097F].*");
-        String dev = isB ? Brahmi.toDev(src) : isD ? src : Translit.toDev(src);
-        String rom = isB || isD ? Brahmi.toRoman(src) : src;
-        String bra = Brahmi.fromDev(dev);
-        convSrc = src; convFull = new ArrayList<>(); convFull.add(dev); convFull.add(rom); convFull.add(bra);
+        convSrc = src; convFull = new ArrayList<>();
+        if (Morse.isMorse(src)) convFull.add(Morse.decodeText(src)); // dots and dashes back to letters
+        else if (isB || isD) {
+            String dev = isB ? Brahmi.toDev(src) : src;
+            convFull.add(dev); convFull.add(Brahmi.toRoman(src)); convFull.add(Brahmi.fromDev(dev));
+        } else {
+            String dev = Translit.toDev(src);
+            convFull.add(Morse.encodeText(src)); convFull.add(dev); convFull.add(Brahmi.fromDev(dev));
+        }
         List<String> show = new ArrayList<>(); for (String x : convFull) { String t = x.trim(); if (t.length() > 26) { int st = t.length() - 25; if (Character.isLowSurrogate(t.charAt(st))) st++; t = "\u2026" + t.substring(st); } show.add(t); }
         barWords = show; kv.setSuggestions(show, -1);
         toast(paste ? "Tap a version to paste it; it is copied too" : convSel ? "Tap a version to replace what you selected" : "Tap a version to replace this line");
@@ -307,6 +345,8 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     // ---------- typing ----------
     @Override public void onText(String s) {
         if (clipQuery != null) { clipQuery += s.toLowerCase(java.util.Locale.ROOT); clipSearchUpdate(); return; }
+        if (morse.length() > 0 && (s.equals(" ") || s.equals("\n"))) { commitMorse(); if (s.equals(" ")) return; }
+        else if (morse.length() > 0) commitMorse();
         if (emojiQuery != null) { if (s.equals("\n")) { onEmojiSearchEnd(); onEmojiToggle(true); } else { emojiQuery += s.toLowerCase(java.util.Locale.ROOT); emojiSearchUpdate(); } return; }
         convFull = null;
         ownEdit = System.currentTimeMillis();
@@ -388,6 +428,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
 
     @Override public void onSuggestion(int i) {
         if (clipQuery != null) { if (i < clipMatches.size()) { Clips.Item it = clipMatches.get(i); clipQuery = null; clipFilter = ""; onClipPaste(it); } return; }
+        if (morse.length() > 0) { commitMorse(); return; }
         if (convFull != null) {
             InputConnection ic = getCurrentInputConnection();
             if (ic != null && i < convFull.size()) {
@@ -423,6 +464,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     }
 
     @Override public void onDelete() {
+        if (morse.length() > 0) { morse.setLength(morse.length() - 1); h.removeCallbacks(morseCommit); if (morse.length() > 0) { onMorseRedraw(); h.postDelayed(morseCommit, morseGap()); } else { barWords = Collections.emptyList(); kv.setSuggestions(barWords, 0); } return; }
         if (emojiQuery != null) { if (emojiQuery.isEmpty()) { onEmojiSearchEnd(); onEmojiToggle(true); } else { emojiQuery = emojiQuery.substring(0, emojiQuery.length() - 1); emojiSearchUpdate(); } return; }
         if (convFull != null) { convFull = null; resetWord(); }
         if (clipQuery != null) { if (clipQuery.isEmpty()) { clipQuery = null; onClipToggle(true); } else { clipQuery = clipQuery.substring(0, clipQuery.length() - 1); clipSearchUpdate(); } return; }
@@ -464,7 +506,9 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         if (notes() && sp.getBoolean(Prefs.DEL_SND, true)) { Composer.Ev e = composer().lastNote(before(400)); if (e != null) note(e.m - 12, step(), .3); }
         glideAlts = null; autoSpace = false; autoShift(); refreshSuggestions();
     }
+    void onMorseRedraw() { String d = Morse.decode(morse.toString()); List<String> bar = new ArrayList<>(); bar.add(Morse.show(morse.toString()) + "  " + (d == null ? "?" : d.toUpperCase(java.util.Locale.ROOT))); barWords = bar; kv.setSuggestions(bar, 0); }
     @Override public void onEnter() {
+        if (morse.length() > 0) commitMorse();
         if (emojiQuery != null) { onEmojiSearchEnd(); onEmojiToggle(true); return; }
         if (clipQuery != null) { clipFilter = clipQuery; clipQuery = null; onClipToggle(true); return; }
         ownEdit = System.currentTimeMillis();

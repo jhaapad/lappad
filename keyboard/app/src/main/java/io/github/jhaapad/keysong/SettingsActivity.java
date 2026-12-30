@@ -53,6 +53,7 @@ public final class SettingsActivity extends Activity {
         box.addView(soundStatus);
         choice("Instrument", Synth.STYLE_NAMES, Prefs.STYLE, 0);
         choice("What each key plays", Prefs.MODES, Prefs.MODE, 0);
+        choice("Morse: the pause that ends a letter", Prefs.MORSE_GAPS, Prefs.MORSE_GAP, 1);
         box.addView(text("Melody from words turns your words into a tune. Each letter a note always gives a letter the same note, so you can learn to play words. Chords plays a chord per letter, Drum kit turns letters into drums, and Up the scale climbs one note per letter until a space.", 13, 0xff8d93a5));
         choice("Mood", Composer.SCALE_NAMES, Prefs.SCALE, 0);
         choice("Key", Composer.KEYS, Prefs.KEY, 0);

@@ -27,9 +27,9 @@ public final class KeyboardView extends View {
         void onSuggestion(int i); void onGlideStart(); void onGlideKey(char c); void onGlideEnd(float[] xs, float[] ys, int n, boolean caps);
         List<Clips.Item> clipList(String cat); void onClipPaste(Clips.Item it); void onClipPin(Clips.Item it); void onClipDelete(Clips.Item it); void onClipClear(); void onClipSearch(); void onClipToggle(boolean open); void onClipConvert(Clips.Item it);
         void onToggleFloat(); void onFloatMoved(float fx, float fy);
-        List<String> emojiList(int cat); void onEmoji(String e); void onEmojiToggle(boolean open); void onEmojiSearch(); void onEmojiSearchEnd(); void onConvert();
+        List<String> emojiList(int cat); void onEmoji(String e); void onEmojiToggle(boolean open); void onEmojiSearch(); void onEmojiSearchEnd(); void onConvert(); void onMorse(char c);
     }
-    static final int SHIFT = -1, DEL = -2, ENTER = -3, SYM = -4, ABC = -5, GLOBE = -6, SPACE = -7, MORE = -8, LANG = -9, BGRID = -10, BPAGE = -11, NUMPAD = -12;
+    static final int SHIFT = -1, DEL = -2, ENTER = -3, SYM = -4, ABC = -5, GLOBE = -6, SPACE = -7, MORE = -8, LANG = -9, BGRID = -10, BPAGE = -11, NUMPAD = -12, DOT = -13, DASH = -14, MORSE = -15;
     static final int PLAY = -20, SEND = -21, STYLE = -22, MUTE = -23, GEAR = -24, TOOLS = -25, CLIP = -26, MUSIC = -27, FLOAT = -28, EMOJI = -29, CONV = -31, SUG0 = -30;
 
     static final class Key { final String label; final int code; final float w; final RectF r = new RectF(); int glow; long glowAt; String out, hint; Key(String l, int c, float w) { label = l; code = c; this.w = w; }
@@ -148,18 +148,24 @@ public final class KeyboardView extends View {
             List<Key> r2 = keys("456"); r2.add(new Key(",", ',', 1f)); rows.add(r2);
             List<Key> r3 = keys("789"); r3.add(new Key("", DEL, 1f)); rows.add(r3);
             List<Key> r4 = new ArrayList<>(); r4.add(new Key("ABC", ABC, 1f)); r4.add(new Key("0", '0', 1f)); r4.add(new Key(".", '.', 1f)); r4.add(new Key("", ENTER, 1f)); rows.add(r4);
+        } else if (page == 7) {
+            // Morse: tap dots and dashes; a short pause, or space, ends the letter
+            List<Key> r1 = new ArrayList<>(); r1.add(new Key("\u2022", DOT, 2.5f)); r1.add(new Key("\u2014", DASH, 2.5f)); rows.add(r1);
+            List<Key> r2 = new ArrayList<>(); r2.add(new Key("ABC", ABC, 1f)); r2.add(new Key("", SPACE, 2f)); r2.add(new Key("", DEL, 1f)); r2.add(new Key("", ENTER, 1f)); rows.add(r2);
         } else if (page == 1) {
             rows.add(keys("1234567890")); rows.add(keys("@#\u20b9_&-+()/"));
-            List<Key> r3 = new ArrayList<>(); r3.add(new Key("=\\<", MORE, 1.5f)); r3.addAll(keys("*\"':;!?")); r3.add(new Key("", DEL, 1.5f)); rows.add(r3);
+            List<Key> r3 = new ArrayList<>(); r3.add(new Key("=\\<", MORE, 1.5f)); r3.addAll(keys("*\"',:;!?")); r3.add(new Key("", DEL, 1.5f)); rows.add(r3);
         } else {
             rows.add(keys("~`|\u2022\u221a\u03c0\u00f7\u00d7\u00b6\u0394")); rows.add(keys("$\u20ac\u00a3\u00a5^\u00b0={}%"));
             List<Key> r3 = new ArrayList<>(); r3.add(new Key("?123", SYM, 1.5f)); r3.addAll(keys("\\[]<>\u2026\u00a9")); r3.add(new Key("", DEL, 1.5f)); rows.add(r3);
         }
-        if (page != 6) {
+        if (page != 6 && page != 7) {
         List<Key> r4 = new ArrayList<>();
         r4.add(new Key(page == 0 ? "?123" : "ABC", page == 0 ? SYM : ABC, 1.5f));
-        if (brahmi && page == 0) r4.add(new Key(Brahmi.fromDev("\u0915\u0916"), BGRID, 1f)); else r4.add(new Key(",", ',', 1f));
-        if (page == 1 || page == 2) r4.add(new Key("123", NUMPAD, 1f)); // the number pad, from the symbols
+        if (brahmi && page == 0) r4.add(new Key(Brahmi.fromDev("\u0915\u0916"), BGRID, 1f));
+        else if (page == 1 || page == 2) r4.add(new Key("123", NUMPAD, 1f)); // the number pad, from the symbols
+        else r4.add(new Key(",", ',', 1f));
+        if (page == 1 || page == 2) r4.add(new Key("\u2022\u2014", MORSE, 1f)); // Morse code
         else r4.add(new Key(!hindi ? "\u0939\u093f" : (brahmiKey && !brahmi) ? Brahmi.fromDev("\u092c\u094d\u0930") : "EN", LANG, 1f));
         if (showGlobe) r4.add(new Key("", GLOBE, 1f));
         float sp = (showGlobe ? 3f : 4f) - (hindi ? 1f : 0f);
@@ -176,7 +182,7 @@ public final class KeyboardView extends View {
 
     @Override protected void onMeasure(int wm, int hm) {
         int w = MeasureSpec.getSize(wm);
-        keyH = 54 * dp * heightPct / 100f * (page >= 3 ? .8f : 1f) * (floating ? .86f : 1f); barH = 44 * dp;
+        keyH = 54 * dp * heightPct / 100f * (page == 7 ? 1.6f : page >= 3 && page != 6 ? .8f : 1f) * (floating ? .86f : 1f); barH = 44 * dp;
         if (floating) {
             handleH = 22 * dp; panelW = Math.max(Math.min(w, 300 * dp), w * .8f); panelH = handleH + barH + keyH * rows.size() + 8 * dp;
             int screenH = getResources().getDisplayMetrics().heightPixels;
@@ -217,7 +223,7 @@ public final class KeyboardView extends View {
             bar.get(5).r.set(right - 2 * iw - 2 * dp, by, right - iw - 2 * dp, by + bh);
             bar.get(7).r.set(right - 3 * iw - 4 * dp, by, right - 2 * iw - 4 * dp, by + bh);
             bar.get(8).r.set(right - 4 * iw - 6 * dp, by, right - 3 * iw - 6 * dp, by + bh);
-            if (hindi) bar.get(9).r.set(right - 5 * iw - 8 * dp, by, right - 4 * iw - 8 * dp, by + bh);
+            bar.get(9).r.set(right - 5 * iw - 8 * dp, by, right - 4 * iw - 8 * dp, by + bh);
         }
         // suggestion bar: a small music button, then three words, the likeliest in the middle
         sugBar.get(0).r.set(x0 + 4 * dp, 0, x0 + 4 * dp + 38 * dp, barH);
@@ -226,7 +232,7 @@ public final class KeyboardView extends View {
         for (int i = 0; i < 3; i++) { int pos = order[i]; sugBar.get(1 + i).r.set(sl + pos * sw, 0, sl + (pos + 1) * sw, barH); }
         for (int ri = 0; ri < rows.size(); ri++) {
             List<Key> row = rows.get(ri); float units = 0; for (Key k : row) units += k.w;
-            float unit = (W - 4 * dp) / (page == 6 ? units : Math.max(10f, units)), rowW = unit * units, x = x0 + (W - rowW) / 2;
+            float unit = (W - 4 * dp) / (page == 6 || page == 7 ? units : Math.max(10f, units)), rowW = unit * units, x = x0 + (W - rowW) / 2;
             float y = top + ri * keyH;
             for (Key k : row) { k.r.set(x + gx, y + gy, x + k.w * unit - gx, y + keyH - gy); x += k.w * unit; }
         }
@@ -295,7 +301,7 @@ public final class KeyboardView extends View {
                     String l = label(k);
                     txtP.setColor(ink);
                     int n = l.codePointCount(0, l.length());
-                    float size = (k.code > 0 && n == 1 ? 22 : k.out != null && n <= 3 ? 20 : 14.5f) * dp * Math.min(1f, Math.max(.85f, heightPct / 100f)) * labelPct / 100f;
+                    float size = (k.code == DOT || k.code == DASH ? 44 : k.code > 0 && n == 1 ? 22 : k.out != null && n <= 3 ? 20 : 14.5f) * dp * Math.min(1f, Math.max(.85f, heightPct / 100f)) * labelPct / 100f;
                     if (page >= 3) size *= .92f;
                     txtP.setTextSize(size); font(l);
                     c.drawText(l, cx, cy + size * (page >= 3 ? .45f : .36f), txtP); plain();
@@ -357,12 +363,13 @@ public final class KeyboardView extends View {
         Key em = bar.get(8), cv = bar.get(9);
         for (Key k : new Key[]{ge, bar.get(5), fl, em, cv}) if (!k.r.isEmpty() && down.indexOfValue(k) >= 0) { keyP.setColor(pal[7]); c.drawRoundRect(k.r, 16 * dp, 16 * dp, keyP); }
         txtP.setColor(emojiOpen ? accent : fg); txtP.setTextSize(18 * dp); c.drawText("\u263a", em.r.centerX(), em.r.centerY() + 6 * dp, txtP);
-        if (!cv.r.isEmpty()) { txtP.setColor(fg); txtP.setTextSize(13 * dp); txtP.setTypeface(brahmiFont()); c.drawText(Brahmi.fromDev("\u0905") + "\u21c4" + "a", cv.r.centerX(), cv.r.centerY() + 4.5f * dp, txtP); plain(); }
+        if (!cv.r.isEmpty()) { txtP.setColor(fg); txtP.setTextSize(13 * dp); txtP.setTypeface(brahmiFont()); c.drawText(hindi ? Brahmi.fromDev("\u0905") + "\u21c4" + "a" : "a\u21c4\u2022\u2014", cv.r.centerX(), cv.r.centerY() + 4.5f * dp, txtP); plain(); }
         gear(c, ge.r.centerX(), ge.r.centerY(), fg, bg);
         Key cl = bar.get(5); clipIcon(c, cl.r.centerX(), cl.r.centerY(), clipOpen ? accent : fg);
         floatIcon(c, fl.r.centerX(), fl.r.centerY(), floating ? accent : fg);
         float tl = mus.r.right + 8 * dp, tr = (cv.r.isEmpty() ? em.r.left : cv.r.left) - 8 * dp, ty = 9 * dp, th = barH - 18 * dp;
-        if (hint != null) { txtP.setColor(accent); txtP.setTextSize(11.5f * dp); drawFit(c, hint, (tl + tr) / 2, barH / 2 + 4 * dp, tr - tl); }
+        if (hint == null && page == 7 && !quiet) { txtP.setColor(dim); txtP.setTextSize(12 * dp); drawFit(c, "Tap \u2022 and \u2014; pause or space ends a letter", (tl + tr) / 2, barH / 2 + 4 * dp, tr - tl); }
+        else if (hint != null) { txtP.setColor(accent); txtP.setTextSize(11.5f * dp); drawFit(c, hint, (tl + tr) / 2, barH / 2 + 4 * dp, tr - tl); }
         else if (quiet) { txtP.setColor(dim); txtP.setTextSize(12 * dp); drawFit(c, "Quiet in password fields", (tl + tr) / 2, barH / 2 + 4 * dp, tr - tl); }
         else if (recentN == 0) { txtP.setColor(dim); txtP.setTextSize(12 * dp); drawFit(c, muted ? "Notes are off" : "Every key plays a note", (tl + tr) / 2, barH / 2 + 4 * dp, tr - tl); }
         else if (tr - tl > 20 * dp) {
@@ -640,7 +647,7 @@ public final class KeyboardView extends View {
             else glideId = -1;
             // characters, space, delete and enter act the moment the finger lands, so the note is instant
             if (k.code == DEL) { delId = id; delCount = 0; ls.onDelete(); h.removeCallbacks(repeat); h.postDelayed(repeat, 380); }
-            else if (k.code > 0 || k.code == SPACE || k.code == ENTER) press(k);
+            else if (k.code > 0 || k.code == SPACE || k.code == ENTER || k.code == DOT || k.code == DASH) press(k);
             invalidate();
         } else if (a == MotionEvent.ACTION_MOVE) {
             if (glideId >= 0) {
@@ -666,7 +673,7 @@ public final class KeyboardView extends View {
                 ls.onGlideEnd(xs, ys, gn, glideCaps); gn = 0; invalidate(); return true;
             }
             if (id == glideId) glideId = -1;
-            if (k != null && k.code < 0 && k.code != DEL && k.code != SPACE && k.code != ENTER) press(k);
+            if (k != null && k.code < 0 && k.code != DEL && k.code != SPACE && k.code != ENTER && k.code != DOT && k.code != DASH) press(k);
             if (id == delId) { delId = -1; h.removeCallbacks(repeat); }
             invalidate();
         } else if (a == MotionEvent.ACTION_CANCEL) { down.clear(); delId = -1; gliding = false; glideId = -1; gn = 0; h.removeCallbacks(repeat); invalidate(); }
@@ -680,6 +687,8 @@ public final class KeyboardView extends View {
             case SHIFT: { long now = System.currentTimeMillis(); setShift(shift == 0 ? 1 : (shift == 1 && now - lastShift < 350) ? 2 : 0); lastShift = now; break; }
             case SYM: setPage(1); break; case ABC: setPage(0); break; case MORE: setPage(2); break;
             case NUMPAD: setPage(6); break;
+            case MORSE: setPage(7); break;
+            case DOT: ls.onMorse('.'); break; case DASH: ls.onMorse('-'); break;
             case BGRID: setPage(3); break; case BPAGE: setPage(page == 3 ? 4 : 3); break;
             case ENTER: ls.onEnter(); break; case GLOBE: ls.onSwitch(); break; case SPACE: ls.onText(" "); break; case LANG: ls.onLanguage(); break;
             case TOOLS: toolsOpen = true; musicOpen = true; invalidate(); break;
