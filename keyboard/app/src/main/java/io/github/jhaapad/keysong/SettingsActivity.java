@@ -70,9 +70,8 @@ public final class SettingsActivity extends Activity {
         check("Word suggestions above the keys", Prefs.SUGG, true);
         check("Glide typing: slide across the letters to write a word, in English or in Hindi", Prefs.GLIDE, true);
         check("Notes while gliding", Prefs.GLIDE_NOTES, true);
-        check("Fix typos when you press space", Prefs.AUTOCORR, false);
+        check("Autocorrect: fix typos when you press space (English)", Prefs.AUTOCORR, false);
         check("Show a bubble over the key you press", Prefs.POPUP, true);
-        check("In Hindi, the full stop key types \u0964", Prefs.DANDA, true);
         check("Brahmi on the language key: after \u0939\u093f comes Brahmi, written the same way but in Brahmi letters", Prefs.BRAHMI_KEY, true);
         box.addView(text("Hindi: tap \u0939\u093f on the keyboard, then type how the word sounds in English letters, like \"kya haal hai\". The bar shows Devanagari words to pick, and space takes the one in the middle. Tap the language key again for Brahmi: the same typing writes Brahmi letters, and the key beside ?123 opens a grid of every Brahmi letter with its Devanagari name, the vowel signs shown on ka, a halant and the joined letters. Tap EN to go back to English.\n\nHold delete to keep deleting; after a moment it takes a word at a time.", 13, 0xff8d93a5));
 
@@ -80,7 +79,8 @@ public final class SettingsActivity extends Activity {
         check("Vibrate on each key", Prefs.HAPTICS, true);
         choice("Colours", Prefs.THEMES, Prefs.THEME, sp.getBoolean(Prefs.DARK, true) ? 0 : 1);
         choice("Letter layout", Prefs.LAYOUTS, Prefs.LAYOUT, 0);
-        check("Number row above the letters", Prefs.NUMROW, false);
+        check("Number row above the letters", Prefs.NUMROW, true);
+        check("Floating keyboard: a smaller keyboard you can drag anywhere on the screen (also the button beside the clipboard)", Prefs.FLOAT, false);
         slider("Key height", Prefs.HEIGHT, 100, 70, 140, "%");
         slider("Letter size", Prefs.LABEL, 100, 70, 140, "%");
         slider("Key roundness", Prefs.RADIUS, 6, 0, 20, "");

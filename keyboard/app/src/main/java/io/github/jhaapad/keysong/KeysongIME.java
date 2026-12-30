@@ -61,7 +61,8 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
 
     void applyPrefs() {
         if (kv == null) return;
-        kv.haptics = sp.getBoolean(Prefs.HAPTICS, true); kv.heightPct = sp.getInt(Prefs.HEIGHT, 100); kv.setTheme(sp.getInt(Prefs.THEME, sp.getBoolean(Prefs.DARK, true) ? 0 : 1)); kv.labelPct = sp.getInt(Prefs.LABEL, 100); kv.radius = sp.getInt(Prefs.RADIUS, 6); kv.gapPct = sp.getInt(Prefs.GAP, 100); kv.setLayout(sp.getInt(Prefs.LAYOUT, 0), sp.getBoolean(Prefs.NUMROW, false));
+        kv.haptics = sp.getBoolean(Prefs.HAPTICS, true); kv.heightPct = sp.getInt(Prefs.HEIGHT, 100); kv.setTheme(sp.getInt(Prefs.THEME, sp.getBoolean(Prefs.DARK, true) ? 0 : 1)); kv.labelPct = sp.getInt(Prefs.LABEL, 100); kv.radius = sp.getInt(Prefs.RADIUS, 6); kv.gapPct = sp.getInt(Prefs.GAP, 100); kv.setLayout(sp.getInt(Prefs.LAYOUT, 0), sp.getBoolean(Prefs.NUMROW, true));
+        kv.setFloating(sp.getBoolean(Prefs.FLOAT, false), sp.getFloat(Prefs.FX, .5f), sp.getFloat(Prefs.FY, 1f));
         kv.popups = sp.getBoolean(Prefs.POPUP, true); kv.glideOn = sp.getBoolean(Prefs.GLIDE, true);
         kv.setMuted(sp.getBoolean(Prefs.MUTED, false)); kv.setStyleName(Synth.STYLE_NAMES[style()]); kv.setHindi(hindi()); kv.setBrahmi(brahmi(), sp.getBoolean(Prefs.BRAHMI_KEY, true));
         synth.volume = sp.getInt(Prefs.VOLUME, 70) / 100f; kv.requestLayout(); kv.invalidate();
@@ -92,7 +93,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         setEnter(ei);
         resetWord(); autoSpace = false;
         if (notes()) { synth.open(); synth.warm(style(), composer(), step()); }
-        clipQuery = null; clipFilter = ""; kv.setClipOpen(false); captureClip(); clips.forgetOlderThan(sp.getInt(Prefs.CLIP_DAYS, 30));
+        clipQuery = null; clipFilter = ""; kv.setClipOpen(false); emojiQuery = null; convFull = null; kv.setEmojiRow(null, null); kv.setEmojiOpen(false); captureClip(); clips.forgetOlderThan(sp.getInt(Prefs.CLIP_DAYS, 30));
         checkSound();
         autoShift(); refreshSuggestions();
         loadWords();
@@ -237,9 +238,65 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     String tuneContext() { return hindi() ? romanTail : before(400); }
     void tailAdd(String s) { romanTail = (romanTail + s); if (romanTail.length() > 400) romanTail = romanTail.substring(romanTail.length() - 400); }
 
+    // ---------- floating ----------
+    @Override public void onToggleFloat() {
+        boolean on = !sp.getBoolean(Prefs.FLOAT, false); sp.edit().putBoolean(Prefs.FLOAT, on).apply();
+        kv.setFloating(on, sp.getFloat(Prefs.FX, .5f), sp.getFloat(Prefs.FY, 1f));
+        toast(on ? "Floating: drag the bar at the top to move it, tap the arrow to put it back" : "Back at the bottom");
+    }
+    @Override public void onFloatMoved(float x, float y) { sp.edit().putFloat(Prefs.FX, x).putFloat(Prefs.FY, y).apply(); }
+    /** While floating, the app keeps the whole screen and only the keyboard's panel takes touches. */
+    @Override public void onComputeInsets(Insets out) {
+        super.onComputeInsets(out);
+        if (kv == null || !kv.floating || !kv.isShown()) return;
+        int[] loc = new int[2]; kv.getLocationInWindow(loc);
+        int bottom = loc[1] + kv.getHeight();
+        out.contentTopInsets = bottom; out.visibleTopInsets = bottom;
+        out.touchableInsets = Insets.TOUCHABLE_INSETS_REGION;
+        android.graphics.Rect r = kv.panelRect(); r.offset(loc[0], loc[1]); out.touchableRegion.set(r);
+    }
+
+    // ---------- emoji ----------
+    Emoji emojiData; String emojiQuery = null;
+    Emoji emoji() { if (emojiData == null) emojiData = new Emoji(this, sp); return emojiData; }
+    @Override public List<String> emojiList(int cat) { return emoji().list(cat); }
+    @Override public void onEmoji(String e) {
+        InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
+        ownEdit = System.currentTimeMillis(); commitRoman(true); ic.commitText(e, 1); emoji().used(e);
+        if (notes()) { Composer.Ev ev = composer().lastNote(tuneContext() + "e"); if (ev != null) { note(ev.m, step(), .5); kv.addNote(ev.m, ev.kind); } }
+    }
+    @Override public void onEmojiToggle(boolean open) {
+        if (open) { commitRoman(true); clipQuery = null; kv.setClipOpen(false); emoji(); }
+        kv.setEmojiOpen(open); if (!open) refreshSuggestions();
+    }
+    @Override public void onEmojiSearch() { emojiQuery = ""; kv.setEmojiOpen(false); emojiSearchUpdate(); }
+    @Override public void onEmojiSearchEnd() { emojiQuery = null; kv.setEmojiRow(null, null); refreshSuggestions(); }
+    void emojiSearchUpdate() { List<String> r = emojiQuery.trim().isEmpty() ? emoji().list(0) : emoji().search(emojiQuery, 7); kv.setEmojiRow(emojiQuery, r.size() > 7 ? r.subList(0, 7) : r); }
+
+    // ---------- converting between Brahmi, Devanagari and Roman letters ----------
+    List<String> convFull; String convSrc; boolean convSel;
+    @Override public void onConvert() {
+        InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
+        commitRoman(true);
+        CharSequence sel = ic.getSelectedText(0); String src;
+        if (sel != null && sel.length() > 0) { src = sel.toString(); convSel = true; }
+        else { CharSequence b = ic.getTextBeforeCursor(300, 0); src = b == null ? "" : b.toString(); int nl = src.lastIndexOf('\n'); if (nl >= 0) src = src.substring(nl + 1); if (src.length() > 0 && Character.isLowSurrogate(src.charAt(0))) src = src.substring(1); convSel = false; }
+        if (src.trim().isEmpty()) { toast("Type or select some text first, then tap convert"); return; }
+        boolean isB = Brahmi.has(src), isD = src.matches("(?s).*[\u0900-\u097F].*");
+        String dev = isB ? Brahmi.toDev(src) : isD ? src : Translit.toDev(src);
+        String rom = isB || isD ? Brahmi.toRoman(src) : src;
+        String bra = Brahmi.fromDev(dev);
+        convSrc = src; convFull = new ArrayList<>(); convFull.add(dev); convFull.add(rom); convFull.add(bra);
+        List<String> show = new ArrayList<>(); for (String x : convFull) { String t = x.trim(); show.add(t.length() > 26 ? "\u2026" + t.substring(t.length() - 25) : t); }
+        barWords = show; kv.setSuggestions(show, -1);
+        toast(convSel ? "Tap a version to replace what you selected" : "Tap a version to replace this line");
+    }
+
     // ---------- typing ----------
     @Override public void onText(String s) {
         if (clipQuery != null) { clipQuery += s.toLowerCase(java.util.Locale.ROOT); clipSearchUpdate(); return; }
+        if (emojiQuery != null) { if (s.equals("\n")) { onEmojiSearchEnd(); onEmojiToggle(true); } else { emojiQuery += s.toLowerCase(java.util.Locale.ROOT); emojiSearchUpdate(); } return; }
+        convFull = null;
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
         String ctx = tuneContext(); // read before the text goes in
@@ -250,7 +307,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
                 showRoman(ic); playFor(ctx, s); glideAlts = null; autoSpace = false; return;
             }
             commitRoman(true);
-            String raw = s.equals(".") && sp.getBoolean(Prefs.DANDA, true) ? "\u0964" : s;
+            String raw = s; // the . key types a full stop; the danda has its own key
             boolean punct = ".,?!;:\u0964".contains(raw) || raw.equals(Brahmi.fromDev("\u0964"));
             String out = sc(raw);
             if (autoSpace && punct) { ic.deleteSurroundingText(1, 0); out = out + " "; }
@@ -319,6 +376,11 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
 
     @Override public void onSuggestion(int i) {
         if (clipQuery != null) { if (i < clipMatches.size()) { Clips.Item it = clipMatches.get(i); clipQuery = null; clipFilter = ""; onClipPaste(it); } return; }
+        if (convFull != null) {
+            InputConnection ic = getCurrentInputConnection();
+            if (ic != null && i < convFull.size()) { ownEdit = System.currentTimeMillis(); if (!convSel) ic.deleteSurroundingText(convSrc.length(), 0); ic.commitText(convFull.get(i), 1); }
+            convFull = null; resetWord(); return;
+        }
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null || i >= barWords.size()) return;
         String pick = barWords.get(i); String ctx = tuneContext();
@@ -342,6 +404,8 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     }
 
     @Override public void onDelete() {
+        if (emojiQuery != null) { if (emojiQuery.isEmpty()) { onEmojiSearchEnd(); onEmojiToggle(true); } else { emojiQuery = emojiQuery.substring(0, emojiQuery.length() - 1); emojiSearchUpdate(); } return; }
+        if (convFull != null) { convFull = null; resetWord(); }
         if (clipQuery != null) { if (clipQuery.isEmpty()) { clipQuery = null; onClipToggle(true); } else { clipQuery = clipQuery.substring(0, clipQuery.length() - 1); clipSearchUpdate(); } return; }
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
@@ -369,6 +433,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     /** Held delete: a whole word at a time. */
     @Override public void onDeleteWord() {
         if (clipQuery != null) { clipQuery = ""; clipSearchUpdate(); return; }
+        if (emojiQuery != null) { emojiQuery = ""; emojiSearchUpdate(); return; }
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
         if (roman.length() > 0) { ic.setComposingText("", 1); ic.finishComposingText(); resetWord(); return; }
@@ -381,6 +446,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         glideAlts = null; autoSpace = false; autoShift(); refreshSuggestions();
     }
     @Override public void onEnter() {
+        if (emojiQuery != null) { onEmojiSearchEnd(); onEmojiToggle(true); return; }
         if (clipQuery != null) { clipFilter = clipQuery; clipQuery = null; onClipToggle(true); return; }
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); EditorInfo ei = getCurrentInputEditorInfo(); if (ic == null || ei == null) return;
@@ -406,6 +472,9 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     // ---------- glide ----------
     String glidePre = "";
     @Override public void onGlideStart() {
+        // while searching clips or emoji, the letter that went in is in the search words, not the text
+        if (clipQuery != null) { if (!clipQuery.isEmpty()) clipQuery = clipQuery.substring(0, clipQuery.length() - 1); clipSearchUpdate(); return; }
+        if (emojiQuery != null) { if (!emojiQuery.isEmpty()) emojiQuery = emojiQuery.substring(0, emojiQuery.length() - 1); emojiSearchUpdate(); return; }
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
         if (hindi() && roman.length() > 0) {
@@ -421,7 +490,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         if (e != null) { note(e.m + 12, step() * .8, e.v * .6); kv.addNote(e.m, e.kind); }
     }
     @Override public void onGlideEnd(float[] xs, float[] ys, int n, boolean caps) {
-        if (clipQuery != null) return;
+        if (clipQuery != null || emojiQuery != null) return;
         ownEdit = System.currentTimeMillis();
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
         boolean hi = hindi();

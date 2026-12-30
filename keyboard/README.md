@@ -8,6 +8,11 @@ as it does on the web page.
 - Sound goes out on the media volume, so silent or vibrate mode does not mute it. Settings has a Test the sound button.
 - **Hindi:** tap हि and type how a word sounds in English letters ("kya haal hai"). It shows Devanagari as you type and offers words from a Hindi list; space takes the best one.
 - **Brahmi:** tap the language key a second time. The same sound typing ("ashoka", "dhamma") now writes Brahmi letters, with Hindi words to pick from. The key beside ?123 opens a grid of every Brahmi letter with its Devanagari name in the corner: vowel signs drawn on 𑀓 so you see the joined shape, a halant (्), क्ष त्र ज्ञ श्र, र्, ्र, ्य, the vowels, ं ँ ः, danda and Brahmi numbers. Brahmi letters take two units of text each, so delete removes a whole letter. The Brahmi font is Noto Sans Brahmi (SIL Open Font License, in `assets/`).
+- **Music button:** play, send as song, the instrument and silent sit behind the ♪ button on the bar, so the bar stays quiet until you want them.
+- **Floating keyboard:** the button beside the clipboard makes the keyboard a smaller panel you drag by its top bar anywhere on the screen; the arrow on that bar puts it back.
+- **Emoji:** the ☺ button opens emoji by group, with the ones you used last first. Search finds them by word ("cat", "party", "heart").
+- **Convert:** in Hindi or Brahmi, the 𑀅⇄a button turns the line you are on, or what you selected, into Devanagari, Roman letters with marks (IAST) or Brahmi; tap the version you want.
+- **Number row** is on by default, and Hindi and Brahmi have a full stop key beside the danda.
 - **Word suggestions** from an English word list, with typo fixes and "dont" to "don't". Fixing on space is off unless you turn it on.
 - **Glide typing:** slide across the letters to write a word. In English it finds English words; in Hindi, slide the word's sound in English letters ("kya", "accha") and it writes क्या, अच्छा. The word plays as a tune, and the other likely words wait on the bar.
 - A bubble shows the key under your finger, and holding delete keeps deleting, then goes word by word.

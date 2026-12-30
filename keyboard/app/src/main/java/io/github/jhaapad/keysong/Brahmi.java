@@ -47,6 +47,54 @@ final class Brahmi {
         }
         return b.toString();
     }
+    // ---------- back the other way: Brahmi to Devanagari, and either to Roman letters (IAST) ----------
+    private static final java.util.HashMap<Integer, Integer> REV = new java.util.HashMap<>();
+    static {
+        int[][] pref = {{0x901, 0x903}, {0x905, 0x90C}, {0x90F, 0x910}, {0x913, 0x939}, {0x93E, 0x944}, {0x947, 0x948}, {0x94B, 0x94D}, {0x960, 0x96F}, {0x900, 0x97F}};
+        for (int[] r : pref) for (int d = r[0]; d <= r[1]; d++) { int b = MAP[d - 0x900]; if (b > 0 && !REV.containsKey(b)) REV.put(b, d); }
+        REV.put(0x11039, 0x93E); // Bhattiprolu aa
+    }
+    static String toDev(String s) {
+        StringBuilder b = new StringBuilder(s.length());
+        for (int i = 0; i < s.length(); ) { int cp = s.codePointAt(i); i += Character.charCount(cp); Integer d = isBrahmi(cp) ? REV.get(cp) : null; b.appendCodePoint(d != null ? d : cp); }
+        return b.toString();
+    }
+    private static final String[] IV = {"a", "\u0101", "i", "\u012b", "u", "\u016b", "\u1e5b", "\u1e37"}; // 0905..090C
+    private static final String[] IC = {"k", "kh", "g", "gh", "\u1e45", "c", "ch", "j", "jh", "\u00f1", "\u1e6d", "\u1e6dh", "\u1e0d", "\u1e0dh", "\u1e47", "t", "th", "d", "dh", "n", "n", "p", "ph", "b", "bh", "m", "y", "r", "r", "l", "\u1e37", "\u1e37", "v", "\u015b", "\u1e63", "s", "h"}; // 0915..0939
+    static String vowelOf(int d) {
+        switch (d) {
+            case 0x905: return "a"; case 0x906: case 0x93E: return "\u0101"; case 0x907: case 0x93F: return "i"; case 0x908: case 0x940: return "\u012b";
+            case 0x909: case 0x941: return "u"; case 0x90A: case 0x942: return "\u016b"; case 0x90B: case 0x943: return "\u1e5b"; case 0x960: case 0x944: return "\u1e5d";
+            case 0x90C: case 0x962: return "\u1e37"; case 0x961: case 0x963: return "\u1e39";
+            case 0x90F: case 0x947: case 0x90D: case 0x945: case 0x90E: case 0x946: return "e"; case 0x910: case 0x948: return "ai";
+            case 0x913: case 0x94B: case 0x911: case 0x949: case 0x912: case 0x94A: return "o"; case 0x914: case 0x94C: return "au";
+        }
+        return null;
+    }
+    /** Devanagari or Brahmi in Roman letters with marks (IAST), the way Brahmi inscriptions are usually written out: every consonant keeps its a unless a halant or a vowel sign says otherwise. */
+    static String toRoman(String s) {
+        String d = toDev(s);
+        StringBuilder b = new StringBuilder(d.length() + 8);
+        boolean pend = false;
+        for (int i = 0; i < d.length(); ) {
+            int cp = d.codePointAt(i); i += Character.charCount(cp);
+            if (cp == 0x93C) continue; // nukta
+            boolean sign = cp >= 0x93E && cp <= 0x94C || cp == 0x962 || cp == 0x963;
+            if (sign) { String v = vowelOf(cp); if (v != null) b.append(v); pend = false; continue; }
+            if (cp == 0x94D) { pend = false; continue; }
+            if (pend) { b.append('a'); pend = false; }
+            if (cp >= 0x915 && cp <= 0x939) { b.append(IC[cp - 0x915]); pend = true; continue; }
+            if (cp >= 0x958 && cp <= 0x95F) { int base = MAP[cp - 0x900]; Integer dv = REV.get(base); if (dv != null && dv >= 0x915 && dv <= 0x939) { b.append(IC[dv - 0x915]); pend = true; continue; } }
+            String v = vowelOf(cp); if (v != null) { b.append(v); continue; }
+            switch (cp) {
+                case 0x902: b.append("\u1e43"); break; case 0x901: b.append("m\u0310"); break; case 0x903: b.append("\u1e25"); break;
+                case 0x964: b.append('.'); break; case 0x965: b.append(".."); break; case 0x950: b.append("o\u1e43"); break;
+                default: if (cp >= 0x966 && cp <= 0x96F) b.append((char) ('0' + cp - 0x966)); else b.appendCodePoint(cp);
+            }
+        }
+        if (pend) b.append('a');
+        return b.toString();
+    }
     /** Cuts a string to at most n chars without splitting a letter that takes two. */
     static String cut(String s, int n) {
         if (s.length() <= n) return s;

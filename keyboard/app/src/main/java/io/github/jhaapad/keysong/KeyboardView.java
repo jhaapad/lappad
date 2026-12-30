@@ -26,9 +26,11 @@ public final class KeyboardView extends View {
         void onPlayMessage(); void onSendSong(); void onCycleStyle(); void onToggleMute(); void onLanguage();
         void onSuggestion(int i); void onGlideStart(); void onGlideKey(char c); void onGlideEnd(float[] xs, float[] ys, int n, boolean caps);
         List<Clips.Item> clipList(String cat); void onClipPaste(Clips.Item it); void onClipPin(Clips.Item it); void onClipDelete(Clips.Item it); void onClipClear(); void onClipSearch(); void onClipToggle(boolean open);
+        void onToggleFloat(); void onFloatMoved(float fx, float fy);
+        List<String> emojiList(int cat); void onEmoji(String e); void onEmojiToggle(boolean open); void onEmojiSearch(); void onEmojiSearchEnd(); void onConvert();
     }
     static final int SHIFT = -1, DEL = -2, ENTER = -3, SYM = -4, ABC = -5, GLOBE = -6, SPACE = -7, MORE = -8, LANG = -9, BGRID = -10, BPAGE = -11;
-    static final int PLAY = -20, SEND = -21, STYLE = -22, MUTE = -23, GEAR = -24, TOOLS = -25, CLIP = -26, SUG0 = -30;
+    static final int PLAY = -20, SEND = -21, STYLE = -22, MUTE = -23, GEAR = -24, TOOLS = -25, CLIP = -26, MUSIC = -27, FLOAT = -28, EMOJI = -29, CONV = -31, SUG0 = -30;
 
     static final class Key { final String label; final int code; final float w; final RectF r = new RectF(); int glow; long glowAt; String out, hint; Key(String l, int c, float w) { label = l; code = c; this.w = w; }
         Key(String l, String out, String hint, float w) { this(l, out.codePointAt(0), w); this.out = out; this.hint = hint; } }
@@ -38,7 +40,9 @@ public final class KeyboardView extends View {
     List<List<Key>> rows = new ArrayList<>(); final List<Key> bar = new ArrayList<>(); final List<Key> sugBar = new ArrayList<>();
     int page = 0; // 0 letters, 1 symbols, 2 more symbols
     int shift = 0; // 0 off, 1 once, 2 locked
-    long lastShift; boolean showGlobe = true, quiet = false, muted = false, playing = false, hindi = false, toolsOpen = false, brahmi = false, brahmiKey = true;
+    long lastShift; boolean showGlobe = true, quiet = false, muted = false, playing = false, hindi = false, toolsOpen = false, brahmi = false, brahmiKey = true, musicOpen = false;
+    // floating: the keyboard is a smaller panel the finger can move; the rest of the view is see-through and takes no touches
+    public boolean floating = false; float panelW, panelH, fx = -1, fy = -1, fxFrac = .5f, fyFrac = 1f, handleH; final android.graphics.RectF dockR = new android.graphics.RectF(); boolean dragging; float dragDX, dragDY;
     Typeface bFont;
     String styleName = "", hint = null, enterLabel = null;
     List<String> sugg = Collections.emptyList(); int sugBold = 1;
@@ -148,34 +152,62 @@ public final class KeyboardView extends View {
         if (brahmi && page == 0) r4.add(new Key(Brahmi.fromDev("\u0915\u0916"), BGRID, 1f)); else r4.add(new Key(",", ',', 1f));
         r4.add(new Key(!hindi ? "\u0939\u093f" : (brahmiKey && !brahmi) ? Brahmi.fromDev("\u092c\u094d\u0930") : "EN", LANG, 1f));
         if (showGlobe) r4.add(new Key("", GLOBE, 1f));
-        r4.add(new Key("", SPACE, showGlobe ? 3f : 4f)); r4.add(brahmi ? new Key(Brahmi.fromDev("\u0964"), Brahmi.fromDev("\u0964"), null, 1f) : new Key(hindi ? "\u0964" : ".", hindi ? 0x964 : '.', 1f)); r4.add(new Key("", ENTER, 1.5f));
+        float sp = (showGlobe ? 3f : 4f) - (hindi ? 1f : 0f);
+        r4.add(new Key("", SPACE, sp));
+        if (hindi) r4.add(new Key(".", '.', 1f)); // a plain full stop too, beside the danda
+        r4.add(brahmi ? new Key(Brahmi.fromDev("\u0964"), Brahmi.fromDev("\u0964"), null, 1f) : new Key(hindi ? "\u0964" : ".", hindi ? 0x964 : '.', 1f)); r4.add(new Key("", ENTER, 1.5f));
         rows.add(r4);
         bar.clear();
-        bar.add(new Key("", PLAY, 1f)); bar.add(new Key("Send as song", SEND, 2.6f)); bar.add(new Key("", STYLE, 2.6f)); bar.add(new Key("", MUTE, 1f)); bar.add(new Key("", GEAR, 1f)); bar.add(new Key("", CLIP, 1f));
+        bar.add(new Key("", PLAY, 1f)); bar.add(new Key("Send as song", SEND, 2.6f)); bar.add(new Key("", STYLE, 2.6f)); bar.add(new Key("", MUTE, 1f)); bar.add(new Key("", GEAR, 1f)); bar.add(new Key("", CLIP, 1f)); bar.add(new Key("", MUSIC, 1f)); bar.add(new Key("", FLOAT, 1f)); bar.add(new Key("", EMOJI, 1f)); bar.add(new Key("", CONV, 1f));
         sugBar.clear(); sugBar.add(new Key("", TOOLS, 1f)); for (int i = 0; i < 3; i++) sugBar.add(new Key("", SUG0 - i, 1f));
     }
     List<Key> keys(String s) { List<Key> l = new ArrayList<>(); for (int cp : s.codePoints().toArray()) { String c = new String(Character.toChars(cp)); l.add(new Key(c, cp, 1f)); } return l; }
 
     @Override protected void onMeasure(int wm, int hm) {
         int w = MeasureSpec.getSize(wm);
-        keyH = 54 * dp * heightPct / 100f * (page >= 3 ? .8f : 1f); barH = 44 * dp;
+        keyH = 54 * dp * heightPct / 100f * (page >= 3 ? .8f : 1f) * (floating ? .86f : 1f); barH = 44 * dp;
+        if (floating) {
+            handleH = 22 * dp; panelW = Math.max(Math.min(w, 300 * dp), w * .8f); panelH = handleH + barH + keyH * rows.size() + 8 * dp;
+            int screenH = getResources().getDisplayMetrics().heightPixels;
+            float room = Math.min(screenH * .42f, 320 * dp);
+            int hh = (int) (panelH + room + insetB);
+            setMeasuredDimension(w, hh);
+            float maxX = Math.max(0, w - panelW), maxY = Math.max(0, hh - insetB - panelH);
+            fx = fxFrac * maxX; fy = fyFrac * maxY;
+            return;
+        }
         int hh = (int) (barH + keyH * rows.size() + 6 * dp + insetB);
         setMeasuredDimension(w, hh);
     }
+    float areaW() { return floating ? panelW : getWidth() - insetL - insetR; }
+    float areaX() { return floating ? 0 : insetL; }
+    float fullW() { return floating ? panelW : getWidth(); }
+    /** The panel's place in the view, for the parts of the window that take touches. */
+    public android.graphics.Rect panelRect() { return new android.graphics.Rect((int) fx, (int) fy, (int) (fx + panelW), (int) (fy + panelH)); }
+    public void setFloating(boolean on, float xf, float yf) { floating = on; fxFrac = xf; fyFrac = yf; layoutW = -1; requestLayout(); invalidate(); }
     boolean showingSugg() { return !sugg.isEmpty() && !toolsOpen; }
 
     void layout() {
-        float W = getWidth() - insetL - insetR, x0 = insetL, gx = 3 * dp * gapPct / 100f, gy = 4.5f * dp * gapPct / 100f, top = barH;
+        float W = areaW(), x0 = areaX(), gx = 3 * dp * gapPct / 100f, gy = 4.5f * dp * gapPct / 100f, top = barH;
         float bh = 32 * dp, by = (barH - bh) / 2, iw = 40 * dp;
-        bar.get(0).r.set(x0 + 6 * dp, by, x0 + 6 * dp + iw, by + bh);
-        float sendW = Math.min(118 * dp, W * .3f);
-        bar.get(1).r.set(bar.get(0).r.right + 4 * dp, by, bar.get(0).r.right + 4 * dp + sendW, by + bh);
-        float right = x0 + W - 6 * dp;
-        bar.get(4).r.set(right - iw, by, right, by + bh);
-        bar.get(3).r.set(right - 2 * iw - 2 * dp, by, right - iw - 2 * dp, by + bh);
-        bar.get(5).r.set(bar.get(3).r.left - iw - 2 * dp, by, bar.get(3).r.left - 2 * dp, by + bh);
-        float styleW = Math.min(96 * dp, W * .22f);
-        bar.get(2).r.set(bar.get(5).r.left - 4 * dp - styleW, by, bar.get(5).r.left - 4 * dp, by + bh);
+        for (Key k : bar) k.r.setEmpty();
+        Key music = bar.get(6);
+        music.r.set(x0 + 6 * dp, by, x0 + 6 * dp + iw, by + bh);
+        if (musicOpen) {
+            // the music tools, only while the music button is open: play, send as song, instrument, silent
+            float rem = W - 12 * dp - 3 * iw - 16 * dp, half = Math.min(150 * dp, rem / 2);
+            bar.get(0).r.set(music.r.right + 4 * dp, by, music.r.right + 4 * dp + iw, by + bh);
+            bar.get(1).r.set(bar.get(0).r.right + 4 * dp, by, bar.get(0).r.right + 4 * dp + half, by + bh);
+            bar.get(2).r.set(bar.get(1).r.right + 4 * dp, by, bar.get(1).r.right + 4 * dp + half, by + bh);
+            bar.get(3).r.set(bar.get(2).r.right + 4 * dp, by, bar.get(2).r.right + 4 * dp + iw, by + bh);
+        } else {
+            float right = x0 + W - 6 * dp;
+            bar.get(4).r.set(right - iw, by, right, by + bh);
+            bar.get(5).r.set(right - 2 * iw - 2 * dp, by, right - iw - 2 * dp, by + bh);
+            bar.get(7).r.set(right - 3 * iw - 4 * dp, by, right - 2 * iw - 4 * dp, by + bh);
+            bar.get(8).r.set(right - 4 * iw - 6 * dp, by, right - 3 * iw - 6 * dp, by + bh);
+            if (hindi) bar.get(9).r.set(right - 5 * iw - 8 * dp, by, right - 4 * iw - 8 * dp, by + bh);
+        }
         // suggestion bar: a small music button, then three words, the likeliest in the middle
         sugBar.get(0).r.set(x0 + 4 * dp, 0, x0 + 4 * dp + 38 * dp, barH);
         float sl = sugBar.get(0).r.right, sw = (x0 + W - 4 * dp - sl) / 3;
@@ -188,11 +220,11 @@ public final class KeyboardView extends View {
             for (Key k : row) { k.r.set(x + gx, y + gy, x + k.w * unit - gx, y + keyH - gy); x += k.w * unit; }
         }
         // tell glide where the letters are, once per size
-        if (glide != null && page == 0 && layoutW != getWidth()) {
+        if (glide != null && page == 0 && layoutW != fullW()) {
             for (Glide gl : new Glide[]{glide, glideHi}) { if (gl == null) continue;
                 for (List<Key> row : rows) for (Key k : row) if (k.code >= 'a' && k.code <= 'z') gl.setKey((char) k.code, k.r.centerX(), k.r.centerY());
                 gl.setKeyWidth(rows.get(0).get(0).r.width() + 2 * gx); }
-            layoutW = getWidth();
+            layoutW = fullW();
         }
     }
 
@@ -200,10 +232,30 @@ public final class KeyboardView extends View {
         layout();
         long now = System.currentTimeMillis();
         int bg = pal[0], key = pal[1], key2 = pal[2], fg = pal[3], dim = pal[4], accent = pal[5], shadow = pal[6]; float rr = radius * dp;
-        c.drawColor(bg);
-        if (showingSugg()) drawSuggestions(c, fg, dim, accent, key2);
+        if (floating) {
+            // the panel, a handle to move it and a button to put it back at the bottom
+            float r0 = 16 * dp;
+            keyP.setColor(0x55000000); c.drawRoundRect(fx, fy + 3 * dp, fx + panelW, fy + panelH + 3 * dp, r0, r0, keyP);
+            keyP.setColor(bg); c.drawRoundRect(fx, fy, fx + panelW, fy + panelH, r0, r0, keyP);
+            keyP.setColor(dragging ? accent : dim); c.drawRoundRect(fx + panelW / 2 - 22 * dp, fy + 8 * dp, fx + panelW / 2 + 22 * dp, fy + 12 * dp, 2 * dp, 2 * dp, keyP);
+            dockR.set(fx + panelW - 46 * dp, fy, fx + panelW - 6 * dp, fy + handleH);
+            ink(dim); float dx = dockR.centerX(), dy = dockR.centerY(); c.drawLine(dx - 7 * dp, dy + 5 * dp, dx + 7 * dp, dy + 5 * dp, icoP); c.drawLine(dx, dy - 6 * dp, dx, dy + 2 * dp, icoP); c.drawLine(dx - 4 * dp, dy - 1 * dp, dx, dy + 2 * dp, icoP); c.drawLine(dx + 4 * dp, dy - 1 * dp, dx, dy + 2 * dp, icoP);
+            c.save(); c.translate(fx, fy + handleH);
+            drawBody(c, now, bg, key, key2, fg, dim, accent, shadow, rr);
+            c.restore();
+        } else {
+            c.drawColor(bg);
+            drawBody(c, now, bg, key, key2, fg, dim, accent, shadow, rr);
+        }
+        boolean anim = now - flashAt < 320;
+        if (anim) postInvalidateDelayed(30);
+    }
+    void drawBody(Canvas c, long now, int bg, int key, int key2, int fg, int dim, int accent, int shadow, float rr) {
+        if (emojiRow != null) drawEmojiRow(c, fg, dim, accent, key2);
+        else if (showingSugg()) drawSuggestions(c, fg, dim, accent, key2);
         else drawTools(c, now, fg, dim, accent, key2, bg);
         if (clipOpen) { drawClips(c, fg, dim, accent, key, key2, bg); return; }
+        if (emojiOpen) { drawEmoji(c, fg, dim, accent, key, key2, bg); return; }
         // keys
         Key popKey = null;
         for (List<Key> row : rows) for (Key k : row) {
@@ -248,14 +300,12 @@ public final class KeyboardView extends View {
         // a bubble over the pressed key, like most phone keyboards
         if (popKey != null) {
             Key k = popKey; float pw = k.r.width() * 1.35f + 6 * dp, ph = keyH * 1.12f, cx = k.r.centerX();
-            float left = Math.max(2 * dp, Math.min(getWidth() - 2 * dp - pw, cx - pw / 2)), bottom = k.r.top + keyH * .32f, topY = bottom - ph;
+            float left = Math.max(2 * dp, Math.min(fullW() - 2 * dp - pw, cx - pw / 2)), bottom = k.r.top + keyH * .32f, topY = bottom - ph;
             int pc = (now - k.glowAt) < 260 && k.glow != 0 ? blend(k.glow, pal[8], .35f) : pal[8];
             keyP.setColor(0x66000000); c.drawRoundRect(left, topY + 2 * dp, left + pw, bottom + 2 * dp, 10 * dp, 10 * dp, keyP);
             keyP.setColor(pc); c.drawRoundRect(left, topY, left + pw, bottom, 10 * dp, 10 * dp, keyP);
             txtP.setColor(fg); txtP.setTextSize(30 * dp); font(label(k)); c.drawText(label(k), left + pw / 2, topY + ph * .58f, txtP); plain();
         }
-        boolean anim = now - flashAt < 320;
-        if (anim) postInvalidateDelayed(30);
     }
     void font(String s) { if (Brahmi.has(s)) txtP.setTypeface(brahmiFont()); }
     void plain() { txtP.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL)); }
@@ -278,8 +328,29 @@ public final class KeyboardView extends View {
         for (int i = 1; i <= 3; i++) { Key k = sugBar.get(i); if (k.r.left > sugBar.get(0).r.right + 1) c.drawRect(k.r.left, 12 * dp, k.r.left + 1, barH - 12 * dp, keyP); }
     }
     void drawTools(Canvas c, long now, int fg, int dim, int accent, int key2, int bg) {
-        Key pl = bar.get(0), se = bar.get(1), st = bar.get(2), mu = bar.get(3), ge = bar.get(4);
-        float tl = se.r.right + 8 * dp, tr = st.r.left - 8 * dp, ty = 9 * dp, th = barH - 18 * dp;
+        Key pl = bar.get(0), se = bar.get(1), st = bar.get(2), mu = bar.get(3), ge = bar.get(4), mus = bar.get(6), fl = bar.get(7);
+        { // the music button: a note in a circle, filled while its tools are open
+          boolean on = down.indexOfValue(mus) >= 0;
+          if (musicOpen || on) { keyP.setColor(on ? pal[7] : key2); c.drawRoundRect(mus.r, 16 * dp, 16 * dp, keyP); }
+          txtP.setColor(accent); txtP.setTextSize(19 * dp); c.drawText(musicOpen ? "\u00d7" : "\u266a", mus.r.centerX(), mus.r.centerY() + 6.5f * dp, txtP); }
+        if (musicOpen) {
+            for (int i = 0; i < 4; i++) { Key k = bar.get(i); boolean on = down.indexOfValue(k) >= 0; if (k.code == SEND || k.code == STYLE || on) { keyP.setColor(on ? pal[7] : key2); c.drawRoundRect(k.r, 16 * dp, 16 * dp, keyP); } }
+            { float cx = pl.r.centerX(), cy = pl.r.centerY(), s = 7 * dp; noteP.setColor(accent); c.drawCircle(cx, cy, 14 * dp, noteP); noteP.setColor(dark ? 0xff16171b : 0xffffffff);
+              if (playing) c.drawRect(cx - s * .62f, cy - s * .62f, cx + s * .62f, cy + s * .62f, noteP);
+              else { Path p = new Path(); p.moveTo(cx - s * .5f, cy - s * .75f); p.lineTo(cx + s * .85f, cy); p.lineTo(cx - s * .5f, cy + s * .75f); p.close(); c.drawPath(p, noteP); } }
+            txtP.setColor(accent); txtP.setTextSize(12.5f * dp); drawFit(c, se.label, se.r.centerX(), se.r.centerY() + 4.3f * dp, se.r.width() - 10 * dp);
+            txtP.setColor(fg); drawFit(c, styleName, st.r.centerX(), st.r.centerY() + 4.3f * dp, st.r.width() - 12 * dp);
+            speaker(c, mu.r.centerX(), mu.r.centerY(), muted ? dim : fg, muted);
+            return;
+        }
+        Key em = bar.get(8), cv = bar.get(9);
+        for (Key k : new Key[]{ge, bar.get(5), fl, em, cv}) if (!k.r.isEmpty() && down.indexOfValue(k) >= 0) { keyP.setColor(pal[7]); c.drawRoundRect(k.r, 16 * dp, 16 * dp, keyP); }
+        txtP.setColor(emojiOpen ? accent : fg); txtP.setTextSize(18 * dp); c.drawText("\u263a", em.r.centerX(), em.r.centerY() + 6 * dp, txtP);
+        if (!cv.r.isEmpty()) { txtP.setColor(fg); txtP.setTextSize(13 * dp); txtP.setTypeface(brahmiFont()); c.drawText(Brahmi.fromDev("\u0905") + "\u21c4" + "a", cv.r.centerX(), cv.r.centerY() + 4.5f * dp, txtP); plain(); }
+        gear(c, ge.r.centerX(), ge.r.centerY(), fg, bg);
+        Key cl = bar.get(5); clipIcon(c, cl.r.centerX(), cl.r.centerY(), clipOpen ? accent : fg);
+        floatIcon(c, fl.r.centerX(), fl.r.centerY(), floating ? accent : fg);
+        float tl = mus.r.right + 8 * dp, tr = (cv.r.isEmpty() ? em.r.left : cv.r.left) - 8 * dp, ty = 9 * dp, th = barH - 18 * dp;
         if (hint != null) { txtP.setColor(accent); txtP.setTextSize(11.5f * dp); drawFit(c, hint, (tl + tr) / 2, barH / 2 + 4 * dp, tr - tl); }
         else if (quiet) { txtP.setColor(dim); txtP.setTextSize(12 * dp); drawFit(c, "Quiet in password fields", (tl + tr) / 2, barH / 2 + 4 * dp, tr - tl); }
         else if (recentN == 0) { txtP.setColor(dim); txtP.setTextSize(12 * dp); drawFit(c, muted ? "Notes are off" : "Every key plays a note", (tl + tr) / 2, barH / 2 + 4 * dp, tr - tl); }
@@ -293,31 +364,104 @@ public final class KeyboardView extends View {
                 c.drawRoundRect(px + 1 * dp, py - 2.5f * dp, px + bw - 1 * dp, py + 2.5f * dp, 2.5f * dp, 2.5f * dp, noteP);
             }
         }
-        for (Key k : bar) {
-            boolean on = down.indexOfValue(k) >= 0;
-            if (k.code == SEND || k.code == STYLE || on) { keyP.setColor(on ? pal[7] : key2); c.drawRoundRect(k.r, 16 * dp, 16 * dp, keyP); }
+    }
+    void floatIcon(Canvas c, float x, float y, int col) {
+        ink(col); float w = 9 * dp, hh = 6.5f * dp; c.drawRoundRect(x - w, y - hh, x + w, y + hh, 2.5f * dp, 2.5f * dp, icoP);
+        c.drawLine(x - 4 * dp, y + 2.5f * dp, x + 4 * dp, y + 2.5f * dp, icoP); c.drawLine(x - 4 * dp, y - 1.5f * dp, x + 4 * dp, y - 1.5f * dp, icoP);
+    }
+
+    // ---------- emoji ----------
+    public boolean emojiOpen = false; int emojiCat = 1; float emojiScroll = 0; List<String> emojiShown = Collections.emptyList();
+    final RectF[] eChipR = new RectF[Emoji.ICONS.length]; final RectF eBack = new RectF(), eSearch = new RectF(), eSpace = new RectF(), eDel = new RectF();
+    String emojiQuery; List<String> emojiRow; final RectF eRowClose = new RectF();
+    public void setEmojiOpen(boolean o) { emojiOpen = o; emojiScroll = 0; if (o) { clipOpen = false; toolsOpen = true; musicOpen = false; sugg = Collections.emptyList(); emojiCat = ls.emojiList(0).isEmpty() ? 1 : 0; } invalidate(); }
+    public void setEmojiRow(String q, List<String> row) { emojiQuery = q; emojiRow = row; invalidate(); }
+    float eCell() { return areaW() / 8f; }
+    void drawEmoji(Canvas c, int fg, int dim, int accent, int key, int key2, int bg) {
+        float W = areaW(), x0 = areaX(), top = panelTop(), bot = panelBottom(), chipH = 34 * dp, btnH = 40 * dp;
+        float cw = (W - 8 * dp) / Emoji.ICONS.length;
+        for (int i = 0; i < Emoji.ICONS.length; i++) {
+            if (eChipR[i] == null) eChipR[i] = new RectF();
+            eChipR[i].set(x0 + 4 * dp + i * cw + 1.5f * dp, top + 4 * dp, x0 + 4 * dp + (i + 1) * cw - 1.5f * dp, top + chipH);
+            if (i == emojiCat) { keyP.setColor(key2); c.drawRoundRect(eChipR[i], 14 * dp, 14 * dp, keyP); }
+            txtP.setColor(fg); txtP.setTextSize(17 * dp); c.drawText(Emoji.ICONS[i], eChipR[i].centerX(), eChipR[i].centerY() + 6 * dp, txtP);
         }
-        { float cx = pl.r.centerX(), cy = pl.r.centerY(), s = 7 * dp; noteP.setColor(accent); c.drawCircle(cx, cy, 14 * dp, noteP); noteP.setColor(dark ? 0xff16171b : 0xffffffff);
-          if (playing) c.drawRect(cx - s * .62f, cy - s * .62f, cx + s * .62f, cy + s * .62f, noteP);
-          else { Path p = new Path(); p.moveTo(cx - s * .5f, cy - s * .75f); p.lineTo(cx + s * .85f, cy); p.lineTo(cx - s * .5f, cy + s * .75f); p.close(); c.drawPath(p, noteP); } }
-        txtP.setColor(accent); txtP.setTextSize(12.5f * dp); c.drawText(se.label, se.r.centerX(), se.r.centerY() + 4.3f * dp, txtP);
-        txtP.setColor(fg); drawFit(c, styleName, st.r.centerX(), st.r.centerY() + 4.3f * dp, st.r.width() - 12 * dp);
-        speaker(c, mu.r.centerX(), mu.r.centerY(), muted ? dim : fg, muted);
-        gear(c, ge.r.centerX(), ge.r.centerY(), fg, bg);
-        Key cl = bar.get(5); clipIcon(c, cl.r.centerX(), cl.r.centerY(), clipOpen ? accent : fg);
+        emojiShown = ls.emojiList(emojiCat);
+        float lt = top + chipH + 6 * dp, lb = bot - btnH - 6 * dp, cell = eCell();
+        int rowsN = (emojiShown.size() + 7) / 8;
+        float maxScroll = Math.max(0, rowsN * cell - (lb - lt)); emojiScroll = Math.max(0, Math.min(maxScroll, emojiScroll));
+        c.save(); c.clipRect(x0, lt, x0 + W, lb);
+        if (emojiShown.isEmpty()) { txtP.setColor(dim); txtP.setTextSize(13 * dp); drawFit(c, "Emoji you use show up here", x0 + W / 2, (lt + lb) / 2, W - 30 * dp); }
+        txtP.setTextSize(Math.min(28 * dp, cell * .62f)); txtP.setColor(fg);
+        for (int i = 0; i < emojiShown.size(); i++) {
+            float y = lt + (i / 8) * cell - emojiScroll; if (y + cell < lt || y > lb) continue;
+            float x = x0 + (i % 8) * cell;
+            c.drawText(emojiShown.get(i), x + cell / 2, y + cell * .68f, txtP);
+        }
+        c.restore();
+        float bw = (W - 16 * dp) / 5f, byy = bot - btnH - 2 * dp;
+        eBack.set(x0 + 4 * dp, byy, x0 + 4 * dp + bw, byy + btnH);
+        eSearch.set(eBack.right + 2 * dp, byy, eBack.right + 2 * dp + bw, byy + btnH);
+        eSpace.set(eSearch.right + 2 * dp, byy, eSearch.right + 2 * dp + bw * 2, byy + btnH);
+        eDel.set(eSpace.right + 2 * dp, byy, x0 + W - 4 * dp, byy + btnH);
+        for (RectF r : new RectF[]{eBack, eSearch, eSpace, eDel}) { keyP.setColor(r == eSpace ? key : key2); c.drawRoundRect(r, radius * dp, radius * dp, keyP); }
+        txtP.setColor(fg); txtP.setTextSize(14 * dp);
+        c.drawText("ABC", eBack.centerX(), eBack.centerY() + 5 * dp, txtP);
+        c.drawText("Search", eSearch.centerX(), eSearch.centerY() + 5 * dp, txtP);
+        backspace(c, eDel.centerX(), eDel.centerY(), fg);
+    }
+    void drawEmojiRow(Canvas c, int fg, int dim, int accent, int key2) {
+        float W = areaW(), x0 = areaX();
+        eRowClose.set(x0 + 4 * dp, 0, x0 + 40 * dp, barH);
+        txtP.setColor(accent); txtP.setTextSize(20 * dp); c.drawText("\u00d7", eRowClose.centerX(), barH / 2 + 7 * dp, txtP);
+        float ql = eRowClose.right + 2 * dp, qw = Math.min(110 * dp, W * .28f);
+        txtP.setTextAlign(Paint.Align.LEFT); txtP.setColor(dim); txtP.setTextSize(13 * dp);
+        String q = emojiQuery == null || emojiQuery.isEmpty() ? "type a word" : emojiQuery;
+        float ts = txtP.getTextSize(); while (txtP.measureText(q) > qw && txtP.getTextSize() > 8 * dp) txtP.setTextSize(txtP.getTextSize() - .5f * dp);
+        c.drawText(q, ql, barH / 2 + 4.5f * dp, txtP); txtP.setTextSize(ts); txtP.setTextAlign(Paint.Align.CENTER);
+        float l = ql + qw + 4 * dp, cell = (x0 + W - 4 * dp - l) / 7f;
+        txtP.setColor(fg); txtP.setTextSize(Math.min(24 * dp, cell * .7f));
+        for (int i = 0; i < Math.min(7, emojiRow.size()); i++) c.drawText(emojiRow.get(i), l + i * cell + cell / 2, barH / 2 + 8 * dp, txtP);
+        if (emojiRow.isEmpty() && emojiQuery != null && !emojiQuery.isEmpty()) { txtP.setColor(dim); txtP.setTextSize(12 * dp); c.drawText("No emoji for that word", l + 3.5f * cell, barH / 2 + 4 * dp, txtP); }
+    }
+    boolean emojiRowTouch(float x) {
+        if (eRowClose.contains(x, barH / 2)) { ls.onEmojiSearchEnd(); return true; }
+        float W = areaW(), x0 = areaX(), ql = eRowClose.right + 2 * dp, qw = Math.min(110 * dp, W * .28f), l = ql + qw + 4 * dp, cell = (x0 + W - 4 * dp - l) / 7f;
+        int i = (int) Math.floor((x - l) / cell);
+        if (x >= l && i >= 0 && i < Math.min(7, emojiRow.size())) ls.onEmoji(emojiRow.get(i));
+        return true;
+    }
+    float edX, edY, eLastY; boolean eScrolled, emojiGesture;
+    boolean emojiTouch(MotionEvent e) {
+        int a = e.getActionMasked(); float x = e.getX(), y = e.getY();
+        if (a == MotionEvent.ACTION_DOWN) { edX = x; edY = y; eLastY = y; eScrolled = false; return true; }
+        if (a == MotionEvent.ACTION_MOVE) { if (Math.abs(y - edY) > 8 * dp) eScrolled = true; if (eScrolled) { emojiScroll -= y - eLastY; eLastY = y; invalidate(); } return true; }
+        if (a != MotionEvent.ACTION_UP || eScrolled) return true;
+        if (haptics) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+        for (int i = 0; i < eChipR.length; i++) if (eChipR[i] != null && eChipR[i].contains(x, y)) { emojiCat = i; emojiScroll = 0; invalidate(); return true; }
+        if (eBack.contains(x, y)) { ls.onEmojiToggle(false); return true; }
+        if (eSearch.contains(x, y)) { ls.onEmojiSearch(); return true; }
+        if (eSpace.contains(x, y)) { ls.onText(" "); return true; }
+        if (eDel.contains(x, y)) { ls.onDelete(); return true; }
+        float W = areaW(), x0 = areaX(), lt = panelTop() + 40 * dp, cell = eCell();
+        if (y > lt && y < eBack.top - 2 * dp && x >= x0 && x < x0 + W) {
+            int i = (int) Math.floor((y - lt + emojiScroll) / cell) * 8 + (int) Math.floor((x - x0) / cell);
+            if (i >= 0 && i < emojiShown.size()) ls.onEmoji(emojiShown.get(i));
+        }
+        return true;
     }
 
     // ---------- clipboard panel ----------
     public boolean clipOpen = false; int clipCat = 0; float clipScroll = 0; List<Clips.Item> clipShown = Collections.emptyList();
     final RectF[] chipR = new RectF[Clips.CATS.length]; final RectF btnSearch = new RectF(), btnClear = new RectF(), btnBack = new RectF();
-    public void setClipOpen(boolean o) { clipOpen = o; clipScroll = 0; if (o) { toolsOpen = true; sugg = Collections.emptyList(); } invalidate(); }
+    public void setClipOpen(boolean o) { clipOpen = o; clipScroll = 0; if (o) { emojiOpen = false; toolsOpen = true; sugg = Collections.emptyList(); } invalidate(); }
     float panelTop() { return barH; } float panelBottom() { return barH + keyH * rows.size(); }
     void clipIcon(Canvas c, float x, float y, int col) {
         ink(col); float w = 6.5f * dp, hh = 8.5f * dp; c.drawRoundRect(x - w, y - hh + 2 * dp, x + w, y + hh, 2 * dp, 2 * dp, icoP);
         c.drawRect(x - 3 * dp, y - hh, x + 3 * dp, y - hh + 3.5f * dp, icoP); c.drawLine(x - 3 * dp, y, x + 3 * dp, y, icoP); c.drawLine(x - 3 * dp, y + 3.5f * dp, x + 1.5f * dp, y + 3.5f * dp, icoP);
     }
     void drawClips(Canvas c, int fg, int dim, int accent, int key, int key2, int bg) {
-        float W = getWidth() - insetL - insetR, x0 = insetL, top = panelTop(), bot = panelBottom(), chipH = 34 * dp, rowH = 46 * dp, btnH = 40 * dp;
+        float W = areaW(), x0 = areaX(), top = panelTop(), bot = panelBottom(), chipH = 34 * dp, rowH = 46 * dp, btnH = 40 * dp;
         float cw = (W - 8 * dp) / Clips.CATS.length;
         for (int i = 0; i < Clips.CATS.length; i++) {
             if (chipR[i] == null) chipR[i] = new RectF();
@@ -360,7 +504,7 @@ public final class KeyboardView extends View {
         if (btnBack.contains(x, y)) { ls.onClipToggle(false); return true; }
         if (btnSearch.contains(x, y)) { ls.onClipSearch(); return true; }
         if (btnClear.contains(x, y)) { long now = System.currentTimeMillis(); if (now - clearAt < 1500) { ls.onClipClear(); clearAt = 0; } else { clearAt = now; setHint("Tap Clear unpinned again to clear"); } invalidate(); return true; }
-        float W = getWidth() - insetL - insetR, x0 = insetL, lt = panelTop() + 40 * dp, rowH = 46 * dp;
+        float W = areaW(), x0 = areaX(), lt = panelTop() + 40 * dp, rowH = 46 * dp;
         int i = (int) Math.floor((y - lt + clipScroll) / rowH);
         if (y > lt && y < panelBottom() - 46 * dp && i >= 0 && i < clipShown.size()) {
             Clips.Item it = clipShown.get(i);
@@ -425,6 +569,7 @@ public final class KeyboardView extends View {
             List<Key> b = showingSugg() ? sugBar : bar;
             for (Key k : b) {
                 if (k.code <= SUG0 && SUG0 - k.code >= sugg.size()) continue;
+                if (k.r.isEmpty()) continue;
                 if (k.r.left - 4 * dp < x && x < k.r.right + 4 * dp) return k;
             }
             return null;
@@ -450,7 +595,29 @@ public final class KeyboardView extends View {
     boolean canGlide(Key k) { return glideOn && glide != null && page == 0 && !quiet && k.code >= 'a' && k.code <= 'z' && down.size() == 1; }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
+        if (!floating) return touch(e);
+        int a = e.getActionMasked();
+        float x = e.getX(), y = e.getY();
+        if (a == MotionEvent.ACTION_DOWN && y >= fy && y < fy + handleH && x >= fx && x <= fx + panelW) {
+            if (dockR.contains(x, y)) { ls.onToggleFloat(); return true; }
+            dragging = true; dragDX = x - fx; dragDY = y - fy; invalidate(); return true;
+        }
+        if (dragging) {
+            if (a == MotionEvent.ACTION_MOVE) {
+                float maxX = Math.max(0, getWidth() - panelW), maxY = Math.max(0, getHeight() - insetB - panelH);
+                fx = Math.max(0, Math.min(maxX, x - dragDX)); fy = Math.max(0, Math.min(maxY, y - dragDY));
+                fxFrac = maxX > 0 ? fx / maxX : .5f; fyFrac = maxY > 0 ? fy / maxY : 1f; invalidate();
+            } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) { dragging = false; ls.onFloatMoved(fxFrac, fyFrac); requestLayout(); invalidate(); }
+            return true;
+        }
+        MotionEvent m = MotionEvent.obtain(e); m.offsetLocation(-fx, -(fy + handleH));
+        boolean r = touch(m); m.recycle(); return r;
+    }
+    boolean touch(MotionEvent e) {
         int a = e.getActionMasked(), idx = e.getActionIndex(), id = e.getPointerId(idx);
+        if (a == MotionEvent.ACTION_DOWN && emojiRow != null && e.getY() < barH) { emojiRowTouch(e.getX()); return true; }
+        if (a == MotionEvent.ACTION_DOWN) emojiGesture = emojiOpen && e.getY() >= barH;
+        if (emojiGesture) { boolean r = emojiTouch(e); if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) emojiGesture = false; return r; }
         if (a == MotionEvent.ACTION_DOWN) clipGesture = clipOpen && e.getY() >= barH;
         if (clipGesture) { boolean r = clipTouch(e); if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) clipGesture = false; return r; }
         if (a == MotionEvent.ACTION_DOWN || a == MotionEvent.ACTION_POINTER_DOWN) {
@@ -502,7 +669,11 @@ public final class KeyboardView extends View {
             case SYM: setPage(1); break; case ABC: setPage(0); break; case MORE: setPage(2); break;
             case BGRID: setPage(3); break; case BPAGE: setPage(page == 3 ? 4 : 3); break;
             case ENTER: ls.onEnter(); break; case GLOBE: ls.onSwitch(); break; case SPACE: ls.onText(" "); break; case LANG: ls.onLanguage(); break;
-            case TOOLS: toolsOpen = true; invalidate(); break;
+            case TOOLS: toolsOpen = true; musicOpen = true; invalidate(); break;
+            case MUSIC: musicOpen = !musicOpen; if (!musicOpen && !sugg.isEmpty()) toolsOpen = false; invalidate(); break;
+            case FLOAT: ls.onToggleFloat(); break;
+            case EMOJI: ls.onEmojiToggle(!emojiOpen); break;
+            case CONV: ls.onConvert(); break;
             case CLIP: ls.onClipToggle(!clipOpen); break; case PLAY: ls.onPlayMessage(); break; case SEND: ls.onSendSong(); break; case STYLE: ls.onCycleStyle(); break; case MUTE: ls.onToggleMute(); break; case GEAR: ls.onSettings(); break;
             default: {
                 if (k.out != null) { ls.onText(k.out); break; }
