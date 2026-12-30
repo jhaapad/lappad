@@ -12,6 +12,7 @@ as it does on the web page.
 - **Floating keyboard:** the button beside the clipboard makes the keyboard a smaller panel you drag by its top bar anywhere on the screen; the arrow on that bar puts it back.
 - **Emoji:** the ☺ button opens emoji by group, with the ones you used last first. Search finds them by word ("cat", "party", "heart").
 - **Convert:** in Hindi or Brahmi, the 𑀅⇄a button turns the line you are on, or what you selected, into Devanagari, Roman letters with marks (IAST) or Brahmi; tap the version you want.
+- **Number pad:** a phone-style pad with big digits opens by itself in number and phone fields, and from the 123 key on the symbols page.
 - **Number row** is on by default, and Hindi and Brahmi have a full stop key beside the danda.
 - **Word suggestions** from an English word list, with typo fixes and "dont" to "don't". Fixing on space is off unless you turn it on.
 - **Glide typing:** slide across the letters to write a word. In English it finds English words; in Hindi, slide the word's sound in English letters ("kya", "accha") and it writes क्या, अच्छा. The word plays as a tune, and the other likely words wait on the bar.

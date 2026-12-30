@@ -86,7 +86,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         noSuggest = quiet || addr || cls != InputType.TYPE_CLASS_TEXT || (ei.inputType & InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS) != 0 && !hindi();
         noAutocorrect = noSuggest || (ei.inputType & InputType.TYPE_TEXT_FLAG_AUTO_CORRECT) == 0 && (ei.inputType & InputType.TYPE_TEXT_FLAG_AUTO_COMPLETE) == 0 && var != InputType.TYPE_TEXT_VARIATION_NORMAL;
         kv.setQuiet(quiet); kv.clearNotes();
-        kv.setPage(cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_PHONE || cls == InputType.TYPE_CLASS_DATETIME ? 1 : 0);
+        kv.setPage(cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_PHONE ? 6 : cls == InputType.TYPE_CLASS_DATETIME ? 1 : 0);
         boolean globe = true;
         if (Build.VERSION.SDK_INT >= 28) globe = shouldOfferSwitchingToNextInputMethod();
         kv.setShowGlobe(globe);
