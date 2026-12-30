@@ -73,6 +73,7 @@ public final class SettingsActivity extends Activity {
         check("Notes while gliding", Prefs.GLIDE_NOTES, true);
         check("Autocorrect: fix typos when you press space (English)", Prefs.AUTOCORR, false);
         check("Show a bubble over the key you press", Prefs.POPUP, true);
+        check("Morse on the language key: after Brahmi comes Morse writing, where every letter you type goes in as dots and dashes", Prefs.MORSE_KEY, true);
         check("Brahmi on the language key: after \u0939\u093f comes Brahmi, written the same way but in Brahmi letters", Prefs.BRAHMI_KEY, true);
         box.addView(text("Hindi: tap \u0939\u093f on the keyboard, then type how the word sounds in English letters, like \"kya haal hai\". The bar shows Devanagari words to pick, and space takes the one in the middle. Tap the language key again for Brahmi: the same typing writes Brahmi letters, and the key beside ?123 opens a grid of every Brahmi letter with its Devanagari name, the vowel signs shown on ka, a halant and the joined letters. Tap EN to go back to English.\n\nHold delete to keep deleting; after a moment it takes a word at a time.", 13, 0xff8d93a5));
 

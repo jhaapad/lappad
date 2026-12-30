@@ -30,7 +30,15 @@ public final class KeyboardView extends View {
         List<String> emojiList(int cat); void onEmoji(String e); void onEmojiToggle(boolean open); void onEmojiSearch(); void onEmojiSearchEnd(); void onConvert(); void onMorse(char c); void onMorseOut();
     }
     static final int SHIFT = -1, DEL = -2, ENTER = -3, SYM = -4, ABC = -5, GLOBE = -6, SPACE = -7, MORE = -8, LANG = -9, BGRID = -10, BPAGE = -11, NUMPAD = -12, DOT = -13, DASH = -14, MORSE = -15, MOUT = -16;
-    public boolean morseRaw = false; // Morse page writes the dots and dashes themselves, not letters
+    public boolean morseRaw = false, morseOut = false, morseKey = true;
+    public void setMorseOut(boolean on, boolean bKey, boolean mKey) { if (on != morseOut || mKey != morseKey) { morseOut = on; morseKey = mKey; brahmiKey = bKey; build(); layoutW = -1; invalidate(); } }
+    /** What the language key changes to next: Hindi, Brahmi, Morse writing or English. */
+    String langLabel() {
+        if (morseOut) return "EN";
+        if (!hindi) return "\u0939\u093f";
+        if (!brahmi && brahmiKey) return Brahmi.fromDev("\u092c\u094d\u0930");
+        return morseKey ? "\u2022\u2014" : "EN";
+    } // Morse page writes the dots and dashes themselves, not letters
     static final int PLAY = -20, SEND = -21, STYLE = -22, MUTE = -23, GEAR = -24, TOOLS = -25, CLIP = -26, MUSIC = -27, FLOAT = -28, EMOJI = -29, CONV = -31, SUG0 = -30;
 
     static final class Key { final String label; final int code; final float w; final RectF r = new RectF(); int glow; long glowAt; String out, hint; Key(String l, int c, float w) { label = l; code = c; this.w = w; }
@@ -167,7 +175,7 @@ public final class KeyboardView extends View {
         else if (page == 1 || page == 2) r4.add(new Key("123", NUMPAD, 1f)); // the number pad, from the symbols
         else r4.add(new Key(",", ',', 1f));
         if (page == 1 || page == 2) r4.add(new Key("\u2022\u2014", MORSE, 1f)); // Morse code
-        else r4.add(new Key(!hindi ? "\u0939\u093f" : (brahmiKey && !brahmi) ? Brahmi.fromDev("\u092c\u094d\u0930") : "EN", LANG, 1f));
+        else r4.add(new Key(langLabel(), LANG, 1f));
         if (showGlobe) r4.add(new Key("", GLOBE, 1f));
         float sp = (showGlobe ? 3f : 4f) - (hindi ? 1f : 0f);
         r4.add(new Key("", SPACE, sp));
@@ -282,7 +290,7 @@ public final class KeyboardView extends View {
             int col = special ? key2 : key;
             if (k.code == ENTER) col = accent;
             if (k.code == SHIFT && shift > 0) col = shift == 2 ? accent : pal[7];
-            if (k.code == LANG && hindi) col = blend(accent, key2, .72f);
+            if (k.code == LANG && (hindi || morseOut)) col = blend(accent, key2, .72f);
             if (pressed) col = k.code == ENTER ? blend(accent, 0xff000000, .15f) : pal[7];
             float age = (now - k.glowAt) / 260f;
             if (age < 1 && k.glow != 0) col = blend(k.glow, col, Math.max(0, age));
@@ -295,8 +303,8 @@ public final class KeyboardView extends View {
                 case DEL: backspace(c, cx, cy, ink); break;
                 case ENTER: if (enterLabel != null) { txtP.setColor(ink); txtP.setTextSize(14 * dp); drawFit(c, enterLabel, cx, cy + 5 * dp, k.r.width() - 8 * dp); } else enter(c, cx, cy, ink); break;
                 case GLOBE: globe(c, cx, cy, fg); break;
-                case LANG: txtP.setColor(hindi ? accent : fg); txtP.setTextSize(15 * dp); font(k.label); c.drawText(k.label, cx, cy + 5 * dp, txtP); plain(); break;
-                case SPACE: txtP.setColor(dim); txtP.setTextSize(12.5f * dp); drawFit(c, brahmi ? "Brahmi" : hindi ? "\u0939\u093f\u0928\u094d\u0926\u0940" : "Keysong", cx, cy + 4.5f * dp, k.r.width() - 10 * dp); break;
+                case LANG: txtP.setColor(hindi || morseOut ? accent : fg); txtP.setTextSize(15 * dp); font(k.label); c.drawText(k.label, cx, cy + 5 * dp, txtP); plain(); break;
+                case SPACE: txtP.setColor(dim); txtP.setTextSize(12.5f * dp); drawFit(c, morseOut ? "Morse \u2022\u2014" : brahmi ? "Brahmi" : hindi ? "\u0939\u093f\u0928\u094d\u0926\u0940" : "Keysong", cx, cy + 4.5f * dp, k.r.width() - 10 * dp); break;
                 case MOUT: txtP.setColor(accent); txtP.setTextSize(12 * dp); c.drawText(morseRaw ? "sends \u2022\u2014" : "sends A", cx, cy + 4.5f * dp, txtP); break;
                 case BGRID: case BPAGE: txtP.setColor(accent); txtP.setTextSize(17 * dp); font(k.label); c.drawText(k.label, cx, cy + 6 * dp, txtP); plain(); break;
                 default: {
@@ -613,7 +621,7 @@ public final class KeyboardView extends View {
     // ---------- glide ----------
     boolean gliding, glideCaps; int glideId = -1; float gsx, gsy; Key glideStartKey; char glideLast;
     float[] gx = new float[600], gy = new float[600]; int gn;
-    boolean canGlide(Key k) { return glideOn && glide != null && page == 0 && !quiet && k.code >= 'a' && k.code <= 'z' && down.size() == 1; }
+    boolean canGlide(Key k) { return glideOn && !morseOut && glide != null && page == 0 && !quiet && k.code >= 'a' && k.code <= 'z' && down.size() == 1; }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
         if (!floating) return touch(e);

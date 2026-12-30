@@ -62,7 +62,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     void applyPrefs() {
         if (kv == null) return;
         kv.haptics = sp.getBoolean(Prefs.HAPTICS, true); kv.heightPct = sp.getInt(Prefs.HEIGHT, 100); kv.setTheme(sp.getInt(Prefs.THEME, sp.getBoolean(Prefs.DARK, true) ? 0 : 1)); kv.labelPct = sp.getInt(Prefs.LABEL, 100); kv.radius = sp.getInt(Prefs.RADIUS, 6); kv.gapPct = sp.getInt(Prefs.GAP, 100); kv.setLayout(sp.getInt(Prefs.LAYOUT, 0), sp.getBoolean(Prefs.NUMROW, true));
-        kv.morseRaw = sp.getBoolean(Prefs.MORSE_RAW, false);
+        kv.morseRaw = sp.getBoolean(Prefs.MORSE_RAW, false); kv.setMorseOut(morseOut(), sp.getBoolean(Prefs.BRAHMI_KEY, true), sp.getBoolean(Prefs.MORSE_KEY, true));
         kv.setFloating(sp.getBoolean(Prefs.FLOAT, false), sp.getFloat(Prefs.FX, .5f), sp.getFloat(Prefs.FY, 1f));
         kv.popups = sp.getBoolean(Prefs.POPUP, true); kv.glideOn = sp.getBoolean(Prefs.GLIDE, true);
         kv.setMuted(sp.getBoolean(Prefs.MUTED, false)); kv.setStyleName(Synth.STYLE_NAMES[style()]); kv.setHindi(hindi()); kv.setBrahmi(brahmi(), sp.getBoolean(Prefs.BRAHMI_KEY, true));
@@ -72,6 +72,8 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     int mode() { return sp.getInt(Prefs.MODE, 0); }
     final java.util.Random rnd = new java.util.Random(); int upDeg = 0;
     boolean hindi() { return sp.getBoolean(Prefs.HINDI, false); }
+    /** Morse writing: the letter keys type dots and dashes. */
+    boolean morseOut() { return !hindi() && sp.getBoolean(Prefs.MORSE_OUT, false) && sp.getBoolean(Prefs.MORSE_KEY, true); }
     /** Hindi typing that writes Brahmi letters instead of Devanagari. */
     boolean brahmi() { return hindi() && sp.getBoolean(Prefs.BRAHMI, false) && sp.getBoolean(Prefs.BRAHMI_KEY, true); }
     String sc(String dev) { return brahmi() ? Brahmi.fromDev(dev) : dev; }
@@ -373,6 +375,12 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
             else autoSpace = false;
             ic.commitText(out, 1); tailAdd(s); playFor(ctx, s); refreshSuggestions(); return;
         }
+        if (morseOut() && !quiet) {
+            // Morse writing: every letter typed goes in as its dots and dashes, a space between letters, a slash between words
+            String code = s.length() == 1 ? Morse.encode(s.charAt(0)) : null;
+            String out = code != null ? Morse.show(code) + " " : s.equals(" ") ? "/ " : s;
+            ic.commitText(out, 1); playFor(ctx, s); return;
+        }
         // English
         boolean expanded = s.equals(" ") && expandSnippet(ic);
         if (!expanded && s.equals(" ") && !noAutocorrect && sp.getBoolean(Prefs.AUTOCORR, false) && lexReady && glideAlts == null) {
@@ -417,7 +425,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         if (kv == null) return;
         if (roman.length() > 0) return;
         if (glideAlts != null) return;
-        if (noSuggest || hindi() || !sp.getBoolean(Prefs.SUGG, true) || !lexReady) { barWords = Collections.emptyList(); kv.setSuggestions(barWords, 0); return; }
+        if (noSuggest || hindi() || morseOut() || !sp.getBoolean(Prefs.SUGG, true) || !lexReady) { barWords = Collections.emptyList(); kv.setSuggestions(barWords, 0); return; }
         final String w = currentWord(); engWord = w;
         if (w.isEmpty()) { barWords = Collections.emptyList(); kv.setSuggestions(barWords, 0); return; }
         final int seq = ++sugSeq;
@@ -471,6 +479,12 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     }
 
     @Override public void onDelete() {
+        if (morseOut() && morse.length() == 0 && clipQuery == null && emojiQuery == null) {
+            // take back a whole Morse letter, or a word slash, at a time
+            InputConnection ic = getCurrentInputConnection(); String b = before(48);
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?:[\u2022\u2014]+ |/ )$").matcher(b);
+            if (ic != null && (ic.getSelectedText(0) == null || ic.getSelectedText(0).length() == 0) && m.find()) { ownEdit = System.currentTimeMillis(); ic.deleteSurroundingText(m.group().length(), 0); return; }
+        }
         if (morse.length() > 0) { morse.setLength(morse.length() - 1); h.removeCallbacks(morseCommit); if (morse.length() > 0) { onMorseRedraw(); h.postDelayed(morseCommit, morseGap()); } else { barWords = Collections.emptyList(); kv.setSuggestions(barWords, 0); } return; }
         if (emojiQuery != null) { if (emojiQuery.isEmpty()) { onEmojiSearchEnd(); onEmojiToggle(true); } else { emojiQuery = emojiQuery.substring(0, emojiQuery.length() - 1); emojiSearchUpdate(); } return; }
         if (convFull != null) { convFull = null; resetWord(); }
@@ -532,10 +546,13 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     @Override public void onLanguage() {
         ownEdit = System.currentTimeMillis();
         commitRoman(true);
-        boolean bKey = sp.getBoolean(Prefs.BRAHMI_KEY, true);
-        int cur = !hindi() ? 0 : brahmi() ? 2 : 1, next = cur == 0 ? 1 : cur == 1 && bKey ? 2 : 0;
-        sp.edit().putBoolean(Prefs.HINDI, next > 0).putBoolean(Prefs.BRAHMI, next == 2).apply(); kv.setHindi(next > 0); kv.setBrahmi(next == 2, bKey); romanTail = "";
-        toast(next == 1 ? "\u0939\u093f\u0928\u094d\u0926\u0940: type the sound in English letters" : next == 2 ? "Brahmi: type the sound in English letters, or tap " + Brahmi.fromDev("\u0915\u0916") + " for the letters" : "English");
+        boolean bKey = sp.getBoolean(Prefs.BRAHMI_KEY, true), mKey = sp.getBoolean(Prefs.MORSE_KEY, true);
+        // English, Hindi, Brahmi, Morse writing, then English again
+        int cur = morseOut() ? 3 : !hindi() ? 0 : brahmi() ? 2 : 1;
+        int next = cur == 0 ? 1 : cur == 1 ? (bKey ? 2 : mKey ? 3 : 0) : cur == 2 ? (mKey ? 3 : 0) : 0;
+        sp.edit().putBoolean(Prefs.HINDI, next == 1 || next == 2).putBoolean(Prefs.BRAHMI, next == 2).putBoolean(Prefs.MORSE_OUT, next == 3).apply();
+        kv.setHindi(next == 1 || next == 2); kv.setBrahmi(next == 2, bKey); kv.setMorseOut(next == 3, bKey, mKey); romanTail = "";
+        toast(next == 1 ? "\u0939\u093f\u0928\u094d\u0926\u0940: type the sound in English letters" : next == 2 ? "Brahmi: type the sound in English letters, or tap " + Brahmi.fromDev("\u0915\u0916") + " for the letters" : next == 3 ? "Morse: every letter you type goes in as dots and dashes" : "English");
         autoShift(); refreshSuggestions();
     }
 
