@@ -62,6 +62,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
     void applyPrefs() {
         if (kv == null) return;
         kv.haptics = sp.getBoolean(Prefs.HAPTICS, true); kv.heightPct = sp.getInt(Prefs.HEIGHT, 100); kv.setTheme(sp.getInt(Prefs.THEME, sp.getBoolean(Prefs.DARK, true) ? 0 : 1)); kv.labelPct = sp.getInt(Prefs.LABEL, 100); kv.radius = sp.getInt(Prefs.RADIUS, 6); kv.gapPct = sp.getInt(Prefs.GAP, 100); kv.setLayout(sp.getInt(Prefs.LAYOUT, 0), sp.getBoolean(Prefs.NUMROW, true));
+        kv.morseRaw = sp.getBoolean(Prefs.MORSE_RAW, false);
         kv.setFloating(sp.getBoolean(Prefs.FLOAT, false), sp.getFloat(Prefs.FX, .5f), sp.getFloat(Prefs.FY, 1f));
         kv.popups = sp.getBoolean(Prefs.POPUP, true); kv.glideOn = sp.getBoolean(Prefs.GLIDE, true);
         kv.setMuted(sp.getBoolean(Prefs.MUTED, false)); kv.setStyleName(Synth.STYLE_NAMES[style()]); kv.setHindi(hindi()); kv.setBrahmi(brahmi(), sp.getBoolean(Prefs.BRAHMI_KEY, true));
@@ -292,11 +293,16 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         if (morse.length() == 0) return;
         String d = Morse.decode(morse.toString()); String shown = Morse.show(morse.toString()); morse.setLength(0);
         barWords = Collections.emptyList(); kv.setSuggestions(barWords, 0);
-        if (d == null) { toast("No letter is " + shown); return; }
         InputConnection ic = getCurrentInputConnection(); if (ic == null) return;
+        if (kv.morseRaw) { ownEdit = System.currentTimeMillis(); commitRoman(true); ic.commitText(shown + " ", 1); return; } // the dots and dashes themselves
+        if (d == null) { toast("No letter is " + shown); return; }
         ownEdit = System.currentTimeMillis(); commitRoman(true);
         if (kv.shift > 0) { d = d.toUpperCase(java.util.Locale.ROOT); if (kv.shift == 1) kv.setShift(0); }
         ic.commitText(d, 1);
+    }
+    @Override public void onMorseOut() {
+        boolean raw = !sp.getBoolean(Prefs.MORSE_RAW, false); sp.edit().putBoolean(Prefs.MORSE_RAW, raw).apply(); kv.morseRaw = raw; kv.invalidate();
+        toast(raw ? "Sends the dots and dashes; convert turns them back into letters" : "Sends letters");
     }
     /** The Morse beeps mode: each letter you type beeps its own dots and dashes. */
     boolean morseBeeps(String s) {
@@ -347,6 +353,7 @@ public final class KeysongIME extends InputMethodService implements KeyboardView
         if (clipQuery != null) { clipQuery += s.toLowerCase(java.util.Locale.ROOT); clipSearchUpdate(); return; }
         if (morse.length() > 0 && (s.equals(" ") || s.equals("\n"))) { commitMorse(); if (s.equals(" ")) return; }
         else if (morse.length() > 0) commitMorse();
+        else if (kv != null && kv.page == 7 && kv.morseRaw && s.equals(" ")) { InputConnection ic0 = getCurrentInputConnection(); if (ic0 != null) { ownEdit = System.currentTimeMillis(); ic0.commitText("/ ", 1); } return; } // a word gap in Morse
         if (emojiQuery != null) { if (s.equals("\n")) { onEmojiSearchEnd(); onEmojiToggle(true); } else { emojiQuery += s.toLowerCase(java.util.Locale.ROOT); emojiSearchUpdate(); } return; }
         convFull = null;
         ownEdit = System.currentTimeMillis();

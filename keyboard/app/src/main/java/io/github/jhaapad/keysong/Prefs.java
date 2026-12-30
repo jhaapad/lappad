@@ -9,7 +9,7 @@ final class Prefs {
     static final String[] MODES = {"Melody from words", "Each letter a note", "Chords", "Drum kit", "Random in mood", "Up the scale", "Morse beeps"};
     static final String[] LAYOUTS = {"QWERTY", "AZERTY", "QWERTZ", "Colemak", "Dvorak"};
     static final String SNIPPETS_DEF = "brb=be right back\nomw=on my way\nty=thank you\nidk=I don't know";
-    static final String CLIPS = "clips", CLIP_CODES = "clipcodes", CLIP_DAYS = "clipdays", BRAHMI = "brahmi", BRAHMI_KEY = "brahmikey", FLOAT = "float", FX = "floatx", FY = "floaty", EMOJI_RECENT = "emojirecent", MORSE_GAP = "morsegap";
+    static final String CLIPS = "clips", CLIP_CODES = "clipcodes", CLIP_DAYS = "clipdays", BRAHMI = "brahmi", BRAHMI_KEY = "brahmikey", FLOAT = "float", FX = "floatx", FY = "floaty", EMOJI_RECENT = "emojirecent", MORSE_GAP = "morsegap", MORSE_RAW = "morseraw";
     static final String[] MORSE_GAPS = {"Short (0.45 s)", "Normal (0.7 s)", "Long (1.1 s)"};
     private Prefs() { }
 }

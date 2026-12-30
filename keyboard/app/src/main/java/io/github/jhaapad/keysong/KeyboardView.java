@@ -27,9 +27,10 @@ public final class KeyboardView extends View {
         void onSuggestion(int i); void onGlideStart(); void onGlideKey(char c); void onGlideEnd(float[] xs, float[] ys, int n, boolean caps);
         List<Clips.Item> clipList(String cat); void onClipPaste(Clips.Item it); void onClipPin(Clips.Item it); void onClipDelete(Clips.Item it); void onClipClear(); void onClipSearch(); void onClipToggle(boolean open); void onClipConvert(Clips.Item it);
         void onToggleFloat(); void onFloatMoved(float fx, float fy);
-        List<String> emojiList(int cat); void onEmoji(String e); void onEmojiToggle(boolean open); void onEmojiSearch(); void onEmojiSearchEnd(); void onConvert(); void onMorse(char c);
+        List<String> emojiList(int cat); void onEmoji(String e); void onEmojiToggle(boolean open); void onEmojiSearch(); void onEmojiSearchEnd(); void onConvert(); void onMorse(char c); void onMorseOut();
     }
-    static final int SHIFT = -1, DEL = -2, ENTER = -3, SYM = -4, ABC = -5, GLOBE = -6, SPACE = -7, MORE = -8, LANG = -9, BGRID = -10, BPAGE = -11, NUMPAD = -12, DOT = -13, DASH = -14, MORSE = -15;
+    static final int SHIFT = -1, DEL = -2, ENTER = -3, SYM = -4, ABC = -5, GLOBE = -6, SPACE = -7, MORE = -8, LANG = -9, BGRID = -10, BPAGE = -11, NUMPAD = -12, DOT = -13, DASH = -14, MORSE = -15, MOUT = -16;
+    public boolean morseRaw = false; // Morse page writes the dots and dashes themselves, not letters
     static final int PLAY = -20, SEND = -21, STYLE = -22, MUTE = -23, GEAR = -24, TOOLS = -25, CLIP = -26, MUSIC = -27, FLOAT = -28, EMOJI = -29, CONV = -31, SUG0 = -30;
 
     static final class Key { final String label; final int code; final float w; final RectF r = new RectF(); int glow; long glowAt; String out, hint; Key(String l, int c, float w) { label = l; code = c; this.w = w; }
@@ -150,8 +151,8 @@ public final class KeyboardView extends View {
             List<Key> r4 = new ArrayList<>(); r4.add(new Key("ABC", ABC, 1f)); r4.add(new Key("0", '0', 1f)); r4.add(new Key(".", '.', 1f)); r4.add(new Key("", ENTER, 1f)); rows.add(r4);
         } else if (page == 7) {
             // Morse: tap dots and dashes; a short pause, or space, ends the letter
-            List<Key> r1 = new ArrayList<>(); r1.add(new Key("\u2022", DOT, 2.5f)); r1.add(new Key("\u2014", DASH, 2.5f)); rows.add(r1);
-            List<Key> r2 = new ArrayList<>(); r2.add(new Key("ABC", ABC, 1f)); r2.add(new Key("", SPACE, 2f)); r2.add(new Key("", DEL, 1f)); r2.add(new Key("", ENTER, 1f)); rows.add(r2);
+            List<Key> r1 = new ArrayList<>(); r1.add(new Key("\u2022", DOT, 3f)); r1.add(new Key("\u2014", DASH, 3f)); rows.add(r1);
+            List<Key> r2 = new ArrayList<>(); r2.add(new Key("ABC", ABC, 1f)); r2.add(new Key("", MOUT, 1f)); r2.add(new Key("", SPACE, 2f)); r2.add(new Key("", DEL, 1f)); r2.add(new Key("", ENTER, 1f)); rows.add(r2);
         } else if (page == 1) {
             rows.add(keys("1234567890")); rows.add(keys("@#\u20b9_&-+()/"));
             List<Key> r3 = new ArrayList<>(); r3.add(new Key("=\\<", MORE, 1.5f)); r3.addAll(keys("*\"',:;!?")); r3.add(new Key("", DEL, 1.5f)); rows.add(r3);
@@ -296,6 +297,7 @@ public final class KeyboardView extends View {
                 case GLOBE: globe(c, cx, cy, fg); break;
                 case LANG: txtP.setColor(hindi ? accent : fg); txtP.setTextSize(15 * dp); font(k.label); c.drawText(k.label, cx, cy + 5 * dp, txtP); plain(); break;
                 case SPACE: txtP.setColor(dim); txtP.setTextSize(12.5f * dp); drawFit(c, brahmi ? "Brahmi" : hindi ? "\u0939\u093f\u0928\u094d\u0926\u0940" : "Keysong", cx, cy + 4.5f * dp, k.r.width() - 10 * dp); break;
+                case MOUT: txtP.setColor(accent); txtP.setTextSize(12 * dp); c.drawText(morseRaw ? "sends \u2022\u2014" : "sends A", cx, cy + 4.5f * dp, txtP); break;
                 case BGRID: case BPAGE: txtP.setColor(accent); txtP.setTextSize(17 * dp); font(k.label); c.drawText(k.label, cx, cy + 6 * dp, txtP); plain(); break;
                 default: {
                     String l = label(k);
@@ -368,7 +370,7 @@ public final class KeyboardView extends View {
         Key cl = bar.get(5); clipIcon(c, cl.r.centerX(), cl.r.centerY(), clipOpen ? accent : fg);
         floatIcon(c, fl.r.centerX(), fl.r.centerY(), floating ? accent : fg);
         float tl = mus.r.right + 8 * dp, tr = (cv.r.isEmpty() ? em.r.left : cv.r.left) - 8 * dp, ty = 9 * dp, th = barH - 18 * dp;
-        if (hint == null && page == 7 && !quiet) { txtP.setColor(dim); txtP.setTextSize(12 * dp); drawFit(c, "Tap \u2022 and \u2014; pause or space ends a letter", (tl + tr) / 2, barH / 2 + 4 * dp, tr - tl); }
+        if (hint == null && page == 7 && !quiet) { txtP.setColor(dim); txtP.setTextSize(12 * dp); drawFit(c, morseRaw ? "Sends dots and dashes; space between words" : "Tap \u2022 and \u2014; pause or space ends a letter", (tl + tr) / 2, barH / 2 + 4 * dp, tr - tl); }
         else if (hint != null) { txtP.setColor(accent); txtP.setTextSize(11.5f * dp); drawFit(c, hint, (tl + tr) / 2, barH / 2 + 4 * dp, tr - tl); }
         else if (quiet) { txtP.setColor(dim); txtP.setTextSize(12 * dp); drawFit(c, "Quiet in password fields", (tl + tr) / 2, barH / 2 + 4 * dp, tr - tl); }
         else if (recentN == 0) { txtP.setColor(dim); txtP.setTextSize(12 * dp); drawFit(c, muted ? "Notes are off" : "Every key plays a note", (tl + tr) / 2, barH / 2 + 4 * dp, tr - tl); }
@@ -688,6 +690,7 @@ public final class KeyboardView extends View {
             case SYM: setPage(1); break; case ABC: setPage(0); break; case MORE: setPage(2); break;
             case NUMPAD: setPage(6); break;
             case MORSE: setPage(7); break;
+            case MOUT: ls.onMorseOut(); break;
             case DOT: ls.onMorse('.'); break; case DASH: ls.onMorse('-'); break;
             case BGRID: setPage(3); break; case BPAGE: setPage(page == 3 ? 4 : 3); break;
             case ENTER: ls.onEnter(); break; case GLOBE: ls.onSwitch(); break; case SPACE: ls.onText(" "); break; case LANG: ls.onLanguage(); break;
